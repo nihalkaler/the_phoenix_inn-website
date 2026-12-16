@@ -1,0 +1,145 @@
+<!-- wp:html -->
+<!--
+  THE PHOENIX INN · site header (Twenty Twenty-Five "Header" template part, used on every page and post)
+  Edit it here: Appearance > Editor > Patterns > Header. Afterwards purge the cache: LiteSpeed Cache > Purge All.
+  It carries its own fonts, colours and menu script, so it works on any page.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500&amp;family=Playfair+Display:wght@600&amp;display=swap">
+<style>
+/* Twenty Twenty-Five frame: no gaps or padding around the header, the page and the footer */
+.wp-site-blocks{padding-top:0!important;padding-bottom:0!important}
+.wp-site-blocks>*{margin-block-start:0!important;margin-block-end:0!important}
+.wp-block-post-content>#phx,.wp-block-post-content>*:has(#phx){margin-block-start:0!important}
+/* Twenty Twenty-Five sets a slight negative letter-spacing on the whole page; ours uses normal spacing */
+#phx,#phx-hd,#phx-ft{letter-spacing:normal}
+/* ...and "pretty" line-wrapping on paragraphs, which moves line breaks; ours wraps normally */
+#phx :where(p,li,td,th,dd,dt,figcaption,blockquote),#phx-hd :where(p,li),#phx-ft :where(p,li,td,th){text-wrap:wrap}
+/* the old theme's spacing under embedded frames and addresses; keep it exactly */
+#phx :where(embed,iframe,object,video){margin-bottom:1.75em;max-width:100%;vertical-align:middle}
+#phx :where(p>embed,p>iframe,p>object,p>video){margin-bottom:0}
+#phx :where(address){margin:0 0 1.75em}
+/* the header stays at the top while scrolling: solid, on its own layer, so it doesn't shake on phones */
+header.wp-block-template-part:has(#phx-hd){position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:50;-webkit-transform:translateZ(0);transform:translateZ(0)}
+@media (max-width:600px){
+  header.wp-block-template-part:has(#phx-hd){top:0}
+}
+#phx-hd{--pat:url("/wp-content/uploads/2026/12/phoenix-pattern.png");--cream:#fcfaf0;--paper:#fffdf7;--parch:#e3d7c1;--parch2:#efe7d6;--ink:#4a3a40;--mute:#76666b;--deep:#2c2127;--deep2:#3b2d34;--ember:#ce4720;--ember2:#b03a17;--bronze:#96763c;--gold:#dcc396;--line:rgba(74,58,64,.16);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Jost,"Gill Sans","Trebuchet MS",sans-serif;
+  width:100%;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--sans);text-align:left;-webkit-font-smoothing:antialiased;overflow-x:clip}
+#phx-hd *,#phx-hd *::before,#phx-hd *::after{box-sizing:border-box;min-width:0}
+#phx-hd h1,#phx-hd h2,#phx-hd h3,#phx-hd h4,#phx-hd p,#phx-hd ul,#phx-hd ol,#phx-hd figure,#phx-hd table{margin:0;padding:0}
+#phx-hd h1,#phx-hd h2,#phx-hd h3,#phx-hd h4{font-family:var(--serif);font-weight:600;color:inherit;text-transform:none;letter-spacing:0;line-height:1.08;text-wrap:balance}
+#phx-hd a{color:inherit;text-decoration:none;border:0;box-shadow:none}
+#phx-hd img{display:block;max-width:100%;height:auto;border:0;box-shadow:none}
+#phx-hd button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-transform:none;letter-spacing:inherit;box-shadow:none;border-radius:0;line-height:inherit}
+#phx-hd :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+#phx-hd svg{display:block}
+#phx-hd .phx-logo{display:block;flex:none;background-color:currentColor;-webkit-mask:url("/wp-content/uploads/2026/12/phoenix-logo-white.png") center/contain no-repeat;mask:url("/wp-content/uploads/2026/12/phoenix-logo-white.png") center/contain no-repeat}
+#phx-hd .phx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#phx-hd .phx-wrap{width:min(1180px,100% - 2*max(5vw,18px));margin-inline:auto}
+#phx-hd .phx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s,border-color .2s;border:1.5px solid transparent}
+#phx-hd .phx-btn--ember{background:var(--ember);color:#fff}
+#phx-hd .phx-btn--ember:hover{background:var(--ember2)}
+#phx-hd .phx-btn--cream{background:var(--cream);color:var(--ink)}
+#phx-hd .phx-btn--cream:hover{background:#fff}
+#phx-hd .phx-btn--line{border-color:currentColor}
+#phx-hd .phx-btn--line:hover{background:rgba(255,255,255,.12)}
+#phx-hd .phx-btn--ink{border-color:var(--ink);color:var(--ink)}
+#phx-hd .phx-btn--ink:hover{background:var(--ink);color:var(--cream)}
+/* header */
+/* a solid dark bar that stays put: no see-through blur, and its own layer so it doesn't shake while scrolling on phones */
+#phx-hd .phx-top{position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:50;background:var(--deep);color:#f4ebd3;border-bottom:1px solid rgba(220,195,150,.24);-webkit-transform:translateZ(0);transform:translateZ(0)}
+#phx-hd .phx-top>.phx-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+#phx-hd .phx-brand{display:flex;align-items:center;gap:12px;color:#f4ebd3}
+#phx-hd .phx-brand .phx-logo{width:24px;height:51px;color:var(--ember);flex:none}
+#phx-hd .phx-brand b{display:block;font:600 19px/1 "Playfair Display",Georgia,serif;letter-spacing:.18em;white-space:nowrap}
+#phx-hd .phx-brand small{display:block;font:500 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:7px;white-space:nowrap}
+#phx-hd .phx-top-r{display:flex;align-items:center;gap:10px}
+#phx-hd .phx-top .phx-btn{min-height:42px;padding:0 20px;white-space:nowrap}
+#phx-hd .phx-burger{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:44px;height:44px;padding:0 18px 0 16px;border-radius:999px;border:1.5px solid rgba(244,235,211,.32);color:#f4ebd3;transition:background .2s,border-color .2s}
+#phx-hd .phx-burger:hover{background:rgba(244,235,211,.08);border-color:rgba(244,235,211,.55)}
+#phx-hd .phx-burger span{position:relative;display:block;width:18px;height:1.5px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+#phx-hd .phx-burger em{font:500 12px/1 var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase}
+#phx-hd .phx-burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+#phx-hd .phx-burger[aria-expanded=true] span::after{content:"";position:absolute;left:0;top:0;width:18px;height:1.5px;background:currentColor;transform:rotate(90deg)}
+#phx-hd .phx-nav{border-top:1px solid rgba(220,195,150,.18);background:var(--deep)}
+#phx-hd .phx-nav[hidden]{display:none}
+#phx-hd .phx-nav ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 24px;padding:20px 0 26px}
+#phx-hd .phx-nav a{display:flex;align-items:center;min-height:52px;font:500 clamp(24px,2.4vw,30px)/1.1 var(--serif);color:#f4ebd3;border-bottom:1px solid rgba(244,235,211,.14)}
+#phx-hd .phx-nav a:hover{color:var(--gold)}
+@media (max-width:760px){
+  #phx-hd .phx-brand small{display:none}
+  #phx-hd .phx-nav ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;padding:10px 0 18px}
+  #phx-hd .phx-nav a{font-size:23px}
+  #phx-hd .phx-brand b{font-size:14.5px;letter-spacing:.12em}
+  #phx-hd .phx-top>.phx-wrap{min-height:64px;gap:8px}
+  #phx-hd .phx-top-r{gap:8px}
+  #phx-hd .phx-top .phx-btn{min-height:40px;padding:0 13px;font-size:11.5px;letter-spacing:.11em}
+  #phx-hd .phx-burger{width:40px;min-width:40px;height:40px;padding:0}
+  #phx-hd .phx-burger em{display:none}
+}
+@media (max-width:520px){
+  #phx-hd .phx-brand .phx-logo{display:none}
+}
+@media (max-width:600px){
+  #phx-hd .phx-top{top:0}
+}
+@media (max-width:389px){
+  #phx-hd .phx-brand b{font-size:13.5px;letter-spacing:.1em}
+  #phx-hd .phx-top .phx-btn{padding:0 12px}
+}
+@media (max-width:359px){
+  #phx-hd .phx-brand b{font-size:13px;letter-spacing:.09em}
+  #phx-hd .phx-top .phx-btn{padding:0 11px;font-size:11px;letter-spacing:.08em}
+}
+/* the theme part around the header is what stays at the top (above), so the bar itself sits still inside it */
+#phx-hd .phx-top{position:relative;top:auto}
+</style>
+<div id="phx-hd">
+<div class="phx-top">
+  <div class="phx-wrap">
+    <a class="phx-brand" href="/" aria-label="The Phoenix Inn, home page">
+      <i class="phx-logo" aria-hidden="true"></i>
+      <span><b>THE PHOENIX INN</b><small>Pub &amp; dining &middot; Hartley Wintney</small></span>
+    </a>
+    <div class="phx-top-r">
+      <a class="phx-btn phx-btn--ember" href="/reservations/">Book a table</a>
+      <button class="phx-burger" type="button" aria-expanded="false" aria-controls="phx-nav" aria-label="Open the site menu"><span></span><em>Menu</em></button>
+    </div>
+  </div>
+  <nav class="phx-nav" id="phx-nav" hidden aria-label="Site">
+    <ul class="phx-wrap">
+      <li><a href="/#phx-menus">Our menus</a></li>
+      <li><a href="/#phx-christmas">Christmas</a></li>
+      <li><a href="/#phx-whatson">What&rsquo;s on</a></li>
+      <li><a href="/#phx-about">About the pub</a></li>
+      <li><a href="/#phx-gallery">Gallery</a></li>
+      <li><a href="https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Gift vouchers</a></li>
+      <li><a href="#phx-find">Find us</a></li>
+      <li><a href="/reservations/">Book a table</a></li>
+    </ul>
+  </nav>
+<script>
+(function () {
+  /* The Menu button: opens and closes the list of links above. Choosing a link, pressing Escape or tapping anywhere else closes it.
+     (Written without a less-than sign, which WordPress would garble.) */
+  var top = document.querySelector('#phx-hd .phx-top, #phx .phx-top');  // #phx-hd: the theme's Header part on WordPress
+  if (!top || top.getAttribute('data-phx-nav')) return;
+  top.setAttribute('data-phx-nav', '1');
+  var burger = top.querySelector('.phx-burger'), nav = top.querySelector('.phx-nav');
+  if (!burger || !nav) return;
+  function setNav(open, refocus) {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close the site menu' : 'Open the site menu');
+    nav.hidden = !open;
+    if (!open && refocus) burger.focus();
+  }
+  burger.addEventListener('click', function () { setNav(nav.hidden); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !nav.hidden) setNav(false, true); });
+  document.addEventListener('click', function (e) { if (!nav.hidden && !top.contains(e.target)) setNav(false); });
+})();
+</script>
+</div>
+</div>
+<!-- /wp:html -->

@@ -1,6 +1,12 @@
 # The Phoenix Inn website: working notes
 
-Handover notes for Claude Code. Last updated 16 Dec 2026. Live state as of the last push on 15 Dec 2026.
+Handover notes for Claude Code. Last updated 17 Dec 2026. Live state as of the push on 17 Dec 2026 (all the 16–17 Dec work: hero, Christmas, menus sheet, booking card, new footer).
+
+**16 Dec 2026: the site's theme was changed to Twenty Twenty-Five** (it was the Canape child theme "60MinuteWebsiteChallenge"). Since then:
+- The **header** and **footer** are the theme's own template parts, `twentytwentyfive//header` and `twentytwentyfive//footer` (Appearance > Editor > Patterns > Header / Footer). They show on every page and post, old ones included.
+- The 4 new pages hold neither: each is one `<!-- wp:html -->` block with no Canape CSS. Synced pattern 2248 ("Site header") is no longer used anywhere.
+- `build.py` writes both parts (`out/wordpress/phoenix-theme-header.html`, `phoenix-theme-footer.html`). Each carries its own copy of the colours and base styles, under `#phx-hd` / `#phx-ft`. The Twenty Twenty-Five frame fixes are in `src/theme-frame.css` (header part). The footer's link script is in `src/theme-footer-links.js`: it keeps homepage links on the page, sends Book links to the form on /reservations/, marks the current page's footer link and sets the year.
+- The homepage hero reads today's hours from the footer table (`#phx-hours`). On WordPress the footer comes after the page, so that script waits for DOMContentLoaded.
 
 - **Site:** https://www.phoenixinnhw.co.uk (Black Peppercorn Pubs). Admin is at `/wp-admin/`.
 - **Look:** styled to match Surrey Cricketers and Four Horseshoes.
@@ -15,7 +21,7 @@ Handover notes for Claude Code. Last updated 16 Dec 2026. Live state as of the l
 |---|---|
 | Theme | Classic theme, child theme **"60MinuteWebsiteChallenge"** of `canape-wpcom`. The theme's own header, hero, widgets and footer are hidden on the new pages by CSS (`body:has(#phx) …{display:none}`). |
 | Editor | Classic Editor. Keep the new pages in the **Code** tab, never Visual. |
-| Cache | **LiteSpeed Cache.** Saving a page purges that page. Anything site-wide (the header pattern, widgets, the site icon) needs **LiteSpeed Cache → Purge All** in the admin bar. |
+| Cache | **LiteSpeed Cache.** Saving a page purges that page. Anything site-wide (the theme's Header and Footer parts, the site icon) needs **LiteSpeed Cache → Purge All** in the admin bar. |
 | SEO | Yoast. Page titles and descriptions are set in each page's Yoast box. |
 | Phone | 01252 842484 (`tel:+441252842484`) |
 | Email | **thephoenixinnhw@gmail.com**. Changed site-wide on 13 Dec; it was thephoenixhw@gmail.com, and festive@/izzy@ before that. |
@@ -27,13 +33,15 @@ Handover notes for Claude Code. Last updated 16 Dec 2026. Live state as of the l
 
 The fingerprint column is the first 16 hex characters of the SHA-256 of `content.raw`, after converting `\r\n` to `\n`.
 
-| ID | URL / where | What | Fingerprint (15 Dec) |
+| ID | URL / where | What | Fingerprint (17 Dec push) |
 |---|---|---|---|
-| 2088 | `/` | Homepage | `5eba60a1094fe54b` |
-| 2116 | `/reservations/` | Book a Table (ResDiary form) | `d36ee5c92bed7165` |
-| 2156 | `/privacy-policy/` | Privacy Policy, set as WordPress's privacy page | `27a7dc8cb8bac5d2` |
-| 2214 | `/work-with-us/` | Work With Us | `81a4a96fab7ae688` |
-| 2248 | Appearance → Patterns → **"Site header"** | Synced pattern (wp_block) holding the whole header | `a08a0da43c9e03f2` |
+| 2088 | `/` | Homepage | `9295c1595ccaca61` |
+| 2116 | `/reservations/` | Book a Table (ResDiary form) | `5ece14dac130688a` |
+| 2156 | `/privacy-policy/` | Privacy Policy, set as WordPress's privacy page | `2f80acc176ded0d6` |
+| 2214 | `/work-with-us/` | Work With Us | `fe67c7b0aa4f4322` |
+| `twentytwentyfive//header` | Appearance → Editor → Patterns → **Header** | Theme template part: the whole site header | `df5c7f78bb1f6762` |
+| `twentytwentyfive//footer` | Appearance → Editor → Patterns → **Footer** | Theme template part: the whole site footer | `8d18e63c0a777628` |
+| 2248 | Appearance → Patterns → "Site header" | Old synced pattern, **unused since 16 Dec** (left in place) | `a08a0da43c9e03f2` |
 | `widget_contact_info-3` | old theme sidebar | Contact widget, email updated | |
 
 **Media**
@@ -56,36 +64,26 @@ The fingerprint column is the first 16 hex characters of the SHA-256 of `content
 
 ## 2. How the pages are built and edited
 
-- **Page structure:** each new page is one `<!-- wp:html -->` block of self-contained HTML, CSS and JS inside `<div id="phx" class="phx">`. The **site header is the one exception.** Each page splits its HTML block where the header goes and drops in the shared pattern:
-  ```html
-  <!-- The site header is shared by every new page: edit it in Appearance > Patterns > "Site header" -->
-  <!-- /wp:html -->
-
-  <!-- wp:block {"ref":2248} /-->
-
-  <!-- wp:html -->
-  ```
-  The `<div id="phx">` opens in the first HTML block and closes in the last, and the rendered output is simply joined together.
+- **Page structure (since 16 Dec):** each new page is one `<!-- wp:html -->` block of self-contained HTML, CSS and JS inside `<div id="phx" class="phx">`, with no header or footer: those are the theme's Header and Footer parts (see the top of these notes). The old split around `<!-- wp:block {"ref":2248} /-->` is gone.
 - **Source files:** these lived in the chat workspace at `/home/claude/phoenix/`, not on Nihal's computer. Ask for them if needed.
   - `src/template.html`: the homepage, the source of the shared CSS and footer.
   - `src/menus.py`: the menu data (11 menus).
-  - `src/build.py`: builds every page and the header pattern.
+  - `src/build.py`: builds every page and the theme's Header and Footer parts.
   - `src/book.html`, `src/privacy.html`, `src/work.html`
   - `qa/`: Playwright screenshot and check scripts.
-- **Build:** `python3 src/build.py` writes the local previews to `out/preview/` and the WordPress versions to `out/wordpress/phoenix-{homepage,book,privacy,work}-block.html` and `phoenix-header-pattern.html`.
-  - The header CSS and markup are pulled out of the homepage into the pattern. On the WordPress versions the header is replaced by the pattern reference above; the local previews keep it inline.
-  - `HEADER_PATTERN_ID = 2248` is set in `build.py`.
+- **Build:** `python src/build.py` (from `site/`) writes the local previews to `out/preview/` (header and footer inline) and the WordPress versions to `out/wordpress/`: `phoenix-{homepage,book,privacy,work}-block.html` (no header or footer) and `phoenix-theme-header.html` / `phoenix-theme-footer.html`.
 - **Pushing changes:** use the REST API from a signed-in browser tab.
   1. Get a nonce from `/wp-admin/admin-ajax.php?action=rest-nonce`.
   2. `GET /wp-json/wp/v2/pages/{id}?context=edit&_fields=content`, then convert `\r\n` to `\n`.
   3. **Check the fingerprint before changing anything.**
   4. Apply exact string replacements, each one unique, and check the fingerprint after.
   5. `POST {content}`, then read it back and check again.
-  - **Pattern:** use `/wp-json/wp/v2/blocks/2248`.
+  - **Header and footer:** use `/wp-json/wp/v2/template-parts/twentytwentyfive//header` (and `//footer`), same GET/POST.
+  - **Big files without pasting them:** add a hidden `<input type=file>` to the signed-in admin page with JS, set a local JSON bundle on it with the browser pane's file upload tool, read it with `file.text()`, then POST each piece and read it back (done 17 Dec). The browser pane can't fetch `localhost` from the live site.
   - **Payload size:** keep each JS call to about 16 KB or less; 64 KB in one call fails.
 - **If the "before" fingerprint doesn't match,** someone edited the page in WordPress. Diff it, keep their change, and rebuild on top of it. This happened on 15 Dec: Nihal shortened the homepage's top comment to `THE PHOENIX INN · homepage `, and `build.py` now uses that.
 - **Media uploads:** small files can be sent via REST `POST /wp/v2/media` with FormData. Large files such as PDFs: ask Nihal to drag them into Media → Add New, then find them with `/wp-json/wp/v2/media?mime_type=application/pdf`.
-- **After editing the header pattern:** run LiteSpeed **Purge All**.
+- **After editing the Header or Footer part:** run LiteSpeed **Purge All**.
 
 ---
 
@@ -112,12 +110,12 @@ The fingerprint column is the first 16 hex characters of the SHA-256 of `content
 - **Earlier fix:** header nav selector bug, `#phx .phx-top>.phx-wrap` (child combinator).
 
 **Footer**
-- **Layout:** the same as Four Horseshoes. 4 columns at `1fr .8fr 1fr 1.45fr` with a 32px column gap (2 columns at 1100px and below, 1 column at 760px and below).
+- **Layout (17 Dec, direction A "the visit card", local only):** replaced the Four Horseshoes-style 4 columns. Left: "Find us", the address set large in Cormorant, then two tap tiles (Call us 01252 842484, Google Maps / Get directions), the email and Facebook / Instagram. Right: the hours table on a `--deep2` panel, with today's row picked out (gold day, orange bar, `aria-current="date"`) by a small script inside the footer, so it works on all 4 pages. Then a strip with the small gold logo and name plus the two buttons, then the links in sentence case. One column at 900px and below; on phones the phone number is about 190px into the footer (it was about 600px). Every footer link is at least 44px tall. Keep `.phx-hours tbody tr` with the day as the first cell: the hero reads today's hours from it. The old layout's comparison page is `out/preview/footer-options.html` (not in git). Known limit: an email much longer than the current one would not fit on one line on a 320px phone.
 - **Email on one line:** `nowrap` keeps the address unbroken.
 - **Links:** Home, Menus, Christmas, What's on, Gallery, Vouchers (GiftPro, new tab), Contact, **Work with us**, **Privacy policy**. The current page's link gets `aria-current`.
 - **Buttons:** Book a table, and Gift vouchers (GiftPro).
 
-**Menus** (homepage "Our menus": tabs, then cards, then a panel)
+**Menus** (homepage "Our menus": this is option 1, the live one. Option 2, a menu reader, is saved on branch `menus-option-2`; see "Menus redesign, option 2" below.)
 - **Food:** main, sandwiches, steak, puddings, kids. **Drinks:** cocktails, wine, gin. **Christmas:** festive, Christmas Day, Boxing Day.
 - **Card labels** use option D: **Cormorant Garamond 600 capitals**. One long word such as SANDWICHES gets `.phx-long`, with tighter spacing on phones.
 - **Christmas menus** use the claret theme (`.phx-panel--xmas`, option B).
@@ -139,7 +137,7 @@ The fingerprint column is the first 16 hex characters of the SHA-256 of `content
 
 ## 4. Final code and CSS (key parts)
 
-### 4.1 Header pattern: "Site header" (wp_block 2248), the whole thing
+### 4.1 Site header (was pattern 2248; since 16 Dec the theme's Header part, built by build.py under `#phx-hd`). Older copy below, for reference
 ```html
 <!-- wp:html -->
 <!--
@@ -235,6 +233,7 @@ root.querySelectorAll('.phx-top a[href="#phx-find"]').forEach(a => a.setAttribut
 **From 16 Dec (in the source; live once pushed):** the Menu button's script lives at the bottom of the header itself, so it's in the pattern, and the pages no longer carry their own copy. It also closes on Escape or a tap outside, and its label switches between "Open" and "Close the site menu". It's written without a `<`, which WordPress would garble. The section above shows the pattern as it was on 15 Dec; `out/wordpress/phoenix-header-pattern.html` is the current one.
 
 ### 4.2 Footer (shared by all 4 pages)
+The CSS below is the old 4-column footer (replaced on the live site on 17 Dec). The new one is in `src/template.html`, starting `/* footer, shared by all 4 pages`; `build.py` copies it into the other pages from that comment.
 ```css
 #phx .phx-foottop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.45fr);gap:40px 32px;padding-bottom:56px}
 /* keep the email address on one line */
@@ -292,7 +291,7 @@ root.querySelectorAll('.phx-top a[href="#phx-find"]').forEach(a => a.setAttribut
 
 ---
 
-### 4.6 Changes made 16 Dec (built and tested locally, not pushed yet)
+### 4.6 Changes made 16 Dec (live since the 17 Dec push)
 - **Build:** `build.py` tidied (one `relink`, one `page()` builder, `read`/`write`/`fill` helpers). It now writes UTF-8 with `\n` line endings, so it runs correctly on Windows; before, it wrote CRLF and the wrong encoding there. The tidy-up alone reproduced all 9 output files byte for byte.
 - **Booking bar (homepage):** starts loading as soon as the page has been read instead of after every image, and its space is held while it loads (50px wide desktop, 108px at 1260px and below, 203px at 600px and below) with a quiet "Loading the booking form…" line. The Book a Table page also starts its form early.
 - **Menus have their own address:** opening one sets `/#phx-menu-<id>` (e.g. `#phx-menu-steak`, `#phx-menu-festive`), a link with that address opens it, and Back closes it. Switching from one menu to another replaces the address rather than adding Back steps.
@@ -304,6 +303,7 @@ root.querySelectorAll('.phx-top a[href="#phx-find"]').forEach(a => a.setAttribut
 - **New header designed in Figma, liked, not built yet (17 Dec):** same Figma file, below the hero frames. A light "inn sign" header: slim plum strip (today's hours, phone, Gift vouchers, Find us) over a cream bar with links either side of the centred phoenix lockup and Book a table on the right; on scroll the strip goes and the bar shrinks to 72px. Phones: hours strip, menu button / centred name / Book, full-screen plum menu. The user said they like it. Building it means changing the synced header pattern 2248 (all four new pages), giving the non-home pages the hours from `build.py`, and a Purge All.
 - **Christmas section redesigned (17 Dec, local only):** now a full-width claret band with gold stars (same look as the Christmas menu panels). Intro and buttons (Book your Christmas table, Call 01252 842484) on the left; two overlapping photos on the right: the laid Christmas table (`2025/04/Rest-table.jpeg`, via Photon `?w=`) and the tree by the front door. Below, one card per offer (Festive Menu, Christmas Day, Boxing Day) with dates, price, who/when, one real dish from that menu and a link that opens that menu (`data-open`); Christmas Day has a gold border and a "Champagne on arrival" tag. Deposit small print kept. The old `.phx-xmas`, `.phx-photo` and `.phx-prices` styles were removed. Started in Figma, but the Figma Starter plan's MCP call limit stopped it, so it was built straight in code. On phones (600px and under) the band is kept short (about 1,350px at 390px, down from about 1,840px): shorter photos, and each card shows only the date, name, price and menu link (the who/when line and the dish are hidden). So the facts that matter stay in the visible lines: "not Sundays" is in the Festive Menu date, and the under-10 prices are in the price line.
 - **"Our menus" redesigned: option 3, the printed menu (17 Dec, local only):** one paper menu sheet with a list of all 11 menus across the top (Food, Drinks, Christmas) that sticks under the site header; choosing a menu fades it in (120ms out, 200ms in) and brings you to the top of the sheet. Christmas menus turn the sheet claret with gold. On phones (760px and under) the sheet runs edge to edge, the list is three tabs (Food, Drinks, Christmas) with one line of that group's menus under them (picked over a wrapping list that was too tall; tried in `out/preview/menus-option-3-phone-list.html`, not kept in git), and each course folds away (first open, a count of dishes on the rest). The menu names in the list are the `short` key in `menus.py`. Three options were made: **option 1** is the old card layout that is live now, kept as `out/options/menus-option-1-homepage-block.html` (paste it back into Home 2088 to undo) and `out/options/menus-option-1-preview.html`; **option 2** ("menu reader") is on the local branch `menus-option-2`; **option 3** is this one, on `main`. Checks: `qa/shot_menus_c.mjs` (screenshots at 390 and 1280, motion, keyboard, reduced motion). The Figma Starter plan's MCP limit was hit again, so the phone list options were compared in the browser instead.
+- **Menus redesign, option 2: menu reader (17 Dec, saved on git branch `menus-option-2`, not on `main`, not live).** Nihal is comparing options: option 1 = the current live cards, option 2 = this, option 3 = to come. the plate cards are gone. A menu is now always open: the Main Menu to start. On desktop the heading, intro, Food/Drinks/Christmas switch and a list of menus (label + name) sit on the left, and the open menu fills the right. Each menu now has a photo across its top (set in `MENU_PHOTO` in `build.py`; path plus which part of the photo to keep in view), darkened on the left so the title, intro, Download PDF and Book a table read over it; the Christmas menus get claret and gold stars over theirs. On tablets and phones (960px and under) the list becomes a row of buttons that stays under the site header while you read, and the courses still fold on phones. Kept: every menu and filter, each menu's own address (`#phx-menu-<id>`), Back, the What's on and Christmas links that open a menu, PDFs, wine/gin layouts. Changed: picking a tab opens that group's first menu; the close button only shows on tablets and phones (on desktop a menu is always open); Back with no menu in the address shows the Main Menu. Between 961 and 1180px wide, dishes go in one column beside the list. Photos: the 2020 menu photos (a-la-carte, steak-night and so on) are only 353px wide, so the 2025 photos and the garden were used instead (kids: garden; sandwiches: dining room; cocktails and gin: the bar). These are from before the new owners: **swap in the new owners' food photos when they have them.**
 - **Booking bar "None Available" (17 Dec):** while ResDiary is still fetching times (about 3–4 seconds), its form reads "None Available". The form now stays hidden behind "Loading the booking form…" until its availability requests have all finished (jQuery `ajaxStop` after an `Availability…` request), or 10 seconds at most.
 - The to-do list is in `site/TODO.md`.
 
@@ -321,13 +321,12 @@ See also `site/TODO.md` (started 16 Dec).
 6. **Header shaking on phones.** The fix went live 15 Dec. Nihal needs to re-test on his phone after a refresh. If it still shakes, get the phone model and browser.
 7. **Gift voucher link.** The GiftPro URL is an **"inbuild" (development) store**. Swap in the live store URL when there is one:
    - `VOUCHER_URL` in `build.py`
-   - the header pattern's nav
-   - the footer button and link on all 4 pages
+   - nothing else: the build puts it in the theme's Header and Footer parts
 8. **Privacy policy review.** Only items 1, 2 and 9 of the original change list were actioned. The rest of that list isn't recorded here, so re-review if needed.
 
 **Worth checking**
 - **Festive menu PDF.** Earlier, the festive menu's PDF link pointed at the Christmas Day PDF. `/2026/10/PHOENIX-FESTIVE-MENU-26.pdf` exists in the media library, so check and fix the link if it's still wrong.
-- **Older pages still use the old Canape header.** These are the event posts, `/festive/` (page 1319) and the other older pages. That header and its "Primary" menu are controlled in Appearance → Customise and Appearance → Menus. Decide whether to restyle or redirect these pages.
+- **Older pages** (event posts, `/festive/` page 1319 and the like) now get the new header and footer from the theme, but their own content is still the old styling. Decide whether to restyle or redirect them.
 - **Optional:** feed the header's links from Appearance → Menus. This was "option 1" and wasn't done. It needs a small shortcode or function in the child theme.
 - **Cosmetic:** the Steak Night PDF URL contains "Final_A5". Re-uploading under a cleaner name would mean updating the link in `menus.py`.
 - **WordPress housekeeping** seen in the dashboard:

@@ -575,7 +575,7 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
 (function () {
   /* The Menu button: opens and closes the list of links above. Choosing a link, pressing Escape or tapping anywhere else closes it.
      (Written without a less-than sign, which WordPress would garble.) */
-  var top = document.querySelector('#phx .phx-top');
+  var top = document.querySelector('#phx-hd .phx-top, #phx .phx-top');  // #phx-hd: the theme's Header part on WordPress
   if (!top || top.getAttribute('data-phx-nav')) return;
   top.setAttribute('data-phx-nav', '1');
   var burger = top.querySelector('.phx-burger'), nav = top.querySelector('.phx-nav');
@@ -828,7 +828,7 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
 /* Picks out today's row in the opening hours (UK time). The hours themselves are the table above. */
 (function () {
   var day = new Intl.DateTimeFormat('en-GB', {weekday: 'short', timeZone: 'Europe/London'}).format(new Date()).slice(0, 3);
-  document.querySelectorAll('#phx .phx-hours tbody tr').forEach(function (r) {
+  document.querySelectorAll('#phx-hours tbody tr').forEach(function (r) {
     if (r.cells[0].textContent.trim() === day) { r.className = 'is-today'; r.setAttribute('aria-current', 'date'); }
   });
 })();
@@ -1027,13 +1027,17 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
       const ukDay = new Intl.DateTimeFormat('en-GB', {weekday: 'long', timeZone: 'Europe/London'}).format(new Date());
       const di = DAYS.indexOf(ukDay);
       const two = (el, a, b) => el.replaceChildren(a, document.createElement('br'), b);
-      const row = [...root.querySelectorAll('.phx-hours tbody tr')].find(r => r.cells[0].textContent.trim() === ukDay.slice(0, 3));
-      if (row) {
-        const pub = row.cells[1].textContent.trim(), kit = row.cells[2].textContent.trim();
-        const main = today.querySelector('.phx-today-main');
-        if (/closed/i.test(pub)) main.textContent = 'Closed today'; else two(main, 'Open today', pub);
-        today.querySelector('.phx-today-sub').textContent = /closed/i.test(kit) ? 'Kitchen closed today' : 'Kitchen ' + kit;
-      }
+      // the hours table is in the footer, which on the live site comes after this script: wait until the page has been read
+      const fillHours = () => {
+        const row = [...document.querySelectorAll('#phx-hours tbody tr')].find(r => r.cells[0].textContent.trim() === ukDay.slice(0, 3));
+        if (row) {
+          const pub = row.cells[1].textContent.trim(), kit = row.cells[2].textContent.trim();
+          const main = today.querySelector('.phx-today-main');
+          if (/closed/i.test(pub)) main.textContent = 'Closed today'; else two(main, 'Open today', pub);
+          today.querySelector('.phx-today-sub').textContent = /closed/i.test(kit) ? 'Kitchen closed today' : 'Kitchen ' + kit;
+        }
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fillHours); else fillHours();
       // today's event, or the next one this week (Tuesday and Saturday have none)
       const tonight = root.querySelector('.phx-tonight');
       const events = [...root.querySelectorAll('.phx-week .phx-day')].map(d => ({day: DAYS.indexOf(d.querySelector('small')?.textContent.trim()), name: d.querySelector('h3')?.textContent.trim()})).filter(e => e.day >= 0 && e.name);

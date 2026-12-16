@@ -136,19 +136,6 @@ block = fill(read('src', 'template.html'), {
     "MENU_INDEX": menu_index(), "MENU_LIST": '\n'.join(menu(m) for m in MENUS),
     "GALLERY": gallery, "HOURS": hours, "BOOK_PAGE": BOOK_PAGE})
 
-OVERRIDES = """<style>
-/* Canape theme: hide the old header, hero, page title, widgets and footer on any page that holds this block,
-   and let the block run full width. Safe to delete if the theme is switched. */
-body:has(#phx) #masthead,body:has(#phx) #hero,body:has(#phx) .entry-header,body:has(#phx) #front-page-menu,
-body:has(#phx) #front-page-testimonials,body:has(#phx) #secondary,body:has(#phx) .footer-widget-area,body:has(#phx) #colophon,
-body:has(#phx) .sharedaddy,body:has(#phx) #jp-relatedposts,body:has(#phx) #comments:not(textarea),body:has(#phx) .comments-area,
-body:has(#phx) .entry-footer,body:has(#phx) .post-navigation{display:none!important}
-body:has(#phx) #page{overflow:visible!important;overflow-x:clip!important}
-body:has(#phx) #tertiary,body:has(#phx) .pre-footer{display:none!important}
-body:has(#phx) .content-wrapper{width:auto!important;margin:0!important;padding:0!important;max-width:none!important;background:none!important}
-body:has(#phx) #content,body:has(#phx) #primary,body:has(#phx) .hero-container-outer,body:has(#phx) .hero-container-inner,
-body:has(#phx) #main,body:has(#phx) .site-main,body:has(#phx) article.hentry,body:has(#phx) .entry-content{max-width:none!important;width:auto!important;margin:0!important;padding:0!important;float:none!important;background:none!important}
-</style>"""
 
 HOME_COMMENT = """<!--
   THE PHOENIX INN · homepage 
@@ -170,11 +157,11 @@ def between(s, a, b):
     i = s.index(a)
     return s[i:s.index(b, i)]
 
-# ---------------------------------------------------------------- Shared site header (one WordPress pattern)
-# The header (its styles, markup and menu-button script) lives in ONE synced pattern in WordPress:
-# Appearance > Patterns > "Site header". Every new page shows it through <!-- wp:block {"ref":HEADER_PATTERN_ID} /-->,
-# so editing the pattern changes all the pages at once. Local previews still get the header inline so they render on their own.
-HEADER_PATTERN_ID = 2248  # the "Site header" synced pattern (wp_block 2248) in WordPress
+# ---------------------------------------------------------------- Shared site header and footer (Twenty Twenty-Five parts)
+# Since 16 Dec 2026 the site runs the block theme Twenty Twenty-Five. The header and the footer are the theme's own
+# "Header" and "Footer" template parts (Appearance > Editor > Patterns), shown on every page and post, so the WordPress
+# version of each page holds neither. build.py makes both parts from this template (out/wordpress/phoenix-theme-header.html
+# and phoenix-theme-footer.html). Local previews still get the header and footer inline so they render on their own.
 HDR = re.compile(r'\.phx-(top|brand|burger|nav\b)')
 _css = re.search(r'<style>(.*?)</style>', block, re.S).group(1)
 _hbase = _css[_css.index('/* header */'):_css.index('/* hero */')]
@@ -195,11 +182,8 @@ _hm = block[_hs:block.index('</header>', _hs) + len('</header>')]
 SITE_HEADER = relink(_hm)  # one header for every page: its links work from anywhere on the site
 SLOT = '@@SITE_HEADER@@'
 def header_slot(inline):
-    """Where the header goes on a page: inline for local previews, the shared pattern for WordPress."""
-    if inline:
-        return '<style>\n' + HEADER_CSS + '\n</style>\n' + SITE_HEADER
-    return ('<!-- The site header is shared by every new page: edit it in Appearance > Patterns > "Site header" -->\n'
-            '<!-- /wp:html -->\n\n<!-- wp:block {"ref":' + str(HEADER_PATTERN_ID) + '} /-->\n\n<!-- wp:html -->')
+    """Where the header goes on a page: inline for local previews, nothing on WordPress (the theme's Header part shows it)."""
+    return '<style>\n' + HEADER_CSS + '\n</style>\n' + SITE_HEADER if inline else ''
 home_block = block.replace(_hm, SLOT)
 block = home_block.replace(SLOT, header_slot(True))  # the inline version; the rest of the build reads its styles/footer
 
@@ -209,24 +193,17 @@ def preview(title, fonts, body, style='body{margin:0;background:#fcfaf0}'):
             f'<title>{title}</title>\n' + fonts + '\n<style>:root{color-scheme:light}' + style + '</style>\n</head>\n<body>\n'
             + body + '\n</body>\n</html>\n')
 
-def publish(name, title, fonts, comment, page, style=None):
-    """Write a page's local preview (out/preview/) and its WordPress block (out/wordpress/)."""
-    assert '<!-- wp:' not in page
+def publish(name, title, fonts, comment, page, page_wp, style=None):
+    """Write a page's local preview (out/preview/) and its WordPress block (out/wordpress/).
+    page_wp is the same page without the footer and its styles: on WordPress the theme's Footer part shows it."""
+    assert '<!-- wp:' not in page + page_wp and 'phx-foot' not in page_wp
     pv = preview(title, fonts, page.replace(SLOT, header_slot(True)), *([style] if style else []))
-    wp = comment + fonts + '\n' + OVERRIDES + '\n' + page.replace(SLOT, header_slot(False)) + '\n'
+    wp = ('<!-- wp:html -->\n' + comment + fonts + '\n' + re.sub(r'\n{3,}', '\n\n', page_wp.replace(SLOT, header_slot(False))).strip('\n')
+          + '\n<!-- /wp:html -->\n')
     write(pv, 'out', 'preview', name[0] + '.html')
     write(wp, 'out', 'wordpress', name[1] + '.html')
     return pv, wp
 
-pv, wp = publish(('index', 'phoenix-homepage-block'), 'The Phoenix Inn homepage', FONTS_HOME, HOME_COMMENT, home_block,
-                 style='html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#fcfaf0}')
-print('preview', len(pv), 'wp', len(wp))
-HDR_PATTERN = ('<!--\n  THE PHOENIX INN · site header (shared by Home, Book a Table, Privacy Policy and Work With Us)\n'
-               '  Edit it here and every page changes. Afterwards, purge the cache: LiteSpeed Cache > Purge All (top bar).\n'
-               '  The Menu button is opened and closed by the short script at the bottom of this pattern.\n-->\n'
-               '<style>\n' + HEADER_CSS + '\n</style>\n' + SITE_HEADER + '\n')
-write(HDR_PATTERN, 'out', 'wordpress', 'phoenix-header-pattern.html')
-print('header pattern', len(HDR_PATTERN))
 
 # ---------------------------------------------------------------- The other pages
 # Each one shares the homepage's colours, type, header and footer: build.py copies these in from the built homepage.
@@ -243,6 +220,54 @@ for m in re.finditer(r'(@media[^{]+)\{\n(.*?)\n\}', css_all, re.S):
         css_media.append(m.group(1) + '{\n' + '\n'.join(keep) + '\n}')
 FOOTER = between(block, '<footer class="phx-foot"', '</footer>') + '</footer>'
 
+def strip_css(text, base, rule):
+    """Take a block of styles (base) and every line inside an @media block whose selector matches rule out of a page's <style>."""
+    css = re.search(r'<style>(.*?)</style>', text, re.S).group(1)
+    new = css.replace(base, '', 1) if base else css
+    for m in re.finditer(r'(@media[^{]+)\{\n(.*?)\n\}', new, re.S):
+        lines = m.group(2).split('\n')
+        rest = [l for l in lines if not rule.search(l.split('{')[0])]
+        if rest == lines: continue
+        code = [l for l in rest if l.strip() and not l.strip().startswith('/*')]
+        new = new.replace(m.group(0), (m.group(1) + '{\n' + '\n'.join(rest) + '\n}') if code else '', 1)
+    return text.replace(css, re.sub(r'\n{3,}', '\n\n', new), 1)
+
+# Homepage: the preview keeps the footer; the WordPress version leaves it (and its styles) to the theme's Footer part
+home_wp = strip_css(home_block.replace(FOOTER, ''), css_foot, SHARED)
+pv, wp = publish(('index', 'phoenix-homepage-block'), 'The Phoenix Inn homepage', FONTS_HOME, HOME_COMMENT, home_block, home_wp,
+                 style='html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#fcfaf0}')
+print('preview', len(pv), 'wp', len(wp))
+
+# ---------------------------------------------------------------- The theme's Header and Footer parts
+# Each part carries its own colours and base styles (copied from the homepage's, under #phx-hd or #phx-ft), so it works
+# on any page or post, not only the new ones. They sit in <header>/<footer> elements of the theme's, so ours become <div>s.
+BASE_RULE = re.compile(r'^#phx( \*|\{| h1| a\{| img| button| :focus| svg| \.phx-(logo|sr|wrap|btn)\b)')
+def scoped(css, sel):
+    return re.sub(r'#phx(?![-\w])', sel, css)
+def part_base(sel):
+    rules = re.findall(r'^#phx[^{]*\{.*?\}\n', css_base + '\n', re.S | re.M)
+    return scoped(''.join(r for r in rules if BASE_RULE.match(r)), sel)
+PART_FONTS = FONTS_PAGE  # the header part loads the site's fonts for every page and post
+THEME_HEADER = ('<!-- wp:html -->\n<!--\n  THE PHOENIX INN · site header (Twenty Twenty-Five "Header" template part, used on every page and post)\n'
+    '  Edit it here: Appearance > Editor > Patterns > Header. Afterwards purge the cache: LiteSpeed Cache > Purge All.\n'
+    '  It carries its own fonts, colours and menu script, so it works on any page.\n-->\n' + PART_FONTS + '\n<style>\n'
+    + read('src', 'theme-frame.css') + part_base('#phx-hd') + scoped(HEADER_CSS, '#phx-hd')
+    + '\n/* the theme part around the header is what stays at the top (above), so the bar itself sits still inside it */\n'
+    '#phx-hd .phx-top{position:relative;top:auto}\n</style>\n<div id="phx-hd">\n'
+    + SITE_HEADER.replace('<header class="phx-top">', '<div class="phx-top">', 1).replace('</header>', '</div>') + '\n</div>\n<!-- /wp:html -->\n')
+THEME_FOOTER = ('<!-- wp:html -->\n<!--\n  THE PHOENIX INN · site footer (Twenty Twenty-Five "Footer" template part, used on every page and post)\n'
+    '  Edit it here: Appearance > Editor > Patterns > Footer. Afterwards purge the cache: LiteSpeed Cache > Purge All.\n'
+    '  The opening hours are the table below; the homepage hero reads today\'s hours from it.\n-->\n<style>\n'
+    + part_base('#phx-ft') + scoped(css_foot + '\n' + '\n'.join(css_media), '#phx-ft') + '\n</style>\n<div id="phx-ft">\n'
+    + relink(FOOTER).replace('<footer class="phx-foot"', '<div class="phx-foot"', 1).replace('</footer>', '</div>')
+    + '\n</div>\n<script>\n' + read('src', 'theme-footer-links.js') + '</script>\n<!-- /wp:html -->\n')
+for t in (THEME_HEADER, THEME_FOOTER):
+    assert '#phx .phx' not in re.search(r'<style>(.*?)</style>', t, re.S).group(1), 'a style left under #phx'
+    assert '<header' not in t and '<footer' not in t
+write(THEME_HEADER, 'out', 'wordpress', 'phoenix-theme-header.html')
+write(THEME_FOOTER, 'out', 'wordpress', 'phoenix-theme-footer.html')
+print('theme header', len(THEME_HEADER), 'theme footer', len(THEME_FOOTER))
+
 def page(name, src, title, comment, subs=None, here=None, book_to_form=False):
     """Build one page from src/<src>: shared styles, the header slot and the footer go in for you.
     here: the page's own address, so its footer link is marked as the current page."""
@@ -251,7 +276,10 @@ def page(name, src, title, comment, subs=None, here=None, book_to_form=False):
         footer = footer.replace(f'<a href="{here}">', f'<a href="{here}" aria-current="page">')
     body = fill(read('src', src), {"CSS_BASE": css_base, "CSS_FOOT": css_foot, "CSS_MEDIA": '\n'.join(css_media),
                                    "HEADER": SLOT, "FOOTER": footer, **(subs or {})})
-    pv, wp = publish(name, title, FONTS_PAGE, comment, body)
+    body_wp = fill(read('src', src), {"CSS_BASE": css_base, "CSS_FOOT": '', "CSS_MEDIA": '',
+                                      "HEADER": SLOT, "FOOTER": '', **(subs or {})})
+    body_wp = re.sub(r'@media \(max-width:760px\)\{#phx \.phx-footbar\{[^}]*\}\}\n', '', body_wp)  # the footer is the theme's now
+    pv, wp = publish(name, title, FONTS_PAGE, comment, body, body_wp)
     print(name[0], 'preview', len(pv), name[0], 'wp', len(wp))
 
 # Book a table: the full ResDiary booking form, a bigger-bookings phone card and directions.
@@ -259,7 +287,7 @@ RD_URL = "https://booking.resdiary.com/widget/Standard/ThePhoenixInn1/73714"
 MAX_ONLINE, BIG_GROUP = "five", "Six"  # ResDiary takes up to 5 online; change both if that limit changes
 page(('book', 'phoenix-book-block'), 'book.html', 'Book a table · The Phoenix Inn', """<!--
   THE PHOENIX INN · Book a table page (new owner, Dec 2026)
-  Classic Editor: keep this page in the Code tab (never Visual). The page is one wp:html block, apart from the site header: that is the shared pattern "Site header" (Appearance > Patterns).
+  Classic Editor: keep this page in the Code tab (never Visual). The page is one wp:html block. The site header and footer are the theme's Header and Footer (Appearance > Editor > Patterns), shared by every page.
   The booking form is ResDiary's (ThePhoenixInn1 / 73714): its dates, times and party sizes are set in ResDiary.
   Home links point at / (the new homepage is the front page). This page lives at /reservations/.
 -->
@@ -270,7 +298,7 @@ page(('book', 'phoenix-book-block'), 'book.html', 'Book a table · The Phoenix I
 # company number and pub address changed).
 page(('privacy', 'phoenix-privacy-block'), 'privacy.html', 'Privacy Policy · The Phoenix Inn', """<!--
   THE PHOENIX INN · Privacy policy page (new owner, Dec 2026)
-  Classic Editor: keep this page in the Code tab (never Visual). The page is one wp:html block, apart from the site header: that is the shared pattern "Site header" (Appearance > Patterns).
+  Classic Editor: keep this page in the Code tab (never Visual). The page is one wp:html block. The site header and footer are the theme's Header and Footer (Appearance > Editor > Patterns), shared by every page.
   Text adapted from The Surrey Cricketers' policy. Linked from the footer on every new page.
 -->
 """, here='/privacy-policy/')
@@ -278,7 +306,7 @@ page(('privacy', 'phoenix-privacy-block'), 'privacy.html', 'Privacy Policy · Th
 # Work with us: wording copied from The Surrey Cricketers' Work with us page with the pub name and email changed.
 page(('work', 'phoenix-work-block'), 'work.html', 'Work with us · The Phoenix Inn', """<!--
   THE PHOENIX INN · Work with us page (Dec 2026)
-  Classic Editor: keep this page in the Code tab (never Visual). The page is one wp:html block, apart from the site header: that is the shared pattern "Site header" (Appearance > Patterns).
+  Classic Editor: keep this page in the Code tab (never Visual). The page is one wp:html block. The site header and footer are the theme's Header and Footer (Appearance > Editor > Patterns), shared by every page.
   Wording copied from The Surrey Cricketers' Work with us page. Linked from the footer on every new page.
 -->
 """, {"EMAIL": EMAIL}, here='/work-with-us/')

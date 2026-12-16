@@ -249,7 +249,7 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
 (function () {
   /* The Menu button: opens and closes the list of links above. Choosing a link, pressing Escape or tapping anywhere else closes it.
      (Written without a less-than sign, which WordPress would garble.) */
-  var top = document.querySelector('#phx .phx-top');
+  var top = document.querySelector('#phx-hd .phx-top, #phx .phx-top');  // #phx-hd: the theme's Header part on WordPress
   if (!top || top.getAttribute('data-phx-nav')) return;
   top.setAttribute('data-phx-nav', '1');
   var burger = top.querySelector('.phx-burger'), nav = top.querySelector('.phx-nav');
@@ -476,7 +476,7 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
 /* Picks out today's row in the opening hours (UK time). The hours themselves are the table above. */
 (function () {
   var day = new Intl.DateTimeFormat('en-GB', {weekday: 'short', timeZone: 'Europe/London'}).format(new Date()).slice(0, 3);
-  document.querySelectorAll('#phx .phx-hours tbody tr').forEach(function (r) {
+  document.querySelectorAll('#phx-hours tbody tr').forEach(function (r) {
     if (r.cells[0].textContent.trim() === day) { r.className = 'is-today'; r.setAttribute('aria-current', 'date'); }
   });
 })();

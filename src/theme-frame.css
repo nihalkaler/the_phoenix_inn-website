@@ -1,0 +1,17 @@
+/* Twenty Twenty-Five frame: no gaps or padding around the header, the page and the footer */
+.wp-site-blocks{padding-top:0!important;padding-bottom:0!important}
+.wp-site-blocks>*{margin-block-start:0!important;margin-block-end:0!important}
+.wp-block-post-content>#phx,.wp-block-post-content>*:has(#phx){margin-block-start:0!important}
+/* Twenty Twenty-Five sets a slight negative letter-spacing on the whole page; ours uses normal spacing */
+#phx,#phx-hd,#phx-ft{letter-spacing:normal}
+/* ...and "pretty" line-wrapping on paragraphs, which moves line breaks; ours wraps normally */
+#phx :where(p,li,td,th,dd,dt,figcaption,blockquote),#phx-hd :where(p,li),#phx-ft :where(p,li,td,th){text-wrap:wrap}
+/* the old theme's spacing under embedded frames and addresses; keep it exactly */
+#phx :where(embed,iframe,object,video){margin-bottom:1.75em;max-width:100%;vertical-align:middle}
+#phx :where(p>embed,p>iframe,p>object,p>video){margin-bottom:0}
+#phx :where(address){margin:0 0 1.75em}
+/* the header stays at the top while scrolling: solid, on its own layer, so it doesn't shake on phones */
+header.wp-block-template-part:has(#phx-hd){position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:50;-webkit-transform:translateZ(0);transform:translateZ(0)}
+@media (max-width:600px){
+  header.wp-block-template-part:has(#phx-hd){top:0}
+}
