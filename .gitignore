@@ -1,0 +1,21 @@
+# Node packages for the QA scripts (reinstall with npm install in qa/)
+qa/node_modules/
+
+# QA screenshots: throwaway output, regenerate with the qa/ scripts
+qa/**/*.png
+!qa/phoenix-logo-orange.png
+
+# One-off push payloads from earlier chats
+out/chunk*.js
+out/ops-*.js
+out/*-ops.json
+out/*-ops-enc.json
+out/caps.json
+out/*-pairs.json
+out/*-content.txt
+
+# Superseded copies (now in out/wordpress/ and out/preview/) and comparison images
+out/phoenix-*-wordpress-block.html
+out/phoenix-*-preview.html
+out/phoenix-work-with-us-page.html
+out/*.png

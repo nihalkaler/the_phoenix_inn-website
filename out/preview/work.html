@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work with us · The Phoenix Inn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500&amp;family=Playfair+Display:wght@600&amp;display=swap">
+<style>:root{color-scheme:light}body{margin:0;background:#fcfaf0}</style>
+</head>
+<body>
+<style>
+/* THE PHOENIX INN · Work with us page. Shares the homepage's colours, header and footer (copied in by build.py). */
+html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
+#phx{--pat:url("/wp-content/uploads/2026/12/phoenix-pattern.png");--cream:#fcfaf0;--paper:#fffdf7;--parch:#e3d7c1;--parch2:#efe7d6;--ink:#4a3a40;--mute:#76666b;--deep:#2c2127;--deep2:#3b2d34;--ember:#ce4720;--ember2:#b03a17;--bronze:#96763c;--gold:#dcc396;--line:rgba(74,58,64,.16);
+  --display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Jost,"Gill Sans","Trebuchet MS",sans-serif;
+  width:100%;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--sans);text-align:left;-webkit-font-smoothing:antialiased;overflow-x:clip}
+#phx *,#phx *::before,#phx *::after{box-sizing:border-box;min-width:0}
+#phx h1,#phx h2,#phx h3,#phx h4,#phx p,#phx ul,#phx ol,#phx figure,#phx table{margin:0;padding:0}
+#phx h1,#phx h2,#phx h3,#phx h4{font-family:var(--serif);font-weight:600;color:inherit;text-transform:none;letter-spacing:0;line-height:1.08;text-wrap:balance}
+#phx a{color:inherit;text-decoration:none;border:0;box-shadow:none}
+#phx img{display:block;max-width:100%;height:auto;border:0;box-shadow:none}
+#phx button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-transform:none;letter-spacing:inherit;box-shadow:none;border-radius:0;line-height:inherit}
+#phx :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+#phx svg{display:block}
+/* the phoenix logo: one uploaded image, coloured by each place it is used (set color on .phx-logo) */
+#phx .phx-logo{display:block;flex:none;background-color:currentColor;-webkit-mask:url("/wp-content/uploads/2026/12/phoenix-logo-white.png") center/contain no-repeat;mask:url("/wp-content/uploads/2026/12/phoenix-logo-white.png") center/contain no-repeat}
+/* the leaf divider: one uploaded image, coloured the same way */
+#phx .phx-sprig,#phx .phx-plate i{background-color:currentColor;-webkit-mask:url("/wp-content/uploads/2026/12/phoenix-sprig.png") center/contain no-repeat;mask:url("/wp-content/uploads/2026/12/phoenix-sprig.png") center/contain no-repeat}
+#phx .phx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#phx .phx-wrap{width:min(1180px,100% - 2*max(5vw,18px));margin-inline:auto}
+#phx .phx-band{padding:clamp(56px,8vw,104px) 0;position:relative}
+#phx .phx-pattern{background-color:var(--cream);background-image:var(--pat);background-size:84px 140px}
+#phx .phx-eyebrow{font:500 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ember);margin-bottom:12px}
+#phx .phx-h2{font-size:clamp(34px,4.6vw,52px)}
+#phx .phx-lede{font-size:17px;color:var(--mute);max-width:60ch}
+#phx .phx-head{text-align:center;margin:0 auto clamp(32px,4vw,48px);max-width:720px}
+#phx .phx-head .phx-lede{margin:14px auto 0}
+#phx .phx-sprig{display:block;width:150px;height:22px;margin:16px auto 0;color:var(--bronze)}
+#phx .phx-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#phx .phx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s,border-color .2s;border:1.5px solid transparent}
+#phx .phx-btn--ember{background:var(--ember);color:#fff}
+#phx .phx-btn--ember:hover{background:var(--ember2)}
+#phx .phx-btn--cream{background:var(--cream);color:var(--ink)}
+#phx .phx-btn--cream:hover{background:#fff}
+#phx .phx-btn--line{border-color:currentColor}
+#phx .phx-btn--line:hover{background:rgba(255,255,255,.12)}
+#phx .phx-btn--ink{border-color:var(--ink);color:var(--ink)}
+#phx .phx-btn--ink:hover{background:var(--ink);color:var(--cream)}
+#phx .phx-link{font-weight:500;color:var(--ember2);border-bottom:1px solid currentColor;padding-bottom:1px}
+#phx .phx-link:hover{color:var(--ember)}
+/* footer (same layout as the Four Horseshoes site footer) */
+#phx .phx-foot{--on:#f4ebd3;--on2:#c9bdb0;--rule:rgba(244,235,211,.16);background:var(--deep);color:var(--on);font-size:15.5px;line-height:1.65}
+#phx .phx-foot a{transition:color .2s}
+#phx .phx-foot a:hover{color:var(--gold)}
+#phx .phx-footin{max-width:1180px;margin:0 auto;padding:80px clamp(20px,4vw,48px) 0}
+#phx .phx-foottop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.45fr);gap:40px 32px;padding-bottom:56px}
+#phx .phx-footbrand{display:flex;flex-direction:column;gap:26px;align-items:center;text-align:center}
+#phx .phx-footlogo{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--cream)}
+#phx .phx-footlogo .phx-logo{width:40px;height:85px;color:var(--cream)}
+#phx .phx-footlogo b{font:600 18px/1.15 "Playfair Display",Georgia,serif;letter-spacing:.18em;padding-left:.18em;margin-top:6px;white-space:nowrap}
+#phx .phx-footlogo small{font:500 11px/1.4 var(--sans);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--gold)}
+#phx .phx-footcta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#phx .phx-footcta .phx-btn{min-width:190px}
+#phx .phx-foot .phx-btn--cream:hover{color:var(--ink)}
+#phx .phx-footcol{text-align:center}
+#phx .phx-footcol h3{font:500 12px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+#phx .phx-footcol p+p,#phx .phx-footcol p+.phx-footmore,#phx .phx-footcol p+.phx-social{margin-top:14px}
+/* keep the email address on one line */
+#phx .phx-footcol a[href^="mailto:"]{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#phx .phx-footmore{display:inline-block;font-weight:500;letter-spacing:.04em;border-bottom:1px solid rgba(220,195,150,.5)}
+#phx .phx-social{display:flex;flex-direction:column;align-items:center;gap:6px;list-style:none}
+#phx .phx-social a{display:inline-flex;align-items:center;gap:7px}
+#phx .phx-social svg{width:11px;height:11px;opacity:.7}
+#phx .phx-foothours{scroll-margin-top:110px}
+#phx .phx-hours{width:100%;margin:0;border:0;border-collapse:collapse;font-size:14.5px}
+#phx .phx-hours th{font:500 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--on2);text-align:center;padding:0 5px 8px;border:0;border-bottom:1px solid var(--rule);background:none}
+#phx .phx-hours td{padding:7px 5px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--on);text-align:center;white-space:nowrap;vertical-align:top;line-height:1.5}
+#phx .phx-hours th:first-child,#phx .phx-hours td:first-child{text-align:left;padding-left:0;color:var(--on2);width:3.2em}
+#phx .phx-footbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 32px;padding:24px 0 30px;border-top:1px solid var(--rule)}
+#phx .phx-footlinks{display:flex;flex-wrap:wrap;gap:8px 22px}
+#phx .phx-footlinks a{font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--on2)}
+#phx .phx-footlinks a:hover{color:var(--gold)}
+#phx .phx-footcopy{font-size:13px;color:var(--on2)}
+
+/* title band */
+#phx .phx-wkhero{padding:clamp(60px,8vw,92px) 0 clamp(52px,6vw,72px);text-align:center;color:var(--cream);
+  background:radial-gradient(110% 120% at 50% 125%,rgba(206,71,32,.5),transparent 62%),linear-gradient(180deg,var(--deep2),var(--deep))}
+#phx .phx-wkhero .phx-eyebrow{color:var(--gold)}
+#phx .phx-wkhero h1{font-size:clamp(46px,6.4vw,76px);line-height:1;color:#fff}
+#phx .phx-wkhero .phx-sprig{color:var(--gold)}
+
+/* the page itself: one card, as on The Surrey Cricketers' Work with us page */
+#phx .phx-wkmain{padding-top:clamp(40px,6vw,72px)}
+#phx .phx-wkcard{max-width:860px;margin:0 auto;padding:clamp(30px,5vw,60px) clamp(22px,5vw,64px);background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(44,33,39,.1)}
+#phx .phx-wkintro{padding-bottom:clamp(24px,3vw,32px);margin-bottom:clamp(24px,3vw,32px);border-bottom:1px solid var(--line)}
+#phx .phx-wkintro h2{margin-bottom:14px}
+#phx .phx-wklede{margin:0;font:italic 500 clamp(22px,2.4vw,27px)/1.45 var(--serif);color:var(--ink)}
+#phx .phx-wkbody p{margin:0 0 18px;font:400 17px/1.75 var(--sans);color:var(--ink)}
+#phx .phx-wkbody p:last-child{margin-bottom:0}
+#phx .phx-wkcta{margin-top:clamp(28px,4vw,38px);padding-top:clamp(24px,3vw,32px);border-top:1px solid var(--line);text-align:center}
+#phx .phx-wkcta .phx-btn{min-height:52px;padding:0 28px}
+@media (max-width:600px){
+  #phx .phx-wkbody p{font-size:16.5px}
+  #phx .phx-wkcta .phx-btn{white-space:normal;text-align:center;line-height:1.35;padding:14px 22px;letter-spacing:.1em}
+}
+@media (max-width:1100px){
+  #phx .phx-foottop{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  #phx .phx-foot{font-size:15px}
+  #phx .phx-footin{padding-top:56px}
+  #phx .phx-foottop{grid-template-columns:minmax(0,1fr);gap:34px;padding-bottom:40px}
+  #phx .phx-footbar{flex-direction:column;align-items:flex-start;padding-bottom:30px}
+}
+@media (max-width:760px){#phx .phx-footbar{padding-bottom:30px}}
+@media (prefers-reduced-motion:reduce){#phx *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div id="phx" class="phx">
+<style>
+/* header */
+/* a solid dark bar that stays put: no see-through blur, and its own layer so it doesn't shake while scrolling on phones */
+#phx .phx-top{position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:50;background:var(--deep);color:#f4ebd3;border-bottom:1px solid rgba(220,195,150,.24);-webkit-transform:translateZ(0);transform:translateZ(0)}
+#phx .phx-top>.phx-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+#phx .phx-brand{display:flex;align-items:center;gap:12px;color:#f4ebd3}
+#phx .phx-brand .phx-logo{width:24px;height:51px;color:var(--ember);flex:none}
+#phx .phx-brand b{display:block;font:600 19px/1 "Playfair Display",Georgia,serif;letter-spacing:.18em;white-space:nowrap}
+#phx .phx-brand small{display:block;font:500 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:7px;white-space:nowrap}
+#phx .phx-top-r{display:flex;align-items:center;gap:10px}
+#phx .phx-top .phx-btn{min-height:42px;padding:0 20px;white-space:nowrap}
+#phx .phx-burger{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:44px;height:44px;padding:0 18px 0 16px;border-radius:999px;border:1.5px solid rgba(244,235,211,.32);color:#f4ebd3;transition:background .2s,border-color .2s}
+#phx .phx-burger:hover{background:rgba(244,235,211,.08);border-color:rgba(244,235,211,.55)}
+#phx .phx-burger span{position:relative;display:block;width:18px;height:1.5px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+#phx .phx-burger em{font:500 12px/1 var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase}
+#phx .phx-burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+#phx .phx-burger[aria-expanded=true] span::after{content:"";position:absolute;left:0;top:0;width:18px;height:1.5px;background:currentColor;transform:rotate(90deg)}
+#phx .phx-nav{border-top:1px solid rgba(220,195,150,.18);background:var(--deep)}
+#phx .phx-nav[hidden]{display:none}
+#phx .phx-nav ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 24px;padding:20px 0 26px}
+#phx .phx-nav a{display:flex;align-items:center;min-height:52px;font:500 clamp(24px,2.4vw,30px)/1.1 var(--serif);color:#f4ebd3;border-bottom:1px solid rgba(244,235,211,.14)}
+#phx .phx-nav a:hover{color:var(--gold)}
+@media (max-width:760px){
+  #phx .phx-brand small{display:none}
+  #phx .phx-nav ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;padding:10px 0 18px}
+  #phx .phx-nav a{font-size:23px}
+  #phx .phx-brand b{font-size:14.5px;letter-spacing:.12em}
+  #phx .phx-top>.phx-wrap{min-height:64px;gap:8px}
+  #phx .phx-top-r{gap:8px}
+  #phx .phx-top .phx-btn{min-height:40px;padding:0 13px;font-size:11.5px;letter-spacing:.11em}
+  #phx .phx-burger{width:40px;min-width:40px;height:40px;padding:0}
+  #phx .phx-burger em{display:none}
+}
+@media (max-width:520px){
+  #phx .phx-brand .phx-logo{display:none}
+}
+@media (max-width:600px){
+  #phx .phx-top{top:0}
+}
+@media (max-width:389px){
+  #phx .phx-brand b{font-size:13.5px;letter-spacing:.1em}
+  #phx .phx-top .phx-btn{padding:0 12px}
+}
+@media (max-width:359px){
+  #phx .phx-brand b{font-size:13px;letter-spacing:.09em}
+  #phx .phx-top .phx-btn{padding:0 11px;font-size:11px;letter-spacing:.08em}
+}
+</style>
+<header class="phx-top">
+  <div class="phx-wrap">
+    <a class="phx-brand" href="/" aria-label="The Phoenix Inn, home page">
+      <i class="phx-logo" aria-hidden="true"></i>
+      <span><b>THE PHOENIX INN</b><small>Pub &amp; dining &middot; Hartley Wintney</small></span>
+    </a>
+    <div class="phx-top-r">
+      <a class="phx-btn phx-btn--ember" href="/reservations/">Book a table</a>
+      <button class="phx-burger" type="button" aria-expanded="false" aria-controls="phx-nav" aria-label="Open the site menu"><span></span><em>Menu</em></button>
+    </div>
+  </div>
+  <nav class="phx-nav" id="phx-nav" hidden aria-label="Site">
+    <ul class="phx-wrap">
+      <li><a href="/#phx-menus">Our menus</a></li>
+      <li><a href="/#phx-christmas">Christmas</a></li>
+      <li><a href="/#phx-whatson">What&rsquo;s on</a></li>
+      <li><a href="/#phx-about">About the pub</a></li>
+      <li><a href="/#phx-gallery">Gallery</a></li>
+      <li><a href="https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Gift vouchers</a></li>
+      <li><a href="#phx-find">Find us</a></li>
+      <li><a href="/reservations/">Book a table</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="phx-wkhero" aria-labelledby="phx-wk-h">
+  <div class="phx-wrap">
+    <p class="phx-eyebrow">The Phoenix Inn</p>
+    <h1 id="phx-wk-h">Work with us</h1>
+    <i class="phx-sprig" aria-hidden="true"></i>
+  </div>
+</section>
+
+<!-- Wording copied from The Surrey Cricketers' Work with us page, with the pub name and email changed. -->
+<section class="phx-band phx-pattern phx-wkmain" aria-labelledby="phx-wk-h2">
+  <div class="phx-wrap">
+    <div class="phx-wkcard">
+      <div class="phx-wkintro">
+        <h2 class="phx-eyebrow" id="phx-wk-h2">Work with us</h2>
+        <p class="phx-wklede">Our goal at The Phoenix Inn is to go above and beyond our customers&rsquo; expectations to provide a memorable experience, whether dining with us, drinking, experiencing our website or in conversation over the phone.</p>
+      </div>
+      <div class="phx-wkbody">
+        <p>We want to assist our team achieve professional goals whilst working at The Phoenix Inn. Team members will be given the opportunity to broaden skills from day one of employment and we will always be supported in this learning process.</p>
+        <p>We are always looking for dedicated, passionate individuals with a personality who are striving to build their career in the hospitality industry.</p>
+        <p>If you would like to be part of The Phoenix Inn Team the rewards for the successful applicants will be working in a safe, professional, challenging environment where the standards are set very high. Establishing yourself as an integral part of the team resulting in personal and financial benefits. We offer competitive packages to the right candidates.</p>
+        <p>The Phoenix Inn is committed to equal opportunities, all employees, job applicants and customers will be given equal and impartial treatment, without regard to their race, colour, religion, nationality, ethnic origin, gender, sexual orientation, marital status or disability.</p>
+      </div>
+      <div class="phx-wkcta">
+        <a class="phx-btn phx-btn--ember" href="mailto:thephoenixinnhw@gmail.com?subject=CV%20%E2%80%93%20Working%20at%20The%20Phoenix%20Inn"><span>Send your CV to thephoenixinnhw<wbr>@gmail.com</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="phx-foot" id="phx-find">
+  <div class="phx-footin">
+    <div class="phx-foottop">
+      <div class="phx-footbrand">
+        <a class="phx-footlogo" href="/" aria-label="The Phoenix Inn, home page">
+          <i class="phx-logo" aria-hidden="true"></i>
+          <b>THE PHOENIX INN</b>
+          <small>Hartley Wintney</small>
+        </a>
+        <div class="phx-footcta">
+          <a class="phx-btn phx-btn--cream" href="/reservations/">Book a table</a>
+          <a class="phx-btn phx-btn--line" href="https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Gift vouchers</a>
+        </div>
+      </div>
+      <div class="phx-footcol">
+        <h3>Find us</h3>
+        <p>Phoenix Green<br>London Road<br>Hartley Wintney, Hampshire<br>RG27 8RT</p>
+        <a class="phx-footmore" href="https://www.google.com/maps/search/?api=1&amp;query=The+Phoenix+Inn+Hartley+Wintney+RG27+8RT" target="_blank" rel="noopener">Get directions &rarr;</a>
+      </div>
+      <div class="phx-footcol">
+        <h3>Get in touch</h3>
+        <p><a href="tel:+441252842484">01252 842484</a><br><a href="mailto:thephoenixinnhw@gmail.com">thephoenixinnhw@gmail.com</a></p>
+        <ul class="phx-social">
+          <li><a href="https://www.facebook.com/phoenixinnhw" target="_blank" rel="noopener">Facebook <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://www.instagram.com/phoenixinnhw/" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="phx-footcol phx-foothours" id="phx-hours">
+        <h3>Opening hours</h3>
+        <table class="phx-hours">
+          <thead><tr><th scope="col"><span class="phx-sr">Day</span></th><th scope="col">Pub</th><th scope="col">Kitchen</th></tr></thead>
+          <tbody>
+            <tr><td>Mon</td><td>12 noon &ndash; 10pm</td><td>12 noon &ndash; 8.30pm</td></tr>
+            <tr><td>Tue</td><td>12 noon &ndash; 10pm</td><td>12 noon &ndash; 8.30pm</td></tr>
+            <tr><td>Wed</td><td>12 noon &ndash; 10.30pm</td><td>12 noon &ndash; 9pm</td></tr>
+            <tr><td>Thu</td><td>12 noon &ndash; 11pm</td><td>12 noon &ndash; 9pm</td></tr>
+            <tr><td>Fri</td><td>12 noon &ndash; midnight</td><td>12 noon &ndash; 9.30pm</td></tr>
+            <tr><td>Sat</td><td>12 noon &ndash; midnight</td><td>12 noon &ndash; 9.30pm</td></tr>
+            <tr><td>Sun</td><td>12 noon &ndash; 8pm</td><td>12 noon &ndash; 7pm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="phx-footbar">
+      <nav class="phx-footlinks" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/#phx-menus">Menus</a>
+        <a href="/#phx-christmas">Christmas</a>
+        <a href="/#phx-whatson">What&rsquo;s on</a>
+        <a href="/#phx-gallery">Gallery</a>
+        <a href="https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Vouchers</a>
+        <a href="#phx-find">Contact</a>
+        <a href="/work-with-us/" aria-current="page">Work with us</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+      </nav>
+      <p class="phx-footcopy">&copy; <span class="phx-year">2026</span> The Phoenix Inn, Hartley Wintney</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+(function () {
+  /* site menu button and the footer year, as on the homepage */
+  var root = document.getElementById('phx');
+  if (!root) return;
+  var burger = root.querySelector('.phx-burger'), nav = root.querySelector('#phx-nav');
+  var setNav = function (open) { burger.setAttribute('aria-expanded', open); nav.hidden = !open; };
+  if (burger && nav) {
+    burger.addEventListener('click', function () { setNav(nav.hidden); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
+  }
+  var yr = root.querySelector('.phx-year'); if (yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>

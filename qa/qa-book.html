@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a table · The Phoenix Inn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500&amp;display=swap">
+<style>:root{color-scheme:light}body{margin:0;background:#fcfaf0}</style>
+<link rel="stylesheet" href="file:///home/claude/phoenix/qa/node_modules/@fontsource/bodoni-moda/500.css"><link rel="stylesheet" href="file:///home/claude/phoenix/qa/node_modules/@fontsource/bodoni-moda/600.css"><link rel="stylesheet" href="file:///home/claude/phoenix/qa/node_modules/@fontsource/bodoni-moda/700.css"><link rel="stylesheet" href="file:///home/claude/phoenix/qa/node_modules/@fontsource/cormorant-garamond/500.css"><link rel="stylesheet" href="file:///home/claude/phoenix/qa/node_modules/@fontsource/cormorant-garamond/600.css"><link rel="stylesheet" href="file:///home/claude/phoenix/qa/node_modules/@fontsource/cormorant-garamond/500-italic.css"><link rel="stylesheet" href="file:///home/claude/phoenix/qa/node_modules/@fontsource/jost/400.css"><link rel="stylesheet" href="file:///home/claude/phoenix/qa/node_modules/@fontsource/jost/500.css"><style>#phx{--display:"Bodoni Moda",serif;--serif:"Cormorant Garamond",serif;--sans:"Jost",sans-serif}</style></head>
+<body>
+<style>
+/* THE PHOENIX INN · Book a table page. Shares the homepage's colours, header and footer (copied in by build.py). */
+html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
+#phx{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='84' height='140' viewBox='0 0 84 140'%3E%3Cdefs%3E%3Cpath id='m' transform='scale(0.01363)' d='M450 2172C410 2171 365 2168 338 2165C333 2164 322 2163 312 2162C293 2160 284 2158 250 2152C246 2151 239 2150 234 2148C229 2147 223 2145 221 2145C215 2143 196 2135 188 2131C164 2118 161 2098 182 2082C197 2071 228 2060 276 2049C280 2048 288 2046 292 2045C351 2032 387 2015 414 1988C458 1944 475 1883 484 1734C486 1706 486 1581 485 1548C479 1383 464 1321 420 1266C405 1247 384 1227 368 1215C364 1213 358 1208 354 1206C347 1201 308 1177 296 1171C273 1159 237 1136 214 1119C166 1083 119 1033 93 990C91 985 88 980 87 979C84 975 69 944 64 934C52 906 46 887 39 856C30 820 26 756 30 722C33 692 35 683 39 663C42 644 46 629 52 606C54 602 68 559 71 552C82 524 90 507 105 476C116 453 149 390 153 383C155 381 156 379 156 379C156 378 158 374 161 369C185 325 203 288 217 254C249 174 251 103 223 49C220 43 217 38 217 37C218 37 221 39 225 41C275 70 300 126 295 193C292 222 285 252 276 282C273 290 270 299 269 302C268 306 264 318 260 330C230 415 221 443 223 443C224 443 238 420 251 397C259 383 276 350 281 338C283 334 286 325 289 318C302 286 312 246 315 217C316 204 317 204 319 218C324 243 325 275 322 299C318 322 310 353 301 379C298 389 292 404 281 432C266 471 260 489 255 514C244 560 245 611 256 648C257 651 259 657 261 662C263 671 271 688 276 697C278 701 281 706 283 710C287 717 301 734 310 743C324 757 343 769 359 774C412 792 464 749 464 687C464 666 456 633 445 608C441 600 441 600 433 601C410 604 391 622 382 649C381 654 379 658 379 658C379 659 377 657 376 653C361 621 367 573 390 544C396 536 412 522 418 518C420 517 421 516 421 516C421 516 414 515 405 515C390 514 389 514 379 510C369 507 365 504 370 504C373 504 387 499 396 494C406 489 412 485 428 472C444 459 454 452 464 447C475 441 482 435 487 426C508 387 526 375 561 375C586 375 606 381 624 394L630 398L627 400C617 404 615 405 610 409C603 416 600 421 596 431L593 438L592 465C591 501 588 511 574 530C556 554 550 567 546 589C542 611 544 632 554 658C556 663 558 667 558 668C559 669 567 683 579 706C589 726 595 743 600 775C604 800 600 845 591 874C588 882 575 913 572 917C569 922 572 920 578 913C584 906 586 904 596 888C607 871 618 844 623 824C627 804 630 785 630 774C630 773 634 770 639 766C666 746 693 714 707 686C721 656 728 633 733 602C735 591 735 584 735 560C735 527 733 508 727 478C726 474 725 468 724 466C723 463 721 454 719 447C708 402 702 376 699 355C691 302 691 267 701 216C703 206 704 203 708 188C725 126 760 72 807 34C817 26 818 26 813 36C798 65 782 111 778 138C777 142 777 146 777 146C775 148 772 181 771 196C769 259 779 297 820 379C838 417 844 430 851 450C874 517 878 568 865 630C847 720 788 802 696 863C689 868 686 871 687 871C689 871 720 862 728 859C752 849 751 849 770 837C821 804 861 752 888 680C910 621 914 539 896 479C895 476 893 470 892 467C885 443 872 407 860 383C857 376 854 370 854 370C854 369 849 360 844 348C818 292 806 253 806 224L806 216L811 232C823 265 838 297 864 342C869 350 873 357 873 358C873 358 874 360 875 362C877 364 879 369 882 373C884 377 887 383 889 386C897 399 925 455 932 471C934 475 937 482 939 486C940 490 944 497 945 501C949 509 951 514 962 544C967 556 971 568 977 587C979 593 981 599 982 602C1002 661 1011 741 1005 802C993 917 935 1026 846 1101C839 1106 833 1112 832 1113C815 1126 778 1151 748 1168C741 1172 733 1177 730 1179C727 1181 717 1187 708 1193C699 1198 688 1206 682 1210C677 1214 671 1218 670 1219C655 1229 626 1260 612 1279C601 1294 600 1296 593 1312C586 1325 583 1332 577 1348C574 1356 566 1391 564 1406C562 1415 561 1423 560 1424C554 1458 549 1571 551 1648C553 1743 557 1798 565 1844C566 1850 568 1858 568 1860C573 1890 589 1932 602 1952C632 1998 675 2023 764 2047C848 2069 874 2085 867 2110C863 2123 829 2140 792 2148C789 2148 783 2150 778 2151C742 2159 672 2167 618 2170C562 2173 506 2173 450 2172ZM610 2120C633 2119 653 2117 687 2112C711 2109 754 2100 766 2096C770 2094 774 2093 775 2093C778 2093 785 2090 785 2089C785 2088 777 2085 760 2080C752 2077 742 2073 738 2072C733 2070 726 2068 722 2067C706 2062 671 2049 658 2043C653 2040 649 2038 649 2038C648 2038 637 2031 626 2024C611 2014 597 2001 586 1986C568 1962 555 1931 549 1902C548 1898 547 1892 546 1888C544 1876 541 1851 539 1827C533 1766 534 1477 540 1373C540 1362 539 1360 537 1368C537 1371 536 1377 534 1382C524 1424 519 1469 518 1556C516 1727 518 1843 525 1890C536 1964 562 2010 612 2042C621 2048 644 2061 652 2063C661 2067 684 2076 685 2077C688 2078 644 2088 612 2094C579 2099 513 2104 466 2106C437 2107 426 2108 427 2109C430 2111 500 2119 526 2120C546 2121 591 2121 610 2120ZM346 2079C373 2075 390 2070 411 2060C437 2047 460 2027 473 2009C475 2006 476 2004 476 2004C475 2004 471 2008 465 2013C450 2024 442 2030 422 2041C401 2052 370 2062 336 2069C328 2071 319 2073 316 2073C314 2074 305 2075 297 2076C280 2079 277 2081 288 2081C300 2082 335 2081 346 2079ZM532 1238C563 1192 611 1156 674 1131C679 1129 684 1127 686 1126C687 1125 692 1123 698 1121C742 1105 784 1083 810 1064C825 1053 829 1050 842 1038C861 1022 880 1001 897 978C940 923 968 840 971 768C972 734 967 691 959 659C957 653 954 641 952 634C950 626 949 619 949 619C948 619 948 633 948 650C948 687 946 719 941 744C941 746 939 756 937 765C933 784 920 830 917 834C917 835 914 841 911 848C904 867 889 897 880 910C878 913 876 916 876 917C876 918 855 948 846 959C819 994 777 1033 748 1051C744 1054 738 1058 734 1061C729 1065 689 1089 671 1099C663 1104 640 1118 638 1119C637 1120 633 1123 629 1125C621 1129 619 1131 602 1145C567 1173 540 1208 524 1246C519 1259 518 1261 522 1254C524 1251 529 1244 532 1238ZM412 1122C421 1121 423 1120 423 1119C423 1118 422 1118 421 1118C402 1118 354 1102 326 1087C254 1046 190 977 147 891C141 879 133 860 129 848C128 845 126 840 125 837C124 834 123 830 122 828C122 826 120 821 119 816C113 793 108 756 109 741L110 735L117 749C153 823 212 867 294 882C303 884 347 884 349 882C350 882 349 881 345 881C315 877 280 863 251 843C194 805 144 734 131 673C127 652 126 643 126 620C126 574 134 539 160 468C168 446 168 446 156 467C141 493 120 534 115 547C114 550 111 558 108 564C96 596 84 639 79 673C75 696 74 703 73 718C71 758 72 785 79 820C81 829 82 834 86 848C101 909 138 975 184 1026C231 1078 288 1111 349 1122C361 1124 399 1124 412 1122ZM506 485C517 481 522 477 532 468C540 459 541 458 550 439C558 423 561 418 565 413C574 404 587 397 600 395C609 394 605 392 594 392C571 392 555 404 541 431C526 461 514 475 495 485C492 487 489 488 489 489C488 490 498 488 506 485Z'/%3E%3C/defs%3E%3Cg fill='%23e3d7c1' fill-opacity='.45'%3E%3Cuse xlink:href='%23m' x='14' y='14'/%3E%3Cuse xlink:href='%23m' x='56' y='84'/%3E%3C/g%3E%3C/svg%3E");--cream:#fcfaf0;--paper:#fffdf7;--parch:#e3d7c1;--parch2:#efe7d6;--ink:#4a3a40;--mute:#76666b;--deep:#2c2127;--deep2:#3b2d34;--ember:#ce4720;--ember2:#b03a17;--bronze:#96763c;--gold:#dcc396;--line:rgba(74,58,64,.16);
+  --display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Jost,"Gill Sans","Trebuchet MS",sans-serif;
+  width:100%;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--sans);text-align:left;-webkit-font-smoothing:antialiased;overflow-x:clip}
+#phx *,#phx *::before,#phx *::after{box-sizing:border-box;min-width:0}
+#phx h1,#phx h2,#phx h3,#phx h4,#phx p,#phx ul,#phx ol,#phx figure,#phx table{margin:0;padding:0}
+#phx h1,#phx h2,#phx h3,#phx h4{font-family:var(--serif);font-weight:600;color:inherit;text-transform:none;letter-spacing:0;line-height:1.08;text-wrap:balance}
+#phx a{color:inherit;text-decoration:none;border:0;box-shadow:none}
+#phx img{display:block;max-width:100%;height:auto;border:0;box-shadow:none}
+#phx button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-transform:none;letter-spacing:inherit;box-shadow:none;border-radius:0;line-height:inherit}
+#phx :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+#phx svg{display:block}
+#phx .phx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#phx .phx-wrap{width:min(1180px,100% - 2*max(5vw,18px));margin-inline:auto}
+#phx .phx-band{padding:clamp(56px,8vw,104px) 0;position:relative}
+#phx .phx-pattern{background-color:var(--cream);background-image:var(--pat);background-size:84px 140px}
+#phx .phx-eyebrow{font:500 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ember);margin-bottom:12px}
+#phx .phx-h2{font-size:clamp(34px,4.6vw,52px)}
+#phx .phx-lede{font-size:17px;color:var(--mute);max-width:60ch}
+#phx .phx-head{text-align:center;margin:0 auto clamp(32px,4vw,48px);max-width:720px}
+#phx .phx-head .phx-lede{margin:14px auto 0}
+#phx .phx-sprig{width:150px;height:22px;margin:16px auto 0;color:var(--bronze)}
+#phx .phx-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#phx .phx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s,border-color .2s;border:1.5px solid transparent}
+#phx .phx-btn--ember{background:var(--ember);color:#fff}
+#phx .phx-btn--ember:hover{background:var(--ember2)}
+#phx .phx-btn--cream{background:var(--cream);color:var(--ink)}
+#phx .phx-btn--cream:hover{background:#fff}
+#phx .phx-btn--line{border-color:currentColor}
+#phx .phx-btn--line:hover{background:rgba(255,255,255,.12)}
+#phx .phx-btn--ink{border-color:var(--ink);color:var(--ink)}
+#phx .phx-btn--ink:hover{background:var(--ink);color:var(--cream)}
+#phx .phx-link{font-weight:500;color:var(--ember2);border-bottom:1px solid currentColor;padding-bottom:1px}
+#phx .phx-link:hover{color:var(--ember)}
+
+/* header */
+#phx .phx-top{position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:50;background:rgba(252,250,240,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+#phx .phx-top .phx-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+#phx .phx-brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+#phx .phx-brand svg{width:24px;height:51px;color:var(--ember);flex:none}
+#phx .phx-brand b{display:block;font:600 19px/1 var(--display);letter-spacing:.2em;white-space:nowrap}
+#phx .phx-brand small{display:block;font:500 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin-top:7px;white-space:nowrap}
+#phx .phx-top-r{display:flex;align-items:center;gap:10px}
+#phx .phx-top .phx-btn{min-height:42px;padding:0 20px}
+#phx .phx-burger{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
+#phx .phx-burger span{display:block;width:18px;height:1.5px;background:var(--ink);box-shadow:0 -6px 0 var(--ink),0 6px 0 var(--ink)}
+#phx .phx-burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+#phx .phx-burger[aria-expanded=true] span::after{content:"";display:block;width:18px;height:1.5px;background:var(--ink);transform:rotate(90deg)}
+#phx .phx-nav{border-top:1px solid var(--line);background:var(--cream)}
+#phx .phx-nav[hidden]{display:none}
+#phx .phx-nav ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 24px;padding:20px 0 26px}
+#phx .phx-nav a{display:flex;align-items:center;min-height:44px;font:500 30px/1 var(--serif);border-bottom:1px solid var(--line)}
+#phx .phx-nav a:hover{color:var(--ember)}
+/* footer (same layout as the Four Horseshoes site footer) */
+#phx .phx-foot{--on:#f4ebd3;--on2:#c9bdb0;--rule:rgba(244,235,211,.16);background:var(--deep);color:var(--on);font-size:15.5px;line-height:1.65}
+#phx .phx-foot a{transition:color .2s}
+#phx .phx-foot a:hover{color:var(--gold)}
+#phx .phx-footin{max-width:1180px;margin:0 auto;padding:80px clamp(20px,4vw,48px) 0}
+#phx .phx-foottop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.5fr);gap:40px 40px;padding-bottom:56px}
+#phx .phx-footbrand{display:flex;flex-direction:column;gap:26px;align-items:center;text-align:center}
+#phx .phx-footlogo{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--cream)}
+#phx .phx-footlogo svg{width:40px;height:85px;color:var(--cream)}
+#phx .phx-footlogo b{font:600 18px/1.15 var(--display);letter-spacing:.18em;padding-left:.18em;margin-top:6px;white-space:nowrap}
+#phx .phx-footlogo small{font:500 11px/1.4 var(--sans);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--gold)}
+#phx .phx-footcta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#phx .phx-footcta .phx-btn{min-width:190px}
+#phx .phx-foot .phx-btn--cream:hover{color:var(--ink)}
+#phx .phx-footcol{text-align:center}
+#phx .phx-footcol h3{font:500 12px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+#phx .phx-footcol p+p,#phx .phx-footcol p+.phx-footmore,#phx .phx-footcol p+.phx-social{margin-top:14px}
+#phx .phx-footmore{display:inline-block;font-weight:500;letter-spacing:.04em;border-bottom:1px solid rgba(220,195,150,.5)}
+#phx .phx-social{display:flex;flex-direction:column;align-items:center;gap:6px;list-style:none}
+#phx .phx-social a{display:inline-flex;align-items:center;gap:7px}
+#phx .phx-social svg{width:11px;height:11px;opacity:.7}
+#phx .phx-foothours{scroll-margin-top:110px}
+#phx .phx-hours{width:100%;margin:0;border:0;border-collapse:collapse;font-size:14.5px}
+#phx .phx-hours th{font:500 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--on2);text-align:center;padding:0 5px 8px;border:0;border-bottom:1px solid var(--rule);background:none}
+#phx .phx-hours td{padding:7px 5px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--on);text-align:center;white-space:nowrap;vertical-align:top;line-height:1.5}
+#phx .phx-hours th:first-child,#phx .phx-hours td:first-child{text-align:left;padding-left:0;color:var(--on2);width:3.2em}
+#phx .phx-footbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 32px;padding:24px 0 30px;border-top:1px solid var(--rule)}
+#phx .phx-footlinks{display:flex;flex-wrap:wrap;gap:8px 22px}
+#phx .phx-footlinks a{font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--on2)}
+#phx .phx-footlinks a:hover{color:var(--gold)}
+#phx .phx-footcopy{font-size:13px;color:var(--on2)}
+
+/* title band */
+#phx .phx-bkhero{padding:clamp(60px,8vw,92px) 0 clamp(52px,6vw,72px);text-align:center;color:var(--cream);
+  background:radial-gradient(110% 120% at 50% 125%,rgba(206,71,32,.5),transparent 62%),linear-gradient(180deg,var(--deep2),var(--deep))}
+#phx .phx-bkhero .phx-eyebrow{color:var(--gold)}
+#phx .phx-bkhero h1{font-size:clamp(46px,6.4vw,76px);line-height:1;color:#fff}
+#phx .phx-bklede{max-width:40ch;text-wrap:balance;margin:16px auto 0;font:italic 500 clamp(19px,2.2vw,23px)/1.4 var(--serif);color:rgba(252,250,240,.8)}
+#phx .phx-bkhero .phx-sprig{color:var(--gold)}
+
+/* booking form and the cards beside it */
+#phx .phx-bkmain{padding-top:clamp(32px,4vw,48px)}
+#phx .phx-bkgrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+#phx .phx-bkform{background:var(--paper);border-radius:14px;box-shadow:0 18px 50px rgba(44,33,39,.16);padding:clamp(20px,3vw,36px)}
+#phx .phx-bkform>h2{font-size:clamp(28px,3vw,34px)}
+#phx .phx-bksub{font-size:15px;color:var(--mute);margin:6px 0 22px}
+#phx .phx-bkalt{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-align:center}
+#phx .phx-bkalt a,#phx .phx-bkfind a{font-weight:500;color:var(--ember2);text-decoration:underline;text-underline-offset:3px}
+#phx .phx-bkaside{display:grid;gap:20px}
+#phx .phx-bkcard{border-radius:14px;padding:clamp(24px,2.6vw,32px);background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 36px rgba(44,33,39,.08)}
+#phx .phx-bkcard h2{font-size:clamp(28px,2.8vw,34px);margin-bottom:12px}
+#phx .phx-bkcard p{font-size:15.5px;color:var(--mute)}
+#phx .phx-bkcard--dark{text-align:center;color:var(--cream);border-color:var(--deep);
+  background:radial-gradient(120% 90% at 50% 120%,rgba(206,71,32,.38),transparent 60%),var(--deep)}
+#phx .phx-bkcard--dark .phx-eyebrow{color:var(--gold)}
+#phx .phx-bkcard--dark h2{color:#fff}
+#phx .phx-bkcard--dark p{color:rgba(252,250,240,.76)}
+#phx .phx-bkphone{display:block;margin:20px 0 22px;font:600 clamp(28px,3vw,34px)/1 var(--display);letter-spacing:.06em;color:#fff;white-space:nowrap;transition:color .2s}
+#phx .phx-bkphone:hover{color:var(--gold)}
+#phx .phx-bkcard--dark .phx-btns{justify-content:center}
+#phx .phx-bkcard--dark .phx-btn--cream:hover{color:var(--ink)}
+#phx .phx-bkfind{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 14px}
+#phx .phx-bkfind svg{width:24px;height:24px;color:var(--ember);margin-top:2px}
+#phx .phx-bkfind h2{font-size:26px;margin:0 0 6px}
+
+/* ResDiary booking form (Standard widget), restyled to match the site. ResDiary's own theme still sets
+   what it asks and the times it offers; this only changes how it looks on this page. */
+#phx #rd-widget-frame{width:100%;margin:0;min-height:520px;color:var(--ink)}
+#phx #rd-widget-frame #rd-widget-root{max-width:none!important;width:100%!important;margin:0!important;font-family:var(--sans)!important;color:var(--ink)!important}
+#phx #rd-widget-frame .rd-widget-content{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#phx #rd-widget-frame .rd-widget-content :is(div,span,p,label,li,td,th,input,textarea,select,button,a,strong,b):not(.glyphicon):not([class*="rd-icons"]):not([class*="iti__flag"]){font-family:var(--sans)!important}
+#phx #rd-widget-frame h3,#phx #rd-widget-frame h4{margin:0 0 16px!important;font-family:var(--serif)!important;font-size:26px!important;font-weight:600!important;line-height:1.15!important;text-transform:none!important;color:var(--ink)!important}
+#phx #rd-widget-frame a{color:var(--ember2)!important}
+#phx #rd-widget-frame .logo-panel,#phx #rd-widget-frame .custom-logo{display:none!important}
+#phx #rd-widget-frame .col-sm-9:has(#booking-summary-panel){width:100%!important;float:none!important}
+#phx #rd-widget-frame #booking-summary-panel{margin:0 0 22px!important;border:0!important;border-radius:10px!important;background:var(--parch2)!important;box-shadow:none!important}
+#phx #rd-widget-frame .booking-summary{padding:13px 16px!important;font-size:15px!important;font-weight:500;text-align:center;color:var(--ink)!important}
+#phx #rd-widget-frame .booking-summary .glyphicon{color:var(--ember)!important;margin:0 4px 0 8px}
+#phx #rd-widget-frame .form-group{margin-bottom:20px!important}
+#phx #rd-widget-frame .form-group>label:not(.sr-only){display:block;margin:0 0 8px!important;font-size:12px!important;font-weight:500!important;line-height:1.3!important;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)!important}
+/* party size, area and time boxes */
+#phx #rd-widget-frame .input-group.dropdown-selected{display:flex!important;width:100%!important;border:1px solid rgba(74,58,64,.28)!important;border-radius:10px!important;background:#fff!important;overflow:hidden;transition:border-color .2s}
+#phx #rd-widget-frame .input-group.dropdown-selected:hover,#phx #rd-widget-frame .input-group.dropdown-selected:focus-within{border-color:var(--ember)!important}
+#phx #rd-widget-frame .input-group.dropdown-selected>.form-control{flex:1 1 auto;display:flex!important;align-items:center;width:auto!important;height:50px!important;margin:0!important;padding:0 14px!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;font-size:15.5px!important;font-weight:500!important;color:var(--ink)!important;cursor:pointer}
+#phx #rd-widget-frame .time-dropdown-input p,#phx #rd-widget-frame .selected-timeslot-text{margin:0!important;font-size:15.5px!important;color:var(--ink)!important}
+#phx #rd-widget-frame .input-group.dropdown-selected>.input-group-addon{display:flex!important;align-items:center;justify-content:center;flex:0 0 50px;width:50px!important;height:50px!important;padding:0!important;border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;background:var(--parch2)!important;color:var(--ember)!important}
+#phx #rd-widget-frame .drop-list-container,#phx #rd-widget-frame .time-list-container{margin-top:6px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:#fff!important;box-shadow:0 14px 30px rgba(44,33,39,.14)!important;overflow:hidden;z-index:30!important}
+#phx #rd-widget-frame .drop-list li,#phx #rd-widget-frame .time-list-container li{padding:10px 14px!important;font-size:15px!important;color:var(--ink)!important;background:#fff!important}
+#phx #rd-widget-frame .drop-list li:hover,#phx #rd-widget-frame .drop-list li.selected,#phx #rd-widget-frame .time-list-container li:hover{background:var(--parch2)!important;color:var(--ember2)!important}
+/* calendar */
+#phx #rd-widget-frame .datepicker-inline{display:block!important;width:100%!important;border:0!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget{width:100%!important;margin:0!important;padding:10px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget table{width:100%!important;margin:0!important;border:0!important;border-collapse:separate!important;border-spacing:4px!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th,#phx #rd-widget-frame .bootstrap-datetimepicker-widget td{border:0!important;background:transparent!important;box-shadow:none!important;text-align:center}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.picker-switch{font-family:var(--serif)!important;font-size:22px!important;font-weight:600!important;color:var(--ink)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.prev,#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.next{width:44px;height:44px;border-radius:50%!important;color:var(--ember)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.prev:not(.disabled):hover,#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.next:not(.disabled):hover{background:var(--parch2)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.disabled{opacity:.3}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.dow{padding:10px 0 4px!important;font-size:11px!important;font-weight:500!important;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day{height:44px!important;border-radius:8px!important;background:var(--cream)!important;color:var(--ink)!important;font-size:15px!important;font-weight:500!important;text-decoration:none!important;transition:background .15s,color .15s}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day:not(.disabled):hover{background:var(--parch2)!important;color:var(--ember2)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.disabled{background:transparent!important;color:rgba(74,58,64,.32)!important;text-decoration:line-through!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.old,#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.new{color:rgba(74,58,64,.32)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.active{background:var(--ember)!important;color:#fff!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.today::before{border-bottom-color:var(--ember)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.active.today::before{border-bottom-color:#fff!important}
+/* contact details */
+#phx #rd-widget-frame input.form-control,#phx #rd-widget-frame textarea.form-control,#phx #rd-widget-frame select.form-control{height:50px!important;padding:0 14px!important;border:1px solid rgba(74,58,64,.28)!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important;font-size:16px!important;color:var(--ink)!important}
+#phx #rd-widget-frame textarea.form-control{height:auto!important;min-height:110px;padding:12px 14px!important}
+#phx #rd-widget-frame .iti input.form-control{padding-left:52px!important}
+#phx #rd-widget-frame .input-group.dropdown-selected input.form-control{height:50px!important;border:0!important;border-radius:0!important}
+#phx #rd-widget-frame input.form-control:focus,#phx #rd-widget-frame textarea.form-control:focus,#phx #rd-widget-frame select.form-control:focus{border-color:var(--ember)!important;box-shadow:0 0 0 3px rgba(206,71,32,.15)!important;outline:0!important}
+#phx #rd-widget-frame .help-block{display:block;margin-top:6px;font-size:13px!important;color:var(--mute)!important}
+#phx #rd-widget-frame .has-error .help-block{color:var(--ember2)!important}
+#phx #rd-widget-frame .has-error .form-control{border-color:var(--ember)!important}
+#phx #rd-widget-frame .iti{display:block;width:100%}
+/* buttons */
+#phx #rd-widget-frame .navigation-buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:6px}
+#phx #rd-widget-frame .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;height:auto!important;padding:0 26px!important;border:1.5px solid var(--ink)!important;border-radius:999px!important;background:transparent!important;color:var(--ink)!important;font-size:13px!important;font-weight:500!important;line-height:1!important;letter-spacing:.14em;text-transform:uppercase;text-shadow:none!important;box-shadow:none!important;transition:background .2s,color .2s,border-color .2s}
+#phx #rd-widget-frame .btn:hover{background:var(--ink)!important;color:var(--cream)!important}
+#phx #rd-widget-frame .btn-next,#phx #rd-widget-frame .btn-primary,#phx #rd-widget-frame .btn-success,#phx #rd-widget-frame .btn-book{border-color:var(--ember)!important;background:var(--ember)!important;color:#fff!important}
+#phx #rd-widget-frame .btn-next:hover,#phx #rd-widget-frame .btn-primary:hover,#phx #rd-widget-frame .btn-success:hover,#phx #rd-widget-frame .btn-book:hover{border-color:var(--ember2)!important;background:var(--ember2)!important;color:#fff!important}
+#phx #rd-widget-frame .btn[disabled],#phx #rd-widget-frame .btn.disabled{opacity:.45!important;cursor:not-allowed}
+#phx #rd-widget-frame .btn .glyphicon{top:0;font-size:12px}
+#phx #rd-widget-frame .btn span{display:inline-flex;align-items:center;gap:8px}
+
+/* directions */
+#phx .phx-dirs{background:var(--parch2)}
+#phx .phx-dirgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:stretch}
+#phx .phx-map{position:relative;min-height:440px;border-radius:14px;overflow:hidden;background:var(--parch);box-shadow:0 22px 46px -22px rgba(44,33,39,.4)}
+#phx .phx-map iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+#phx .phx-dirbody{display:flex;flex-direction:column;gap:24px}
+#phx .phx-addr{font:600 clamp(25px,2.6vw,30px)/1.22 var(--serif);color:var(--ink);font-style:normal}
+#phx .phx-addr small{display:block;margin-top:10px;font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze)}
+#phx .phx-ways{list-style:none;display:grid;gap:20px;padding-top:24px;border-top:1px solid var(--line)}
+#phx .phx-ways li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:start;font-size:15.5px;line-height:1.6;color:var(--mute)}
+#phx .phx-ways i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ember)}
+#phx .phx-ways i svg{width:22px;height:22px}
+#phx .phx-ways strong{display:block;margin-bottom:3px;font:600 22px/1.2 var(--serif);color:var(--ink)}
+
+@media (max-width:960px){
+  #phx .phx-bkgrid{grid-template-columns:minmax(0,1fr);max-width:720px;margin-left:auto;margin-right:auto}
+  #phx .phx-dirgrid{grid-template-columns:minmax(0,1fr)}
+  #phx .phx-map{min-height:360px}
+}
+@media (max-width:600px){
+  #phx .phx-bkform{padding:18px 14px 20px}
+  #phx .phx-bkform>h2,#phx .phx-bksub{padding:0 4px}
+  #phx #rd-widget-frame .bootstrap-datetimepicker-widget{padding:6px!important}
+  #phx #rd-widget-frame .bootstrap-datetimepicker-widget table{border-spacing:2px!important}
+  #phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day{height:40px!important;font-size:14px!important}
+  #phx #rd-widget-frame .navigation-buttons .btn{flex:1 1 auto}
+  #phx .phx-bkcard .phx-btns .phx-btn,#phx .phx-dirbody .phx-btns .phx-btn{flex:1 1 auto}
+  #phx .phx-map{min-height:300px}
+}
+@media (max-width:1100px){
+  #phx .phx-foottop{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  #phx .phx-brand small{display:none}
+  #phx .phx-brand b{font-size:16px;letter-spacing:.16em}
+  #phx .phx-top .phx-btn{padding:0 16px}
+  #phx .phx-foot{font-size:15px}
+  #phx .phx-footin{padding-top:56px}
+  #phx .phx-foottop{grid-template-columns:minmax(0,1fr);gap:34px;padding-bottom:40px}
+  #phx .phx-footbar{flex-direction:column;align-items:flex-start;padding-bottom:96px}
+}
+@media (max-width:520px){
+  #phx .phx-brand svg{display:none}
+}
+@media (max-width:760px){#phx .phx-footbar{padding-bottom:30px}}
+@media (prefers-reduced-motion:reduce){#phx *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div id="phx" class="phx">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="phx-logo" viewBox="0 0 1036 2201"><path fill="currentColor" fill-rule="evenodd" d="M450 2172C410 2171 365 2168 338 2165C333 2164 322 2163 312 2162C293 2160 284 2158 250 2152C246 2151 239 2150 234 2148C229 2147 223 2145 221 2145C215 2143 196 2135 188 2131C164 2118 161 2098 182 2082C197 2071 228 2060 276 2049C280 2048 288 2046 292 2045C351 2032 387 2015 414 1988C458 1944 475 1883 484 1734C486 1706 486 1581 485 1548C479 1383 464 1321 420 1266C405 1247 384 1227 368 1215C364 1213 358 1208 354 1206C347 1201 308 1177 296 1171C273 1159 237 1136 214 1119C166 1083 119 1033 93 990C91 985 88 980 87 979C84 975 69 944 64 934C52 906 46 887 39 856C30 820 26 756 30 722C33 692 35 683 39 663C42 644 46 629 52 606C54 602 68 559 71 552C82 524 90 507 105 476C116 453 149 390 153 383C155 381 156 379 156 379C156 378 158 374 161 369C185 325 203 288 217 254C249 174 251 103 223 49C220 43 217 38 217 37C218 37 221 39 225 41C275 70 300 126 295 193C292 222 285 252 276 282C273 290 270 299 269 302C268 306 264 318 260 330C230 415 221 443 223 443C224 443 238 420 251 397C259 383 276 350 281 338C283 334 286 325 289 318C302 286 312 246 315 217C316 204 317 204 319 218C324 243 325 275 322 299C318 322 310 353 301 379C298 389 292 404 281 432C266 471 260 489 255 514C244 560 245 611 256 648C257 651 259 657 261 662C263 671 271 688 276 697C278 701 281 706 283 710C287 717 301 734 310 743C324 757 343 769 359 774C412 792 464 749 464 687C464 666 456 633 445 608C441 600 441 600 433 601C410 604 391 622 382 649C381 654 379 658 379 658C379 659 377 657 376 653C361 621 367 573 390 544C396 536 412 522 418 518C420 517 421 516 421 516C421 516 414 515 405 515C390 514 389 514 379 510C369 507 365 504 370 504C373 504 387 499 396 494C406 489 412 485 428 472C444 459 454 452 464 447C475 441 482 435 487 426C508 387 526 375 561 375C586 375 606 381 624 394L630 398L627 400C617 404 615 405 610 409C603 416 600 421 596 431L593 438L592 465C591 501 588 511 574 530C556 554 550 567 546 589C542 611 544 632 554 658C556 663 558 667 558 668C559 669 567 683 579 706C589 726 595 743 600 775C604 800 600 845 591 874C588 882 575 913 572 917C569 922 572 920 578 913C584 906 586 904 596 888C607 871 618 844 623 824C627 804 630 785 630 774C630 773 634 770 639 766C666 746 693 714 707 686C721 656 728 633 733 602C735 591 735 584 735 560C735 527 733 508 727 478C726 474 725 468 724 466C723 463 721 454 719 447C708 402 702 376 699 355C691 302 691 267 701 216C703 206 704 203 708 188C725 126 760 72 807 34C817 26 818 26 813 36C798 65 782 111 778 138C777 142 777 146 777 146C775 148 772 181 771 196C769 259 779 297 820 379C838 417 844 430 851 450C874 517 878 568 865 630C847 720 788 802 696 863C689 868 686 871 687 871C689 871 720 862 728 859C752 849 751 849 770 837C821 804 861 752 888 680C910 621 914 539 896 479C895 476 893 470 892 467C885 443 872 407 860 383C857 376 854 370 854 370C854 369 849 360 844 348C818 292 806 253 806 224L806 216L811 232C823 265 838 297 864 342C869 350 873 357 873 358C873 358 874 360 875 362C877 364 879 369 882 373C884 377 887 383 889 386C897 399 925 455 932 471C934 475 937 482 939 486C940 490 944 497 945 501C949 509 951 514 962 544C967 556 971 568 977 587C979 593 981 599 982 602C1002 661 1011 741 1005 802C993 917 935 1026 846 1101C839 1106 833 1112 832 1113C815 1126 778 1151 748 1168C741 1172 733 1177 730 1179C727 1181 717 1187 708 1193C699 1198 688 1206 682 1210C677 1214 671 1218 670 1219C655 1229 626 1260 612 1279C601 1294 600 1296 593 1312C586 1325 583 1332 577 1348C574 1356 566 1391 564 1406C562 1415 561 1423 560 1424C554 1458 549 1571 551 1648C553 1743 557 1798 565 1844C566 1850 568 1858 568 1860C573 1890 589 1932 602 1952C632 1998 675 2023 764 2047C848 2069 874 2085 867 2110C863 2123 829 2140 792 2148C789 2148 783 2150 778 2151C742 2159 672 2167 618 2170C562 2173 506 2173 450 2172ZM610 2120C633 2119 653 2117 687 2112C711 2109 754 2100 766 2096C770 2094 774 2093 775 2093C778 2093 785 2090 785 2089C785 2088 777 2085 760 2080C752 2077 742 2073 738 2072C733 2070 726 2068 722 2067C706 2062 671 2049 658 2043C653 2040 649 2038 649 2038C648 2038 637 2031 626 2024C611 2014 597 2001 586 1986C568 1962 555 1931 549 1902C548 1898 547 1892 546 1888C544 1876 541 1851 539 1827C533 1766 534 1477 540 1373C540 1362 539 1360 537 1368C537 1371 536 1377 534 1382C524 1424 519 1469 518 1556C516 1727 518 1843 525 1890C536 1964 562 2010 612 2042C621 2048 644 2061 652 2063C661 2067 684 2076 685 2077C688 2078 644 2088 612 2094C579 2099 513 2104 466 2106C437 2107 426 2108 427 2109C430 2111 500 2119 526 2120C546 2121 591 2121 610 2120ZM346 2079C373 2075 390 2070 411 2060C437 2047 460 2027 473 2009C475 2006 476 2004 476 2004C475 2004 471 2008 465 2013C450 2024 442 2030 422 2041C401 2052 370 2062 336 2069C328 2071 319 2073 316 2073C314 2074 305 2075 297 2076C280 2079 277 2081 288 2081C300 2082 335 2081 346 2079ZM532 1238C563 1192 611 1156 674 1131C679 1129 684 1127 686 1126C687 1125 692 1123 698 1121C742 1105 784 1083 810 1064C825 1053 829 1050 842 1038C861 1022 880 1001 897 978C940 923 968 840 971 768C972 734 967 691 959 659C957 653 954 641 952 634C950 626 949 619 949 619C948 619 948 633 948 650C948 687 946 719 941 744C941 746 939 756 937 765C933 784 920 830 917 834C917 835 914 841 911 848C904 867 889 897 880 910C878 913 876 916 876 917C876 918 855 948 846 959C819 994 777 1033 748 1051C744 1054 738 1058 734 1061C729 1065 689 1089 671 1099C663 1104 640 1118 638 1119C637 1120 633 1123 629 1125C621 1129 619 1131 602 1145C567 1173 540 1208 524 1246C519 1259 518 1261 522 1254C524 1251 529 1244 532 1238ZM412 1122C421 1121 423 1120 423 1119C423 1118 422 1118 421 1118C402 1118 354 1102 326 1087C254 1046 190 977 147 891C141 879 133 860 129 848C128 845 126 840 125 837C124 834 123 830 122 828C122 826 120 821 119 816C113 793 108 756 109 741L110 735L117 749C153 823 212 867 294 882C303 884 347 884 349 882C350 882 349 881 345 881C315 877 280 863 251 843C194 805 144 734 131 673C127 652 126 643 126 620C126 574 134 539 160 468C168 446 168 446 156 467C141 493 120 534 115 547C114 550 111 558 108 564C96 596 84 639 79 673C75 696 74 703 73 718C71 758 72 785 79 820C81 829 82 834 86 848C101 909 138 975 184 1026C231 1078 288 1111 349 1122C361 1124 399 1124 412 1122ZM506 485C517 481 522 477 532 468C540 459 541 458 550 439C558 423 561 418 565 413C574 404 587 397 600 395C609 394 605 392 594 392C571 392 555 404 541 431C526 461 514 475 495 485C492 487 489 488 489 489C488 490 498 488 506 485Z"/></symbol>
+    <symbol id="phx-sprig-s" viewBox="0 0 494 68"><path fill="currentColor" fill-rule="evenodd" d="M345.8 65.3C344.3 64.9 344.3 64.5 345.8 60.2C346.6 57.6 348.4 54.7 349.6 53.7C355.4 49.2 357.5 41.4 354.7 34.7C353.5 32.0 351.7 30.7 344.0 27.0C335.2 22.9 334.1 22.6 326.1 22.6C319.3 22.6 316.6 23.0 313.5 24.6C309.9 26.5 309.1 26.6 306.0 25.4C301.3 23.7 300.5 23.7 302.0 25.5C303.3 27.1 301.6 28.4 298.9 27.9C296.7 27.5 288.1 29.0 287.6 29.9C287.3 30.4 289.9 31.0 293.5 31.3C297.0 31.6 301.5 32.6 303.6 33.5C306.4 34.7 308.1 34.8 310.9 34.0C316.1 32.6 318.0 32.7 317.4 34.5C316.9 35.6 317.5 36.0 319.8 36.0C323.6 36.0 328.0 37.6 328.0 39.0C328.0 39.5 327.3 40.0 326.4 40.0C323.9 40.0 325.4 42.5 328.1 42.8C332.3 43.4 335.3 48.0 331.5 48.0C329.2 48.0 329.7 49.6 332.5 50.8C335.6 52.2 336.0 56.0 333.1 56.0C332.0 56.0 330.4 55.0 329.6 53.8C328.4 52.1 327.8 51.8 326.8 52.8C324.8 54.8 323.1 54.2 321.4 50.8C319.2 46.4 319.2 46.4 317.7 48.4C316.4 50.1 316.2 50.1 314.2 47.5C313.0 46.0 312.0 44.1 312.0 43.3C312.0 42.3 311.4 42.1 310.0 42.5C308.5 43.0 307.9 42.5 307.4 40.3C307.1 38.8 306.7 37.0 306.5 36.4C305.9 34.2 296.3 32.7 282.0 32.4C274.0 32.2 266.2 32.3 264.6 32.6C259.4 33.7 264.6 35.4 273.2 35.5C281.8 35.6 283.0 36.2 281.2 39.0C280.1 40.8 280.3 41.0 282.4 41.0C288.8 41.0 292.2 44.7 287.8 46.7C285.6 47.7 285.8 47.8 289.6 48.9C294.4 50.2 296.0 52.8 293.4 54.7C292.4 55.4 291.8 56.1 292.1 56.3C292.3 56.5 293.7 57.4 295.2 58.3C296.8 59.3 298.0 60.7 298.0 61.5C298.0 63.5 296.3 63.4 295.1 61.2C294.2 59.6 294.0 59.6 292.6 61.5C291.2 63.4 291.1 63.4 289.9 60.7C288.4 57.5 287.0 57.2 287.0 60.1C287.0 63.4 284.7 61.8 282.1 56.7C279.9 52.1 279.7 52.0 278.6 54.1C276.9 57.4 275.8 56.9 274.3 52.0C273.5 49.5 272.6 46.9 272.4 46.1C272.0 45.0 271.7 45.1 270.6 46.5C269.3 48.3 269.2 48.2 267.7 45.4C266.9 43.8 265.9 41.0 265.5 39.3C264.5 34.4 258.5 33.0 249.8 35.6C248.6 36.0 248.0 35.6 248.0 34.6C248.0 33.7 248.1 33.0 248.2 32.9C248.4 32.9 253.5 32.3 259.6 31.5C271.9 30.0 276.7 28.2 277.6 24.5C278.4 21.1 277.4 20.0 274.1 20.6C271.1 21.2 267.0 19.6 267.0 17.9C267.0 17.3 266.2 15.6 265.2 14.2C262.3 10.1 261.9 8.2 263.6 6.5C265.0 5.2 265.5 5.2 268.8 6.7C270.8 7.6 273.5 8.3 274.8 8.3C278.1 8.2 280.5 12.2 279.2 15.7C278.7 17.3 278.5 19.9 278.7 21.6C279.0 23.4 278.7 25.7 278.1 26.9C276.4 29.9 279.2 29.7 285.5 26.2C289.1 24.2 291.0 22.3 292.8 18.8C295.0 14.5 298.0 11.8 298.0 14.0C298.0 15.8 300.8 15.0 301.4 13.2C301.8 12.1 303.2 10.3 304.6 8.9L307.1 6.6L307.7 8.9L308.3 11.2L310.4 8.7C313.0 5.5 316.8 4.3 317.6 6.3C318.1 7.6 318.5 7.6 321.2 6.3C323.9 4.9 324.3 4.9 325.8 6.3C327.2 7.7 327.0 8.1 323.5 10.1C320.2 12.1 320.0 12.5 321.4 13.5C325.6 16.7 321.3 19.8 314.6 18.6C310.8 17.9 309.2 19.1 311.4 20.9C313.3 22.5 335.3 18.2 340.2 15.3C342.0 14.3 344.3 11.6 345.5 9.2C346.6 6.9 347.9 5.0 348.3 5.0C349.5 5.0 348.1 9.1 345.9 12.2C343.2 16.1 343.2 16.1 351.2 13.9C368.9 9.0 375.1 6.8 377.0 4.8C379.1 2.5 380.6 2.9 379.6 5.5C378.9 7.5 376.5 8.4 358.5 13.1C333.4 19.7 331.0 20.8 337.7 22.4C339.3 22.8 345.8 25.6 352.2 28.7L363.9 34.3L369.6 33.1C372.7 32.4 375.9 31.0 376.8 29.9C382.1 23.8 382.0 23.9 384.0 25.0C385.7 25.9 386.2 25.5 387.9 22.1C390.3 17.5 392.9 16.1 393.7 19.0C394.3 21.2 395.5 21.6 396.5 20.0C396.8 19.4 398.5 18.3 400.2 17.4C403.1 15.9 403.4 15.9 404.6 17.5C405.6 18.9 406.4 19.0 408.7 18.3C410.2 17.7 412.1 17.5 412.7 17.7C414.9 18.5 412.2 21.9 408.7 22.8C406.8 23.4 405.6 24.3 405.8 25.1C406.3 27.3 402.9 29.0 398.1 29.0C394.6 29.0 393.9 29.3 394.8 30.2C397.1 32.5 396.0 33.3 391.0 32.6C386.8 32.0 386.1 32.2 386.6 33.5C387.4 35.4 384.7 35.4 380.5 33.6C378.0 32.5 376.8 32.5 373.6 33.7C371.5 34.4 368.8 35.0 367.6 35.0C363.9 35.1 369.4 38.8 375.9 40.5C379.0 41.4 383.6 42.7 386.1 43.6C391.4 45.3 394.5 44.8 410.5 39.7C419.5 36.8 421.1 35.9 426.5 30.7C431.9 25.5 434.0 24.1 434.0 25.5C434.0 25.8 432.1 28.1 429.9 30.5C427.6 33.0 425.9 35.2 426.1 35.5C426.4 35.7 431.7 34.6 437.9 32.9C444.1 31.3 449.9 30.0 450.9 30.0C451.8 30.0 458.1 27.3 464.9 24.0C471.7 20.7 477.6 18.0 478.1 18.0C480.9 18.0 477.7 20.1 467.4 24.9C453.0 31.7 453.5 32.7 473.5 36.1C479.5 37.1 481.2 37.0 485.3 35.6C491.1 33.6 494.0 33.6 494.0 35.4C494.0 36.2 492.4 37.0 490.1 37.4C484.7 38.2 484.2 39.6 488.5 41.4C490.4 42.2 492.0 43.6 492.0 44.4C492.0 46.6 491.2 46.5 482.7 42.4C478.5 40.4 471.8 38.3 467.5 37.5C463.3 36.8 459.1 35.6 458.2 34.8C454.6 31.7 450.6 30.8 445.6 32.1C440.9 33.3 439.2 34.4 440.9 35.4C441.4 35.7 443.1 35.3 444.8 34.4C447.0 33.4 448.4 33.2 449.7 33.9C450.7 34.4 452.8 35.1 454.3 35.5C456.2 35.9 457.0 36.6 456.8 37.8C456.6 39.1 457.4 39.6 460.4 40.0C464.6 40.5 466.3 42.5 463.3 43.3C461.8 43.6 462.0 43.9 464.2 44.8C465.6 45.4 467.1 46.3 467.4 46.9C468.5 48.6 465.9 49.3 463.4 48.0C461.6 47.0 460.7 47.0 459.7 47.9C458.6 48.7 457.7 48.6 455.9 47.2C454.6 46.1 452.9 45.5 452.3 45.7C451.6 46.0 449.0 44.1 446.5 41.6C441.9 37.0 437.3 35.3 432.7 36.3C431.5 36.5 424.2 38.4 416.5 40.4C408.8 42.5 400.8 44.6 398.8 45.1C394.1 46.3 393.9 47.6 398.2 48.4C402.3 49.2 403.7 49.2 407.6 48.4C410.1 47.9 411.1 48.2 412.3 50.0C413.2 51.2 414.9 52.8 416.1 53.4C417.3 54.0 418.9 55.5 419.8 56.7C421.1 58.8 421.0 59.0 418.5 60.0C416.6 60.7 414.0 60.7 410.3 60.0C403.3 58.8 403.0 58.5 403.0 54.5C403.0 50.9 401.8 50.0 396.7 50.0C394.9 50.0 391.8 48.9 389.8 47.5C386.9 45.5 378.7 43.0 375.4 43.0C375.2 43.0 376.3 44.9 378.0 47.2C379.6 49.4 381.0 51.9 381.0 52.7C381.0 55.3 379.0 54.0 377.0 50.0C374.5 45.1 371.0 41.8 364.4 38.0C357.8 34.2 356.8 34.2 358.1 38.0C359.6 42.0 357.9 46.7 352.9 52.7C349.6 56.7 349.0 58.1 349.2 61.4C349.5 65.3 348.8 66.1 345.8 65.3ZM114.2 63.2C114.7 60.6 119.9 58.5 139.0 53.4C161.8 47.4 161.9 47.3 154.4 44.5C151.2 43.3 144.7 40.4 140.0 38.0C132.5 34.2 131.0 33.8 126.5 34.3C119.8 35.0 116.8 36.5 114.7 40.2C113.3 42.6 112.5 43.1 110.6 42.6C108.7 42.1 107.9 42.7 105.9 45.8C103.1 50.2 100.3 51.1 99.8 47.9C99.5 45.7 99.5 45.7 96.4 48.3C92.8 51.4 90.5 51.7 89.2 49.4C88.5 48.1 87.9 48.0 86.2 48.9C83.7 50.2 80.0 50.3 80.0 49.1C80.0 47.4 82.9 45.2 85.9 44.5C87.8 44.1 88.7 43.4 88.4 42.6C87.6 40.5 90.9 38.6 95.1 38.7C98.9 38.9 100.2 37.8 97.9 36.4C95.7 35.1 99.6 34.0 103.1 35.0C107.6 36.3 108.0 36.3 107.4 34.5C106.7 32.7 109.8 32.5 113.5 34.2C115.5 35.1 117.2 35.0 122.1 33.5L128.2 31.6L122.8 28.9C119.9 27.3 116.5 26.1 115.3 26.0C114.0 26.0 110.8 25.2 108.1 24.1C102.6 22.0 101.7 22.2 85.2 27.4C73.9 31.0 71.2 32.5 65.9 38.4C60.0 44.8 58.3 43.8 63.9 37.3C66.1 34.7 67.5 32.4 67.0 32.2C66.5 32.0 61.9 33.0 56.8 34.3C51.7 35.7 45.9 37.1 44.0 37.4C42.1 37.7 35.4 40.5 29.1 43.5C22.8 46.6 16.9 48.9 16.1 48.7C15.2 48.5 19.9 45.8 26.5 42.6L38.5 36.8L34.5 35.0C28.7 32.4 14.1 30.0 11.0 31.2C9.6 31.7 6.6 32.5 4.2 32.9C-1.7 34.1 -1.5 31.6 4.5 30.1C9.5 28.8 9.6 27.9 5.0 26.0C3.1 25.2 2.0 24.0 2.0 22.8C2.0 21.7 2.3 21.0 2.8 21.2C3.2 21.3 6.6 23.0 10.4 24.9C14.1 26.7 20.9 28.9 25.4 29.8C29.8 30.7 34.6 32.2 36.0 33.2C37.4 34.2 40.1 35.3 42.1 35.6C46.0 36.3 54.0 34.5 54.0 33.0C54.0 31.7 50.3 31.7 49.5 33.0C49.2 33.5 47.8 34.0 46.4 34.0C45.1 34.0 44.0 33.5 44.0 33.0C44.0 32.5 42.4 32.0 40.5 32.0C37.7 32.0 37.0 31.6 37.0 30.0C37.0 28.5 36.3 28.0 34.2 28.0C29.8 28.0 28.1 26.4 30.5 24.6C32.2 23.3 32.3 23.1 30.8 23.0C28.4 23.0 25.6 20.0 26.9 18.7C27.6 18.0 28.6 18.2 30.2 19.2C31.9 20.3 32.9 20.4 34.2 19.6C35.5 18.8 36.4 19.1 38.3 20.9C40.1 22.5 41.0 22.8 41.5 22.0C42.0 21.2 44.0 22.5 47.4 25.8C53.9 32.1 57.1 32.7 68.3 29.6C72.8 28.3 81.6 25.9 87.8 24.4C93.9 22.8 99.0 21.2 99.0 20.9C99.0 19.9 90.0 17.2 89.5 18.0C88.1 20.3 83.6 20.0 81.1 17.6C79.7 16.2 77.2 13.9 75.7 12.5C73.3 10.3 73.0 9.7 74.1 8.3C75.2 7.1 76.7 6.9 81.9 7.4C89.4 8.2 91.0 9.2 91.0 13.1C91.0 16.4 93.3 18.0 98.3 18.0C100.2 18.0 102.8 18.8 104.1 19.8C107.2 22.2 112.5 24.0 116.3 24.0L119.3 24.0L117.3 21.7C115.3 19.6 113.0 15.7 113.0 14.6C113.0 12.8 115.2 14.5 116.6 17.2C119.1 22.2 122.9 25.8 129.6 29.6C137.1 33.8 137.0 33.8 135.8 29.1C134.6 24.5 136.2 20.5 141.7 14.1C144.8 10.4 145.1 9.6 144.5 6.0C143.9 2.2 143.9 2.0 146.4 2.0C148.3 2.0 149.0 2.5 149.0 4.0C149.0 7.3 146.5 12.3 143.5 15.0C138.3 19.8 136.7 26.0 139.0 32.7C140.1 35.7 147.5 40.2 156.9 43.5C163.3 45.7 174.1 45.5 180.0 42.9C184.7 40.9 185.2 40.8 189.0 42.4C193.0 44.0 194.1 43.5 191.8 41.2C190.9 40.3 191.5 40.0 194.4 40.0C196.9 40.0 198.7 40.6 199.5 41.7C200.6 43.2 201.1 43.3 203.6 42.0L206.5 40.6L203.0 39.9C200.3 39.4 200.0 39.2 202.0 39.1C207.7 38.8 207.3 37.2 201.4 36.5C198.2 36.1 193.6 35.1 191.2 34.3C187.3 33.0 184.3 33.1 178.8 34.6C177.5 35.0 177.0 34.6 177.0 33.2C177.0 31.6 176.3 31.3 173.0 31.3C169.2 31.3 166.0 29.7 166.0 27.9C166.0 27.4 166.7 27.0 167.5 27.0C168.3 27.0 169.0 26.6 169.0 26.0C169.0 25.4 168.1 25.0 166.9 25.0C162.1 25.0 159.2 21.1 162.6 19.2C163.9 18.5 163.8 18.1 161.6 16.6C160.2 15.7 159.0 14.3 159.0 13.5C159.0 10.9 161.2 10.8 163.9 13.4C166.3 15.7 166.6 15.8 167.7 14.2C168.8 12.6 169.1 12.7 171.0 14.9C172.1 16.2 173.5 18.0 174.0 18.9C174.9 20.3 175.1 20.3 176.0 19.0C177.3 16.9 180.1 18.8 181.3 22.6C182.6 26.4 182.7 26.5 184.4 25.1C185.7 24.0 186.0 24.3 186.5 26.7C186.9 28.2 187.3 30.0 187.5 30.7C188.3 33.2 198.2 35.1 210.5 35.1C228.7 35.2 231.2 35.1 231.8 34.5C233.1 33.2 230.2 32.5 221.7 32.0C213.0 31.5 212.5 31.4 212.7 29.4C212.9 27.6 212.3 27.1 209.6 26.6C205.0 25.7 202.9 23.3 205.3 21.5C207.5 19.9 207.5 19.0 205.2 19.0C202.8 19.0 199.0 16.2 199.0 14.4C199.0 13.6 199.7 13.0 200.5 13.0C202.9 13.0 202.2 11.2 199.0 9.3C197.3 8.4 196.0 7.0 196.0 6.3C196.0 4.7 197.2 4.6 198.8 6.2C199.6 7.0 200.3 7.0 201.6 5.9C202.8 5.0 203.4 4.9 203.7 5.6C203.9 6.2 204.7 7.6 205.5 8.6C206.9 10.4 206.9 10.4 207.0 8.2C207.0 3.3 210.2 6.0 213.1 13.5C214.3 16.5 214.3 16.5 214.9 14.1C216.3 8.8 219.2 11.0 220.5 18.3C221.2 22.0 222.3 22.9 223.5 21.0C224.7 19.1 226.8 21.9 228.1 27.0C229.3 31.5 229.7 32.0 232.8 32.6C234.7 33.0 238.4 33.0 241.1 32.7C244.9 32.2 246.0 32.4 246.0 33.5C246.0 34.4 244.0 35.0 239.2 35.4C222.7 36.9 216.8 39.2 216.2 44.3C215.9 46.8 216.1 47.0 219.9 46.8C223.8 46.7 227.5 48.4 226.5 50.0C226.2 50.4 226.7 51.4 227.6 52.1C230.3 54.3 231.9 58.4 230.9 60.3C229.7 62.4 227.4 62.5 223.6 60.5C222.1 59.7 219.7 59.0 218.4 59.0C215.3 59.0 213.4 54.7 214.9 51.3C215.4 50.1 215.6 47.5 215.3 45.6C215.0 43.4 215.2 41.4 216.0 40.5C218.6 37.4 215.6 37.6 209.2 41.0C204.0 43.8 202.5 45.2 201.8 47.6C200.7 51.8 197.5 54.7 195.7 53.1C194.6 52.2 193.7 52.8 191.6 56.0C188.9 60.1 186.0 61.3 186.0 58.3C186.0 57.0 185.4 57.2 183.2 59.3C180.4 62.0 177.6 62.8 176.6 61.1C176.2 60.6 174.8 60.6 173.1 61.3C167.0 63.6 165.5 60.0 171.2 56.7L174.3 54.9L172.1 53.4C168.5 50.9 171.1 49.0 178.2 49.0C182.5 49.0 184.1 48.7 183.8 47.8C183.1 45.7 178.9 45.8 168.0 48.0C154.3 50.8 149.5 53.6 147.5 60.1C147.1 61.1 146.4 62.0 145.9 62.0C144.5 62.0 145.8 58.2 148.2 54.8C150.6 51.3 151.2 51.3 134.7 56.0C121.2 59.8 116.0 62.0 116.0 64.0C116.0 64.6 115.5 65.0 114.9 65.0C114.3 65.0 114.0 64.2 114.2 63.2ZM181.2 56.2C181.8 56.4 182.6 55.7 182.8 54.8C183.3 52.3 181.6 52.6 178.3 55.6C176.0 57.6 175.9 57.9 177.7 57.0C178.9 56.5 180.5 56.1 181.2 56.2ZM290.0 55.0C290.0 53.9 289.3 53.0 288.5 53.0C287.2 53.0 287.1 53.4 288.0 55.0C288.6 56.1 289.3 57.0 289.5 57.0C289.8 57.0 290.0 56.1 290.0 55.0ZM188.2 51.9C189.8 51.1 190.4 51.1 191.1 52.1C191.6 53.0 192.2 52.7 193.1 50.7C193.8 49.2 195.1 47.8 196.2 47.5C197.2 47.1 198.0 46.4 198.0 45.7C198.0 44.9 197.7 44.9 196.8 45.8C196.1 46.5 194.1 47.0 192.3 47.0C189.8 47.0 189.2 47.4 189.6 48.5C190.0 49.3 189.8 50.0 189.3 50.0C188.1 50.0 184.2 52.9 185.3 53.0C185.8 53.0 187.1 52.5 188.2 51.9ZM281.6 45.5C282.4 44.8 281.5 44.0 278.7 42.8C276.6 41.8 274.6 41.0 274.5 41.0C274.3 41.0 274.7 42.3 275.3 44.0C276.4 47.0 279.2 47.7 281.6 45.5ZM325.0 45.7C325.0 44.8 310.8 35.8 310.3 36.4C309.5 37.2 313.0 41.1 314.0 40.5C314.4 40.2 316.5 41.3 318.6 42.9C322.0 45.5 325.0 46.8 325.0 45.7ZM102.6 42.2C103.1 42.3 105.0 41.5 106.8 40.3L110.1 38.3L106.3 38.4C104.2 38.4 102.1 39.0 101.7 39.7C101.2 40.5 99.7 40.7 97.7 40.4C95.5 40.0 94.9 40.1 95.9 40.8C96.9 41.5 96.9 41.9 96.0 42.5C95.1 43.1 95.1 43.4 96.1 44.0C96.8 44.5 98.3 44.2 99.6 43.4C100.8 42.6 102.2 42.0 102.6 42.2ZM182.8 29.0C182.1 27.9 180.8 27.0 180.0 27.0C179.1 27.0 176.9 25.7 175.0 24.0C171.3 20.9 167.2 19.6 170.1 22.5C172.6 25.0 181.4 30.9 182.8 30.9C183.8 31.0 183.8 30.6 182.8 29.0ZM389.1 28.8C390.7 28.8 392.0 28.4 392.0 27.8C392.0 27.2 393.5 27.0 395.5 27.2C398.2 27.5 398.7 27.3 397.8 26.3C397.1 25.4 397.1 25.0 397.9 25.0C398.5 25.0 399.0 24.5 399.0 23.9C399.0 23.4 398.6 23.2 398.0 23.5C397.4 23.8 397.0 23.6 397.0 23.0C397.0 22.4 395.7 22.9 394.1 24.1C392.5 25.3 390.8 26.0 390.3 25.7C389.9 25.4 388.1 26.3 386.5 27.7C384.8 29.1 384.1 29.9 384.9 29.5C385.7 29.0 387.6 28.7 389.1 28.8ZM218.8 24.2C217.3 20.8 216.0 19.2 216.0 20.9C216.0 21.6 215.6 21.8 215.0 21.5C214.5 21.2 213.3 21.3 212.3 21.8C210.9 22.6 211.4 23.1 215.1 24.8C217.5 25.9 219.6 26.9 219.7 26.9C219.9 27.0 219.4 25.8 218.8 24.2ZM294.0 25.5C293.1 24.4 292.3 24.3 290.6 25.2C287.3 26.9 287.4 27.0 291.5 27.0C294.7 27.0 295.1 26.8 294.0 25.5ZM303.0 20.8C305.5 20.9 306.0 20.6 305.0 20.0C303.8 19.2 304.0 18.6 306.5 16.5C308.7 14.5 308.9 14.2 307.2 15.0C306.0 15.6 304.4 16.0 303.7 15.8C303.1 15.7 300.9 17.1 299.0 19.0C296.8 21.1 296.3 22.0 297.5 21.5C298.6 21.0 301.1 20.7 303.0 20.8ZM207.0 14.1C207.0 13.6 206.3 12.7 205.5 12.0C204.3 11.0 204.0 11.0 204.0 12.2C204.0 13.0 204.3 14.0 204.7 14.3C205.6 15.3 207.0 15.2 207.0 14.1ZM316.0 12.0C318.7 9.9 318.1 9.3 314.9 11.0C313.6 11.8 313.0 11.7 313.0 11.0C313.0 10.4 312.6 10.2 312.0 10.5C310.6 11.4 310.8 14.0 312.2 14.0C312.9 14.0 314.6 13.1 316.0 12.0Z"/></symbol>
+  </defs>
+</svg>
+<header class="phx-top">
+  <div class="phx-wrap">
+    <a class="phx-brand" href="/" aria-label="The Phoenix Inn, home page">
+      <svg aria-hidden="true"><use href="#phx-logo"/></svg>
+      <span><b>THE PHOENIX INN</b><small>Pub &amp; dining &middot; Hartley Wintney</small></span>
+    </a>
+    <div class="phx-top-r">
+      <a class="phx-btn phx-btn--ember" href="#phx-book">Book</a>
+      <button class="phx-burger" type="button" aria-expanded="false" aria-controls="phx-nav" aria-label="Open the site menu"><span></span></button>
+    </div>
+  </div>
+  <nav class="phx-nav" id="phx-nav" hidden aria-label="Site">
+    <ul class="phx-wrap">
+      <li><a href="/#phx-menus">Our menus</a></li>
+      <li><a href="/#phx-christmas">Christmas</a></li>
+      <li><a href="/#phx-whatson">What&rsquo;s on</a></li>
+      <li><a href="/#phx-about">About the pub</a></li>
+      <li><a href="/#phx-gallery">Gallery</a></li>
+      <li><a href="/#phx-vouchers">Gift vouchers</a></li>
+      <li><a href="#phx-directions">Find us</a></li>
+      <li><a href="#phx-book">Book a table</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="phx-bkhero" aria-labelledby="phx-bk-h">
+  <div class="phx-wrap">
+    <p class="phx-eyebrow">Reservations</p>
+    <h1 id="phx-bk-h">Book a table</h1>
+    <p class="phx-bklede">Lunch, dinner or a Sunday roast: pick a day, a time and how many of you are coming.</p>
+    <svg class="phx-sprig" aria-hidden="true"><use href="#phx-sprig-s"/></svg>
+  </div>
+</section>
+
+<section class="phx-band phx-pattern phx-bkmain" aria-label="Booking">
+  <div class="phx-wrap">
+    <div class="phx-bkgrid">
+      <div class="phx-bkform" id="phx-book">
+        <h2>Find a table</h2>
+        <p class="phx-bksub">Choose how many of you, a date and a time. Online booking is for up to five people.</p>
+        <!-- ResDiary booking form (Standard). It loads by itself from the script at the bottom of this block. -->
+        <div id="rd-widget-frame"></div>
+        <p class="phx-bkalt">Form not loading? Call us on <a href="tel:+441252842484">01252 842484</a> and we&rsquo;ll book you in.</p>
+      </div>
+      <aside class="phx-bkaside" aria-label="Bigger bookings and finding us">
+        <div class="phx-bkcard phx-bkcard--dark">
+          <p class="phx-eyebrow">Bigger bookings</p>
+          <h2>Six or more of you?</h2>
+          <p>For bigger tables, give us a call and we&rsquo;ll find the right spot for your group.</p>
+          <a class="phx-bkphone" href="tel:+441252842484">01252 842484</a>
+          <div class="phx-btns">
+            <a class="phx-btn phx-btn--cream" href="tel:+441252842484">Call us</a>
+            <a class="phx-btn phx-btn--line" href="mailto:thephoenixhw@gmail.com?subject=Group%20booking">Email us</a>
+          </div>
+        </div>
+        <div class="phx-bkcard phx-bkfind">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <div>
+            <h2>Finding us</h2>
+            <p>Phoenix Green, London Road, Hartley Wintney RG27&nbsp;8RT. Free parking on site.</p>
+            <p style="margin-top:10px"><a href="#phx-directions">How to get here &darr;</a></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="phx-band phx-dirs" id="phx-directions" aria-labelledby="phx-dir-h">
+  <div class="phx-wrap">
+    <div class="phx-head">
+      <p class="phx-eyebrow">Directions</p>
+      <h2 class="phx-h2" id="phx-dir-h">Finding The Phoenix</h2>
+      <p class="phx-lede">We&rsquo;re on the A30 at Phoenix Green, about a mile south-west of Hartley Wintney village, just behind the petrol station.</p>
+      <svg class="phx-sprig" aria-hidden="true"><use href="#phx-sprig-s"/></svg>
+    </div>
+    <div class="phx-dirgrid">
+      <div class="phx-map">
+        <!-- Google Maps embed: to move the pin, change the words after q= (use + for spaces). -->
+        <iframe src="https://www.google.com/maps?q=The+Phoenix+Inn,+London+Road,+Phoenix+Green,+Hartley+Wintney+RG27+8RT&amp;z=14&amp;output=embed" title="Map showing The Phoenix Inn at Phoenix Green, Hartley Wintney" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="phx-dirbody">
+        <address class="phx-addr">The Phoenix Inn<br>Phoenix Green, London Road<br>Hartley Wintney, Hampshire RG27&nbsp;8RT<small>Sat nav: RG27 8RT</small></address>
+        <ul class="phx-ways">
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5v-4l1.8-4.6A2 2 0 0 1 8.2 6.6h7.6a2 2 0 0 1 1.9 1.3l1.8 4.6v4"/><path d="M3.5 12.5h17v4h-17z"/><path d="M6 16.5v2M18 16.5v2"/><circle cx="7.5" cy="14.5" r=".6"/><circle cx="16.5" cy="14.5" r=".6"/></svg></i>
+            <span><strong>By car</strong>From the M3, come off at junction&nbsp;5 (Hook) and follow the A30 towards Hartley Wintney: you&rsquo;ll reach us just before the village. From junction&nbsp;4a, follow the signs for the A30 and Hartley Wintney, go through the village and we&rsquo;re about a mile further on.</span></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16.5v-9h3a2.6 2.6 0 0 1 0 5.2h-3"/></svg></i>
+            <span><strong>Parking</strong>Free parking in our own car park, at the front and side of the pub.</span></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12"/><circle cx="9.5" cy="13.6" r=".6"/><circle cx="14.5" cy="13.6" r=".6"/><path d="M9 16.5 7 20.5M15 16.5l2 4"/></svg></i>
+            <span><strong>By train</strong>Winchfield is the nearest station, about a mile away, on the line from London Waterloo.</span></li>
+        </ul>
+        <div class="phx-btns">
+          <a class="phx-btn phx-btn--ember" href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Phoenix+Inn,+Hartley+Wintney,+RG27+8RT" target="_blank" rel="noopener">Get directions</a>
+          <a class="phx-btn phx-btn--ink" href="tel:+441252842484">Call 01252 842484</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="phx-foot" id="phx-find">
+  <div class="phx-footin">
+    <div class="phx-foottop">
+      <div class="phx-footbrand">
+        <a class="phx-footlogo" href="/" aria-label="The Phoenix Inn, home page">
+          <svg aria-hidden="true"><use href="#phx-logo"/></svg>
+          <b>THE PHOENIX INN</b>
+          <small>Hartley Wintney</small>
+        </a>
+        <div class="phx-footcta">
+          <a class="phx-btn phx-btn--cream" href="#phx-book">Book a table</a>
+          <a class="phx-btn phx-btn--line" href="/#phx-vouchers">Gift vouchers</a>
+        </div>
+      </div>
+      <div class="phx-footcol">
+        <h3>Find us</h3>
+        <p>Phoenix Green<br>London Road<br>Hartley Wintney, Hampshire<br>RG27 8RT</p>
+        <a class="phx-footmore" href="https://www.google.com/maps/search/?api=1&amp;query=The+Phoenix+Inn+Hartley+Wintney+RG27+8RT" target="_blank" rel="noopener">Get directions &rarr;</a>
+      </div>
+      <div class="phx-footcol">
+        <h3>Get in touch</h3>
+        <p><a href="tel:+441252842484">01252 842484</a><br><a href="mailto:thephoenixhw@gmail.com">thephoenixhw@gmail.com</a></p>
+        <ul class="phx-social">
+          <li><a href="https://www.facebook.com/phoenixinnhw" target="_blank" rel="noopener">Facebook <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://www.instagram.com/phoenixinnhw/" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="phx-footcol phx-foothours" id="phx-hours">
+        <h3>Opening hours</h3>
+        <table class="phx-hours">
+          <thead><tr><th scope="col"><span class="phx-sr">Day</span></th><th scope="col">Pub</th><th scope="col">Kitchen</th></tr></thead>
+          <tbody>
+            <tr><td>Mon</td><td>12 noon &ndash; 10pm</td><td>12 noon &ndash; 8.30pm</td></tr>
+            <tr><td>Tue</td><td>12 noon &ndash; 10pm</td><td>12 noon &ndash; 8.30pm</td></tr>
+            <tr><td>Wed</td><td>12 noon &ndash; 10.30pm</td><td>12 noon &ndash; 9pm</td></tr>
+            <tr><td>Thu</td><td>12 noon &ndash; 11pm</td><td>12 noon &ndash; 9pm</td></tr>
+            <tr><td>Fri</td><td>12 noon &ndash; midnight</td><td>12 noon &ndash; 9.30pm</td></tr>
+            <tr><td>Sat</td><td>12 noon &ndash; midnight</td><td>12 noon &ndash; 9.30pm</td></tr>
+            <tr><td>Sun</td><td>12 noon &ndash; 8pm</td><td>12 noon &ndash; 7pm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="phx-footbar">
+      <nav class="phx-footlinks" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/#phx-menus">Menus</a>
+        <a href="/#phx-christmas">Christmas</a>
+        <a href="/#phx-whatson">What&rsquo;s on</a>
+        <a href="/#phx-gallery">Gallery</a>
+        <a href="/#phx-vouchers">Vouchers</a>
+        <a href="#phx-find">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+      </nav>
+      <p class="phx-footcopy">&copy; <span class="phx-year">2026</span> The Phoenix Inn, Hartley Wintney</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+{
+  const root = document.getElementById('phx');
+  if (root) {
+    const burger = root.querySelector('.phx-burger'), nav = root.querySelector('#phx-nav');
+    const setNav = open => { burger.setAttribute('aria-expanded', open); nav.hidden = !open; };
+    burger.addEventListener('click', () => setNav(nav.hidden));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
+    // ResDiary booking form (Standard, the full version). ResDiary's own loader expects $ and window.onload,
+    // which WordPress does not provide, so this loads the same form the WordPress-safe way (as on the homepage).
+    const frame = root.querySelector('#rd-widget-frame');
+    if (frame && !frame.dataset.phx) {
+      frame.dataset.phx = '1';
+      const RD = 'https://booking.resdiary.com/widget/Standard/ThePhoenixInn1/73714?includeJquery=false';
+      const addScript = (src, done) => { const s = document.createElement('script'); s.src = src; s.onload = done; document.head.appendChild(s); };
+      const load = () => {
+        const jq = window.jQuery;
+        if (!jq) { addScript('https://booking.resdiary.com/bundles/jquery-core.js', load); return; }
+        if (typeof window.$ === 'undefined') window.$ = jq;
+        const go = () => jq(frame).load(RD, () => {
+          // after "Next", bring the top of the form back into view if it has scrolled off the screen
+          let last = '';
+          new MutationObserver(() => {
+            const on = [...frame.querySelectorAll('.widget-screen')].find(s => s.offsetParent !== null);
+            const id = on ? on.id : '';
+            if (id && last && id !== last && frame.getBoundingClientRect().top < 0) root.querySelector('#phx-book').scrollIntoView({block: 'start'});
+            last = id || last;
+          }).observe(frame, {subtree: true, attributes: true, attributeFilter: ['style']});
+        });
+        if (jq.ui) go(); else addScript('https://booking.resdiary.com/bundles/jquery-ui.js', go);
+      };
+      if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+    }
+    const yr = root.querySelector('.phx-year'); if (yr) yr.textContent = new Date().getFullYear();
+  }
+}
+</script>
+
+</body>
+</html>

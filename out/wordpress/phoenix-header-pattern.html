@@ -1,0 +1,77 @@
+<!--
+  THE PHOENIX INN · site header (shared by Home, Book a Table, Privacy Policy and Work With Us)
+  Edit it here and every page changes. Afterwards, purge the cache: LiteSpeed Cache > Purge All (top bar).
+  The menu button is opened and closed by a short script on each page: keep the class names phx-burger and phx-nav.
+-->
+<style>
+/* header */
+/* a solid dark bar that stays put: no see-through blur, and its own layer so it doesn't shake while scrolling on phones */
+#phx .phx-top{position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:50;background:var(--deep);color:#f4ebd3;border-bottom:1px solid rgba(220,195,150,.24);-webkit-transform:translateZ(0);transform:translateZ(0)}
+#phx .phx-top>.phx-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+#phx .phx-brand{display:flex;align-items:center;gap:12px;color:#f4ebd3}
+#phx .phx-brand .phx-logo{width:24px;height:51px;color:var(--ember);flex:none}
+#phx .phx-brand b{display:block;font:600 19px/1 "Playfair Display",Georgia,serif;letter-spacing:.18em;white-space:nowrap}
+#phx .phx-brand small{display:block;font:500 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:7px;white-space:nowrap}
+#phx .phx-top-r{display:flex;align-items:center;gap:10px}
+#phx .phx-top .phx-btn{min-height:42px;padding:0 20px;white-space:nowrap}
+#phx .phx-burger{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:44px;height:44px;padding:0 18px 0 16px;border-radius:999px;border:1.5px solid rgba(244,235,211,.32);color:#f4ebd3;transition:background .2s,border-color .2s}
+#phx .phx-burger:hover{background:rgba(244,235,211,.08);border-color:rgba(244,235,211,.55)}
+#phx .phx-burger span{position:relative;display:block;width:18px;height:1.5px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+#phx .phx-burger em{font:500 12px/1 var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase}
+#phx .phx-burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+#phx .phx-burger[aria-expanded=true] span::after{content:"";position:absolute;left:0;top:0;width:18px;height:1.5px;background:currentColor;transform:rotate(90deg)}
+#phx .phx-nav{border-top:1px solid rgba(220,195,150,.18);background:var(--deep)}
+#phx .phx-nav[hidden]{display:none}
+#phx .phx-nav ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 24px;padding:20px 0 26px}
+#phx .phx-nav a{display:flex;align-items:center;min-height:52px;font:500 clamp(24px,2.4vw,30px)/1.1 var(--serif);color:#f4ebd3;border-bottom:1px solid rgba(244,235,211,.14)}
+#phx .phx-nav a:hover{color:var(--gold)}
+@media (max-width:760px){
+  #phx .phx-brand small{display:none}
+  #phx .phx-nav ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;padding:10px 0 18px}
+  #phx .phx-nav a{font-size:23px}
+  #phx .phx-brand b{font-size:14.5px;letter-spacing:.12em}
+  #phx .phx-top>.phx-wrap{min-height:64px;gap:8px}
+  #phx .phx-top-r{gap:8px}
+  #phx .phx-top .phx-btn{min-height:40px;padding:0 13px;font-size:11.5px;letter-spacing:.11em}
+  #phx .phx-burger{width:40px;min-width:40px;height:40px;padding:0}
+  #phx .phx-burger em{display:none}
+}
+@media (max-width:520px){
+  #phx .phx-brand .phx-logo{display:none}
+}
+@media (max-width:600px){
+  #phx .phx-top{top:0}
+}
+@media (max-width:389px){
+  #phx .phx-brand b{font-size:13.5px;letter-spacing:.1em}
+  #phx .phx-top .phx-btn{padding:0 12px}
+}
+@media (max-width:359px){
+  #phx .phx-brand b{font-size:13px;letter-spacing:.09em}
+  #phx .phx-top .phx-btn{padding:0 11px;font-size:11px;letter-spacing:.08em}
+}
+</style>
+<header class="phx-top">
+  <div class="phx-wrap">
+    <a class="phx-brand" href="/" aria-label="The Phoenix Inn, home page">
+      <i class="phx-logo" aria-hidden="true"></i>
+      <span><b>THE PHOENIX INN</b><small>Pub &amp; dining &middot; Hartley Wintney</small></span>
+    </a>
+    <div class="phx-top-r">
+      <a class="phx-btn phx-btn--ember" href="/reservations/">Book a table</a>
+      <button class="phx-burger" type="button" aria-expanded="false" aria-controls="phx-nav" aria-label="Open the site menu"><span></span><em>Menu</em></button>
+    </div>
+  </div>
+  <nav class="phx-nav" id="phx-nav" hidden aria-label="Site">
+    <ul class="phx-wrap">
+      <li><a href="/#phx-menus">Our menus</a></li>
+      <li><a href="/#phx-christmas">Christmas</a></li>
+      <li><a href="/#phx-whatson">What&rsquo;s on</a></li>
+      <li><a href="/#phx-about">About the pub</a></li>
+      <li><a href="/#phx-gallery">Gallery</a></li>
+      <li><a href="https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Gift vouchers</a></li>
+      <li><a href="#phx-find">Find us</a></li>
+      <li><a href="/reservations/">Book a table</a></li>
+    </ul>
+  </nav>
+</header>

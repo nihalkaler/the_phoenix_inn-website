@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a table · The Phoenix Inn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500&amp;family=Playfair+Display:wght@600&amp;display=swap">
+<style>:root{color-scheme:light}body{margin:0;background:#fcfaf0}</style>
+</head>
+<body>
+<style>
+/* THE PHOENIX INN · Book a table page. Shares the homepage's colours, header and footer (copied in by build.py). */
+html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
+#phx{--pat:url("/wp-content/uploads/2026/12/phoenix-pattern.png");--cream:#fcfaf0;--paper:#fffdf7;--parch:#e3d7c1;--parch2:#efe7d6;--ink:#4a3a40;--mute:#76666b;--deep:#2c2127;--deep2:#3b2d34;--ember:#ce4720;--ember2:#b03a17;--bronze:#96763c;--gold:#dcc396;--line:rgba(74,58,64,.16);
+  --display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Jost,"Gill Sans","Trebuchet MS",sans-serif;
+  width:100%;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--sans);text-align:left;-webkit-font-smoothing:antialiased;overflow-x:clip}
+#phx *,#phx *::before,#phx *::after{box-sizing:border-box;min-width:0}
+#phx h1,#phx h2,#phx h3,#phx h4,#phx p,#phx ul,#phx ol,#phx figure,#phx table{margin:0;padding:0}
+#phx h1,#phx h2,#phx h3,#phx h4{font-family:var(--serif);font-weight:600;color:inherit;text-transform:none;letter-spacing:0;line-height:1.08;text-wrap:balance}
+#phx a{color:inherit;text-decoration:none;border:0;box-shadow:none}
+#phx img{display:block;max-width:100%;height:auto;border:0;box-shadow:none}
+#phx button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-transform:none;letter-spacing:inherit;box-shadow:none;border-radius:0;line-height:inherit}
+#phx :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+#phx svg{display:block}
+/* the phoenix logo: one uploaded image, coloured by each place it is used (set color on .phx-logo) */
+#phx .phx-logo{display:block;flex:none;background-color:currentColor;-webkit-mask:url("/wp-content/uploads/2026/12/phoenix-logo-white.png") center/contain no-repeat;mask:url("/wp-content/uploads/2026/12/phoenix-logo-white.png") center/contain no-repeat}
+/* the leaf divider: one uploaded image, coloured the same way */
+#phx .phx-sprig,#phx .phx-plate i{background-color:currentColor;-webkit-mask:url("/wp-content/uploads/2026/12/phoenix-sprig.png") center/contain no-repeat;mask:url("/wp-content/uploads/2026/12/phoenix-sprig.png") center/contain no-repeat}
+#phx .phx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#phx .phx-wrap{width:min(1180px,100% - 2*max(5vw,18px));margin-inline:auto}
+#phx .phx-band{padding:clamp(56px,8vw,104px) 0;position:relative}
+#phx .phx-pattern{background-color:var(--cream);background-image:var(--pat);background-size:84px 140px}
+#phx .phx-eyebrow{font:500 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ember);margin-bottom:12px}
+#phx .phx-h2{font-size:clamp(34px,4.6vw,52px)}
+#phx .phx-lede{font-size:17px;color:var(--mute);max-width:60ch}
+#phx .phx-head{text-align:center;margin:0 auto clamp(32px,4vw,48px);max-width:720px}
+#phx .phx-head .phx-lede{margin:14px auto 0}
+#phx .phx-sprig{display:block;width:150px;height:22px;margin:16px auto 0;color:var(--bronze)}
+#phx .phx-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#phx .phx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s,border-color .2s;border:1.5px solid transparent}
+#phx .phx-btn--ember{background:var(--ember);color:#fff}
+#phx .phx-btn--ember:hover{background:var(--ember2)}
+#phx .phx-btn--cream{background:var(--cream);color:var(--ink)}
+#phx .phx-btn--cream:hover{background:#fff}
+#phx .phx-btn--line{border-color:currentColor}
+#phx .phx-btn--line:hover{background:rgba(255,255,255,.12)}
+#phx .phx-btn--ink{border-color:var(--ink);color:var(--ink)}
+#phx .phx-btn--ink:hover{background:var(--ink);color:var(--cream)}
+#phx .phx-link{font-weight:500;color:var(--ember2);border-bottom:1px solid currentColor;padding-bottom:1px}
+#phx .phx-link:hover{color:var(--ember)}
+/* footer (same layout as the Four Horseshoes site footer) */
+#phx .phx-foot{--on:#f4ebd3;--on2:#c9bdb0;--rule:rgba(244,235,211,.16);background:var(--deep);color:var(--on);font-size:15.5px;line-height:1.65}
+#phx .phx-foot a{transition:color .2s}
+#phx .phx-foot a:hover{color:var(--gold)}
+#phx .phx-footin{max-width:1180px;margin:0 auto;padding:80px clamp(20px,4vw,48px) 0}
+#phx .phx-foottop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.45fr);gap:40px 32px;padding-bottom:56px}
+#phx .phx-footbrand{display:flex;flex-direction:column;gap:26px;align-items:center;text-align:center}
+#phx .phx-footlogo{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--cream)}
+#phx .phx-footlogo .phx-logo{width:40px;height:85px;color:var(--cream)}
+#phx .phx-footlogo b{font:600 18px/1.15 "Playfair Display",Georgia,serif;letter-spacing:.18em;padding-left:.18em;margin-top:6px;white-space:nowrap}
+#phx .phx-footlogo small{font:500 11px/1.4 var(--sans);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--gold)}
+#phx .phx-footcta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#phx .phx-footcta .phx-btn{min-width:190px}
+#phx .phx-foot .phx-btn--cream:hover{color:var(--ink)}
+#phx .phx-footcol{text-align:center}
+#phx .phx-footcol h3{font:500 12px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+#phx .phx-footcol p+p,#phx .phx-footcol p+.phx-footmore,#phx .phx-footcol p+.phx-social{margin-top:14px}
+/* keep the email address on one line */
+#phx .phx-footcol a[href^="mailto:"]{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#phx .phx-footmore{display:inline-block;font-weight:500;letter-spacing:.04em;border-bottom:1px solid rgba(220,195,150,.5)}
+#phx .phx-social{display:flex;flex-direction:column;align-items:center;gap:6px;list-style:none}
+#phx .phx-social a{display:inline-flex;align-items:center;gap:7px}
+#phx .phx-social svg{width:11px;height:11px;opacity:.7}
+#phx .phx-foothours{scroll-margin-top:110px}
+#phx .phx-hours{width:100%;margin:0;border:0;border-collapse:collapse;font-size:14.5px}
+#phx .phx-hours th{font:500 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--on2);text-align:center;padding:0 5px 8px;border:0;border-bottom:1px solid var(--rule);background:none}
+#phx .phx-hours td{padding:7px 5px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--on);text-align:center;white-space:nowrap;vertical-align:top;line-height:1.5}
+#phx .phx-hours th:first-child,#phx .phx-hours td:first-child{text-align:left;padding-left:0;color:var(--on2);width:3.2em}
+#phx .phx-footbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 32px;padding:24px 0 30px;border-top:1px solid var(--rule)}
+#phx .phx-footlinks{display:flex;flex-wrap:wrap;gap:8px 22px}
+#phx .phx-footlinks a{font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--on2)}
+#phx .phx-footlinks a:hover{color:var(--gold)}
+#phx .phx-footcopy{font-size:13px;color:var(--on2)}
+
+/* title band */
+#phx .phx-bkhero{padding:clamp(60px,8vw,92px) 0 clamp(52px,6vw,72px);text-align:center;color:var(--cream);
+  background:radial-gradient(110% 120% at 50% 125%,rgba(206,71,32,.5),transparent 62%),linear-gradient(180deg,var(--deep2),var(--deep))}
+#phx .phx-bkhero .phx-eyebrow{color:var(--gold)}
+#phx .phx-bkhero h1{font-size:clamp(46px,6.4vw,76px);line-height:1;color:#fff}
+#phx .phx-bklede{max-width:40ch;text-wrap:balance;margin:16px auto 0;font:italic 500 clamp(19px,2.2vw,23px)/1.4 var(--serif);color:rgba(252,250,240,.8)}
+#phx .phx-bkhero .phx-sprig{color:var(--gold)}
+
+/* booking form and the cards beside it */
+#phx .phx-bkmain{padding-top:clamp(32px,4vw,48px)}
+#phx .phx-bkgrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+#phx .phx-bkform{background:var(--paper);border-radius:14px;box-shadow:0 18px 50px rgba(44,33,39,.16);padding:clamp(20px,3vw,36px)}
+#phx .phx-bkform>h2{font-size:clamp(28px,3vw,34px)}
+#phx .phx-bksub{font-size:15px;color:var(--mute);margin:6px 0 22px}
+#phx .phx-bkalt{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-align:center}
+#phx .phx-bkalt a,#phx .phx-bkfind a{font-weight:500;color:var(--ember2);text-decoration:underline;text-underline-offset:3px}
+#phx .phx-bkaside{display:grid;gap:20px}
+#phx .phx-bkcard{border-radius:14px;padding:clamp(24px,2.6vw,32px);background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 36px rgba(44,33,39,.08)}
+#phx .phx-bkcard h2{font-size:clamp(28px,2.8vw,34px);margin-bottom:12px}
+#phx .phx-bkcard p{font-size:15.5px;color:var(--mute)}
+#phx .phx-bkcard--dark{text-align:center;color:var(--cream);border-color:var(--deep);
+  background:radial-gradient(120% 90% at 50% 120%,rgba(206,71,32,.38),transparent 60%),var(--deep)}
+#phx .phx-bkcard--dark .phx-eyebrow{color:var(--gold)}
+#phx .phx-bkcard--dark h2{color:#fff}
+#phx .phx-bkcard--dark p{color:rgba(252,250,240,.76)}
+#phx .phx-bkphone{display:block;margin:20px 0 22px;font:600 clamp(28px,3vw,34px)/1 var(--display);letter-spacing:.06em;color:#fff;white-space:nowrap;transition:color .2s}
+#phx .phx-bkphone:hover{color:var(--gold)}
+#phx .phx-bkcard--dark .phx-btns{justify-content:center}
+#phx .phx-bkcard--dark .phx-btn--cream:hover{color:var(--ink)}
+#phx .phx-bkfind{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 14px}
+#phx .phx-bkfind svg{width:24px;height:24px;color:var(--ember);margin-top:2px}
+#phx .phx-bkfind h2{font-size:26px;margin:0 0 6px}
+
+/* ResDiary booking form (Standard widget), restyled to match the site. ResDiary's own theme still sets
+   what it asks and the times it offers; this only changes how it looks on this page. */
+#phx #rd-widget-frame{width:100%;margin:0;min-height:520px;color:var(--ink)}
+#phx #rd-widget-frame #rd-widget-root{max-width:none!important;width:100%!important;margin:0!important;font-family:var(--sans)!important;color:var(--ink)!important}
+#phx #rd-widget-frame .rd-widget-content{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#phx #rd-widget-frame .rd-widget-content :is(div,span,p,label,li,td,th,input,textarea,select,button,a,strong,b):not(.glyphicon):not([class*="rd-icons"]):not([class*="iti__flag"]){font-family:var(--sans)!important}
+#phx #rd-widget-frame h3,#phx #rd-widget-frame h4{margin:0 0 16px!important;font-family:var(--serif)!important;font-size:26px!important;font-weight:600!important;line-height:1.15!important;text-transform:none!important;color:var(--ink)!important}
+#phx #rd-widget-frame a{color:var(--ember2)!important}
+#phx #rd-widget-frame .logo-panel,#phx #rd-widget-frame .custom-logo{display:none!important}
+#phx #rd-widget-frame .col-sm-9:has(#booking-summary-panel){width:100%!important;float:none!important}
+#phx #rd-widget-frame #booking-summary-panel{margin:0 0 22px!important;border:0!important;border-radius:10px!important;background:var(--parch2)!important;box-shadow:none!important}
+#phx #rd-widget-frame .booking-summary{padding:13px 16px!important;font-size:15px!important;font-weight:500;text-align:center;color:var(--ink)!important}
+#phx #rd-widget-frame .booking-summary .glyphicon{color:var(--ember)!important;margin:0 4px 0 8px}
+#phx #rd-widget-frame .form-group{margin-bottom:20px!important}
+#phx #rd-widget-frame .form-group>label:not(.sr-only){display:block;margin:0 0 8px!important;font-size:12px!important;font-weight:500!important;line-height:1.3!important;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)!important}
+/* party size, area and time boxes */
+#phx #rd-widget-frame .input-group.dropdown-selected{display:flex!important;width:100%!important;border:1px solid rgba(74,58,64,.28)!important;border-radius:10px!important;background:#fff!important;overflow:hidden;transition:border-color .2s}
+#phx #rd-widget-frame .input-group.dropdown-selected:hover,#phx #rd-widget-frame .input-group.dropdown-selected:focus-within{border-color:var(--ember)!important}
+#phx #rd-widget-frame .input-group.dropdown-selected>.form-control{flex:1 1 auto;display:flex!important;align-items:center;width:auto!important;height:50px!important;margin:0!important;padding:0 14px!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;font-size:15.5px!important;font-weight:500!important;color:var(--ink)!important;cursor:pointer}
+#phx #rd-widget-frame .time-dropdown-input p,#phx #rd-widget-frame .selected-timeslot-text{margin:0!important;font-size:15.5px!important;color:var(--ink)!important}
+#phx #rd-widget-frame .input-group.dropdown-selected>.input-group-addon{display:flex!important;align-items:center;justify-content:center;flex:0 0 50px;width:50px!important;height:50px!important;padding:0!important;border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;background:var(--parch2)!important;color:var(--ember)!important}
+#phx #rd-widget-frame .drop-list-container,#phx #rd-widget-frame .time-list-container{margin-top:6px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:#fff!important;box-shadow:0 14px 30px rgba(44,33,39,.14)!important;overflow:hidden;z-index:30!important}
+#phx #rd-widget-frame .drop-list li,#phx #rd-widget-frame .time-list-container li{padding:10px 14px!important;font-size:15px!important;color:var(--ink)!important;background:#fff!important}
+#phx #rd-widget-frame .drop-list li:hover,#phx #rd-widget-frame .drop-list li.selected,#phx #rd-widget-frame .time-list-container li:hover{background:var(--parch2)!important;color:var(--ember2)!important}
+/* calendar */
+#phx #rd-widget-frame .datepicker-inline{display:block!important;width:100%!important;border:0!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget{width:100%!important;margin:0!important;padding:10px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget table{width:100%!important;margin:0!important;border:0!important;border-collapse:separate!important;border-spacing:4px!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th,#phx #rd-widget-frame .bootstrap-datetimepicker-widget td{border:0!important;background:transparent!important;box-shadow:none!important;text-align:center}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.picker-switch{font-family:var(--serif)!important;font-size:22px!important;font-weight:600!important;color:var(--ink)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.prev,#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.next{width:44px;height:44px;border-radius:50%!important;color:var(--ember)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.prev:not(.disabled):hover,#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.next:not(.disabled):hover{background:var(--parch2)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.disabled{opacity:.3}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget th.dow{padding:10px 0 4px!important;font-size:11px!important;font-weight:500!important;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day{height:44px!important;border-radius:8px!important;background:var(--cream)!important;color:var(--ink)!important;font-size:15px!important;font-weight:500!important;text-decoration:none!important;transition:background .15s,color .15s}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day:not(.disabled):hover{background:var(--parch2)!important;color:var(--ember2)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.disabled{background:transparent!important;color:rgba(74,58,64,.32)!important;text-decoration:line-through!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.old,#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.new{color:rgba(74,58,64,.32)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.active{background:var(--ember)!important;color:#fff!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.today::before{border-bottom-color:var(--ember)!important}
+#phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day.active.today::before{border-bottom-color:#fff!important}
+/* contact details */
+#phx #rd-widget-frame input.form-control,#phx #rd-widget-frame textarea.form-control,#phx #rd-widget-frame select.form-control{height:50px!important;padding:0 14px!important;border:1px solid rgba(74,58,64,.28)!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important;font-size:16px!important;color:var(--ink)!important}
+#phx #rd-widget-frame textarea.form-control{height:auto!important;min-height:110px;padding:12px 14px!important}
+#phx #rd-widget-frame .iti input.form-control{padding-left:52px!important}
+#phx #rd-widget-frame .input-group.dropdown-selected input.form-control{height:50px!important;border:0!important;border-radius:0!important}
+#phx #rd-widget-frame input.form-control:focus,#phx #rd-widget-frame textarea.form-control:focus,#phx #rd-widget-frame select.form-control:focus{border-color:var(--ember)!important;box-shadow:0 0 0 3px rgba(206,71,32,.15)!important;outline:0!important}
+#phx #rd-widget-frame .help-block{display:block;margin-top:6px;font-size:13px!important;color:var(--mute)!important}
+#phx #rd-widget-frame .has-error .help-block{color:var(--ember2)!important}
+#phx #rd-widget-frame .has-error .form-control{border-color:var(--ember)!important}
+#phx #rd-widget-frame .iti{display:block;width:100%}
+/* buttons */
+#phx #rd-widget-frame .navigation-buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:6px}
+#phx #rd-widget-frame .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;height:auto!important;padding:0 26px!important;border:1.5px solid var(--ink)!important;border-radius:999px!important;background:transparent!important;color:var(--ink)!important;font-size:13px!important;font-weight:500!important;line-height:1!important;letter-spacing:.14em;text-transform:uppercase;text-shadow:none!important;box-shadow:none!important;transition:background .2s,color .2s,border-color .2s}
+#phx #rd-widget-frame .btn:hover{background:var(--ink)!important;color:var(--cream)!important}
+#phx #rd-widget-frame .btn-next,#phx #rd-widget-frame .btn-primary,#phx #rd-widget-frame .btn-success,#phx #rd-widget-frame .btn-book{border-color:var(--ember)!important;background:var(--ember)!important;color:#fff!important}
+#phx #rd-widget-frame .btn-next:hover,#phx #rd-widget-frame .btn-primary:hover,#phx #rd-widget-frame .btn-success:hover,#phx #rd-widget-frame .btn-book:hover{border-color:var(--ember2)!important;background:var(--ember2)!important;color:#fff!important}
+#phx #rd-widget-frame .btn[disabled],#phx #rd-widget-frame .btn.disabled{opacity:.45!important;cursor:not-allowed}
+#phx #rd-widget-frame .btn .glyphicon{top:0;font-size:12px}
+#phx #rd-widget-frame .btn span{display:inline-flex;align-items:center;gap:8px}
+
+/* directions */
+#phx .phx-dirs{background:var(--parch2)}
+#phx .phx-dirgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:stretch}
+#phx .phx-map{position:relative;min-height:440px;border-radius:14px;overflow:hidden;background:var(--parch);box-shadow:0 22px 46px -22px rgba(44,33,39,.4)}
+#phx .phx-map iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+#phx .phx-dirbody{display:flex;flex-direction:column;gap:24px}
+#phx .phx-addr{font:600 clamp(25px,2.6vw,30px)/1.22 var(--serif);color:var(--ink);font-style:normal}
+#phx .phx-addr small{display:block;margin-top:10px;font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze)}
+#phx .phx-ways{list-style:none;display:grid;gap:20px;padding-top:24px;border-top:1px solid var(--line)}
+#phx .phx-ways li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:start;font-size:15.5px;line-height:1.6;color:var(--mute)}
+#phx .phx-ways i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ember)}
+#phx .phx-ways i svg{width:22px;height:22px}
+#phx .phx-ways strong{display:block;margin-bottom:3px;font:600 22px/1.2 var(--serif);color:var(--ink)}
+
+@media (max-width:960px){
+  #phx .phx-bkgrid{grid-template-columns:minmax(0,1fr);max-width:720px;margin-left:auto;margin-right:auto}
+  #phx .phx-dirgrid{grid-template-columns:minmax(0,1fr)}
+  #phx .phx-map{min-height:360px}
+}
+@media (max-width:600px){
+  #phx .phx-bkform{padding:18px 14px 20px}
+  #phx .phx-bkform>h2,#phx .phx-bksub{padding:0 4px}
+  #phx #rd-widget-frame .bootstrap-datetimepicker-widget{padding:6px!important}
+  #phx #rd-widget-frame .bootstrap-datetimepicker-widget table{border-spacing:2px!important}
+  #phx #rd-widget-frame .bootstrap-datetimepicker-widget td.day{height:40px!important;font-size:14px!important}
+  #phx #rd-widget-frame .navigation-buttons .btn{flex:1 1 auto}
+  #phx .phx-bkcard .phx-btns .phx-btn,#phx .phx-dirbody .phx-btns .phx-btn{flex:1 1 auto}
+  #phx .phx-map{min-height:300px}
+}
+@media (max-width:1100px){
+  #phx .phx-foottop{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  #phx .phx-foot{font-size:15px}
+  #phx .phx-footin{padding-top:56px}
+  #phx .phx-foottop{grid-template-columns:minmax(0,1fr);gap:34px;padding-bottom:40px}
+  #phx .phx-footbar{flex-direction:column;align-items:flex-start;padding-bottom:30px}
+}
+@media (max-width:760px){#phx .phx-footbar{padding-bottom:30px}}
+@media (prefers-reduced-motion:reduce){#phx *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div id="phx" class="phx">
+<style>
+/* header */
+/* a solid dark bar that stays put: no see-through blur, and its own layer so it doesn't shake while scrolling on phones */
+#phx .phx-top{position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:50;background:var(--deep);color:#f4ebd3;border-bottom:1px solid rgba(220,195,150,.24);-webkit-transform:translateZ(0);transform:translateZ(0)}
+#phx .phx-top>.phx-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+#phx .phx-brand{display:flex;align-items:center;gap:12px;color:#f4ebd3}
+#phx .phx-brand .phx-logo{width:24px;height:51px;color:var(--ember);flex:none}
+#phx .phx-brand b{display:block;font:600 19px/1 "Playfair Display",Georgia,serif;letter-spacing:.18em;white-space:nowrap}
+#phx .phx-brand small{display:block;font:500 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:7px;white-space:nowrap}
+#phx .phx-top-r{display:flex;align-items:center;gap:10px}
+#phx .phx-top .phx-btn{min-height:42px;padding:0 20px;white-space:nowrap}
+#phx .phx-burger{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:44px;height:44px;padding:0 18px 0 16px;border-radius:999px;border:1.5px solid rgba(244,235,211,.32);color:#f4ebd3;transition:background .2s,border-color .2s}
+#phx .phx-burger:hover{background:rgba(244,235,211,.08);border-color:rgba(244,235,211,.55)}
+#phx .phx-burger span{position:relative;display:block;width:18px;height:1.5px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+#phx .phx-burger em{font:500 12px/1 var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase}
+#phx .phx-burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+#phx .phx-burger[aria-expanded=true] span::after{content:"";position:absolute;left:0;top:0;width:18px;height:1.5px;background:currentColor;transform:rotate(90deg)}
+#phx .phx-nav{border-top:1px solid rgba(220,195,150,.18);background:var(--deep)}
+#phx .phx-nav[hidden]{display:none}
+#phx .phx-nav ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 24px;padding:20px 0 26px}
+#phx .phx-nav a{display:flex;align-items:center;min-height:52px;font:500 clamp(24px,2.4vw,30px)/1.1 var(--serif);color:#f4ebd3;border-bottom:1px solid rgba(244,235,211,.14)}
+#phx .phx-nav a:hover{color:var(--gold)}
+@media (max-width:760px){
+  #phx .phx-brand small{display:none}
+  #phx .phx-nav ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;padding:10px 0 18px}
+  #phx .phx-nav a{font-size:23px}
+  #phx .phx-brand b{font-size:14.5px;letter-spacing:.12em}
+  #phx .phx-top>.phx-wrap{min-height:64px;gap:8px}
+  #phx .phx-top-r{gap:8px}
+  #phx .phx-top .phx-btn{min-height:40px;padding:0 13px;font-size:11.5px;letter-spacing:.11em}
+  #phx .phx-burger{width:40px;min-width:40px;height:40px;padding:0}
+  #phx .phx-burger em{display:none}
+}
+@media (max-width:520px){
+  #phx .phx-brand .phx-logo{display:none}
+}
+@media (max-width:600px){
+  #phx .phx-top{top:0}
+}
+@media (max-width:389px){
+  #phx .phx-brand b{font-size:13.5px;letter-spacing:.1em}
+  #phx .phx-top .phx-btn{padding:0 12px}
+}
+@media (max-width:359px){
+  #phx .phx-brand b{font-size:13px;letter-spacing:.09em}
+  #phx .phx-top .phx-btn{padding:0 11px;font-size:11px;letter-spacing:.08em}
+}
+</style>
+<header class="phx-top">
+  <div class="phx-wrap">
+    <a class="phx-brand" href="/" aria-label="The Phoenix Inn, home page">
+      <i class="phx-logo" aria-hidden="true"></i>
+      <span><b>THE PHOENIX INN</b><small>Pub &amp; dining &middot; Hartley Wintney</small></span>
+    </a>
+    <div class="phx-top-r">
+      <a class="phx-btn phx-btn--ember" href="/reservations/">Book a table</a>
+      <button class="phx-burger" type="button" aria-expanded="false" aria-controls="phx-nav" aria-label="Open the site menu"><span></span><em>Menu</em></button>
+    </div>
+  </div>
+  <nav class="phx-nav" id="phx-nav" hidden aria-label="Site">
+    <ul class="phx-wrap">
+      <li><a href="/#phx-menus">Our menus</a></li>
+      <li><a href="/#phx-christmas">Christmas</a></li>
+      <li><a href="/#phx-whatson">What&rsquo;s on</a></li>
+      <li><a href="/#phx-about">About the pub</a></li>
+      <li><a href="/#phx-gallery">Gallery</a></li>
+      <li><a href="https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Gift vouchers</a></li>
+      <li><a href="#phx-find">Find us</a></li>
+      <li><a href="/reservations/">Book a table</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="phx-bkhero" aria-labelledby="phx-bk-h">
+  <div class="phx-wrap">
+    <p class="phx-eyebrow">Reservations</p>
+    <h1 id="phx-bk-h">Book a table</h1>
+    <p class="phx-bklede">Lunch, dinner or a Sunday roast: pick a day, a time and how many of you are coming.</p>
+    <i class="phx-sprig" aria-hidden="true"></i>
+  </div>
+</section>
+
+<section class="phx-band phx-pattern phx-bkmain" aria-label="Booking">
+  <div class="phx-wrap">
+    <div class="phx-bkgrid">
+      <div class="phx-bkform" id="phx-book">
+        <h2>Find a table</h2>
+        <p class="phx-bksub">Choose how many of you, a date and a time. Online booking is for up to five people.</p>
+        <!-- ResDiary booking form (Standard). It loads by itself from the script at the bottom of this block. -->
+        <div id="rd-widget-frame"></div>
+        <p class="phx-bkalt">Form not loading? Call us on <a href="tel:+441252842484">01252 842484</a> and we&rsquo;ll book you in.</p>
+      </div>
+      <aside class="phx-bkaside" aria-label="Bigger bookings and finding us">
+        <div class="phx-bkcard phx-bkcard--dark">
+          <p class="phx-eyebrow">Bigger bookings</p>
+          <h2>Six or more of you?</h2>
+          <p>For bigger tables, give us a call and we&rsquo;ll find the right spot for your group.</p>
+          <a class="phx-bkphone" href="tel:+441252842484">01252 842484</a>
+          <div class="phx-btns">
+            <a class="phx-btn phx-btn--cream" href="tel:+441252842484">Call us</a>
+            <a class="phx-btn phx-btn--line" href="mailto:thephoenixinnhw@gmail.com?subject=Group%20booking">Email us</a>
+          </div>
+        </div>
+        <div class="phx-bkcard phx-bkfind">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <div>
+            <h2>Finding us</h2>
+            <p>Phoenix Green, London Road, Hartley Wintney RG27&nbsp;8RT. Free parking on site.</p>
+            <p style="margin-top:10px"><a href="#phx-directions">How to get here &darr;</a></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="phx-band phx-dirs" id="phx-directions" aria-labelledby="phx-dir-h">
+  <div class="phx-wrap">
+    <div class="phx-head">
+      <p class="phx-eyebrow">Directions</p>
+      <h2 class="phx-h2" id="phx-dir-h">Finding The Phoenix</h2>
+      <p class="phx-lede">We&rsquo;re on the A30 at Phoenix Green, about a mile south-west of Hartley Wintney village, just behind the petrol station.</p>
+      <i class="phx-sprig" aria-hidden="true"></i>
+    </div>
+    <div class="phx-dirgrid">
+      <div class="phx-map">
+        <!-- Google Maps embed: to move the pin, change the words after q= (use + for spaces). -->
+        <iframe src="https://www.google.com/maps?q=The+Phoenix+Inn,+London+Road,+Phoenix+Green,+Hartley+Wintney+RG27+8RT&amp;z=14&amp;output=embed" title="Map showing The Phoenix Inn at Phoenix Green, Hartley Wintney" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="phx-dirbody">
+        <address class="phx-addr">The Phoenix Inn<br>Phoenix Green, London Road<br>Hartley Wintney, Hampshire RG27&nbsp;8RT<small>Sat nav: RG27 8RT</small></address>
+        <ul class="phx-ways">
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5v-4l1.8-4.6A2 2 0 0 1 8.2 6.6h7.6a2 2 0 0 1 1.9 1.3l1.8 4.6v4"/><path d="M3.5 12.5h17v4h-17z"/><path d="M6 16.5v2M18 16.5v2"/><circle cx="7.5" cy="14.5" r=".6"/><circle cx="16.5" cy="14.5" r=".6"/></svg></i>
+            <span><strong>By car</strong>From the M3, come off at junction&nbsp;5 (Hook) and follow the A30 towards Hartley Wintney: you&rsquo;ll reach us just before the village. From junction&nbsp;4a, follow the signs for the A30 and Hartley Wintney, go through the village and we&rsquo;re about a mile further on.</span></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16.5v-9h3a2.6 2.6 0 0 1 0 5.2h-3"/></svg></i>
+            <span><strong>Parking</strong>Free parking in our own car park, at the front and side of the pub.</span></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12"/><circle cx="9.5" cy="13.6" r=".6"/><circle cx="14.5" cy="13.6" r=".6"/><path d="M9 16.5 7 20.5M15 16.5l2 4"/></svg></i>
+            <span><strong>By train</strong>Winchfield is the nearest station, about a mile away, on the line from London Waterloo.</span></li>
+        </ul>
+        <div class="phx-btns">
+          <a class="phx-btn phx-btn--ember" href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Phoenix+Inn,+Hartley+Wintney,+RG27+8RT" target="_blank" rel="noopener">Get directions</a>
+          <a class="phx-btn phx-btn--ink" href="tel:+441252842484">Call 01252 842484</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="phx-foot" id="phx-find">
+  <div class="phx-footin">
+    <div class="phx-foottop">
+      <div class="phx-footbrand">
+        <a class="phx-footlogo" href="/" aria-label="The Phoenix Inn, home page">
+          <i class="phx-logo" aria-hidden="true"></i>
+          <b>THE PHOENIX INN</b>
+          <small>Hartley Wintney</small>
+        </a>
+        <div class="phx-footcta">
+          <a class="phx-btn phx-btn--cream" href="#phx-book">Book a table</a>
+          <a class="phx-btn phx-btn--line" href="https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Gift vouchers</a>
+        </div>
+      </div>
+      <div class="phx-footcol">
+        <h3>Find us</h3>
+        <p>Phoenix Green<br>London Road<br>Hartley Wintney, Hampshire<br>RG27 8RT</p>
+        <a class="phx-footmore" href="https://www.google.com/maps/search/?api=1&amp;query=The+Phoenix+Inn+Hartley+Wintney+RG27+8RT" target="_blank" rel="noopener">Get directions &rarr;</a>
+      </div>
+      <div class="phx-footcol">
+        <h3>Get in touch</h3>
+        <p><a href="tel:+441252842484">01252 842484</a><br><a href="mailto:thephoenixinnhw@gmail.com">thephoenixinnhw@gmail.com</a></p>
+        <ul class="phx-social">
+          <li><a href="https://www.facebook.com/phoenixinnhw" target="_blank" rel="noopener">Facebook <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://www.instagram.com/phoenixinnhw/" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="phx-footcol phx-foothours" id="phx-hours">
+        <h3>Opening hours</h3>
+        <table class="phx-hours">
+          <thead><tr><th scope="col"><span class="phx-sr">Day</span></th><th scope="col">Pub</th><th scope="col">Kitchen</th></tr></thead>
+          <tbody>
+            <tr><td>Mon</td><td>12 noon &ndash; 10pm</td><td>12 noon &ndash; 8.30pm</td></tr>
+            <tr><td>Tue</td><td>12 noon &ndash; 10pm</td><td>12 noon &ndash; 8.30pm</td></tr>
+            <tr><td>Wed</td><td>12 noon &ndash; 10.30pm</td><td>12 noon &ndash; 9pm</td></tr>
+            <tr><td>Thu</td><td>12 noon &ndash; 11pm</td><td>12 noon &ndash; 9pm</td></tr>
+            <tr><td>Fri</td><td>12 noon &ndash; midnight</td><td>12 noon &ndash; 9.30pm</td></tr>
+            <tr><td>Sat</td><td>12 noon &ndash; midnight</td><td>12 noon &ndash; 9.30pm</td></tr>
+            <tr><td>Sun</td><td>12 noon &ndash; 8pm</td><td>12 noon &ndash; 7pm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="phx-footbar">
+      <nav class="phx-footlinks" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/#phx-menus">Menus</a>
+        <a href="/#phx-christmas">Christmas</a>
+        <a href="/#phx-whatson">What&rsquo;s on</a>
+        <a href="/#phx-gallery">Gallery</a>
+        <a href="https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Vouchers</a>
+        <a href="#phx-find">Contact</a>
+        <a href="/work-with-us/">Work with us</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+      </nav>
+      <p class="phx-footcopy">&copy; <span class="phx-year">2026</span> The Phoenix Inn, Hartley Wintney</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+{
+  const root = document.getElementById('phx');
+  if (root) {
+    const burger = root.querySelector('.phx-burger'), nav = root.querySelector('#phx-nav');
+    const setNav = open => { burger.setAttribute('aria-expanded', open); nav.hidden = !open; };
+    burger.addEventListener('click', () => setNav(nav.hidden));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
+    // the shared site header: on this page its Book a table links jump to the form, and Find us to the directions
+    root.querySelectorAll('.phx-top a[href="/reservations/"]').forEach(a => a.setAttribute('href', '#phx-book'));
+    root.querySelectorAll('.phx-top a[href="#phx-find"]').forEach(a => a.setAttribute('href', '#phx-directions'));
+    // ResDiary booking form (Standard, the full version). ResDiary's own loader expects $ and window.onload,
+    // which WordPress does not provide, so this loads the same form the WordPress-safe way (as on the homepage).
+    const frame = root.querySelector('#rd-widget-frame');
+    if (frame && !frame.dataset.phx) {
+      frame.dataset.phx = '1';
+      const RD = 'https://booking.resdiary.com/widget/Standard/ThePhoenixInn1/73714?includeJquery=false';
+      const addScript = (src, done) => { const s = document.createElement('script'); s.src = src; s.onload = done; document.head.appendChild(s); };
+      const load = () => {
+        const jq = window.jQuery;
+        if (!jq) { addScript('https://booking.resdiary.com/bundles/jquery-core.js', load); return; }
+        if (typeof window.$ === 'undefined') window.$ = jq;
+        const go = () => jq(frame).load(RD, () => {
+          // after "Next", bring the top of the form back into view if it has scrolled off the screen
+          let last = '';
+          new MutationObserver(() => {
+            const on = [...frame.querySelectorAll('.widget-screen')].find(s => s.offsetParent !== null);
+            const id = on ? on.id : '';
+            if (id && last && id !== last && frame.getBoundingClientRect().top < 0) root.querySelector('#phx-book').scrollIntoView({block: 'start'});
+            last = id || last;
+          }).observe(frame, {subtree: true, attributes: true, attributeFilter: ['style']});
+        });
+        if (jq.ui) go(); else addScript('https://booking.resdiary.com/bundles/jquery-ui.js', go);
+      };
+      if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+    }
+    const yr = root.querySelector('.phx-year'); if (yr) yr.textContent = new Date().getFullYear();
+  }
+}
+</script>
+
+</body>
+</html>

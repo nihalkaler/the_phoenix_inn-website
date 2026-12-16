@@ -1,0 +1,79 @@
+<style>
+/* THE PHOENIX INN · Work with us page. Shares the homepage's colours, header and footer (copied in by build.py). */
+{{CSS_BASE}}
+{{CSS_FOOT}}
+
+/* title band */
+#phx .phx-wkhero{padding:clamp(60px,8vw,92px) 0 clamp(52px,6vw,72px);text-align:center;color:var(--cream);
+  background:radial-gradient(110% 120% at 50% 125%,rgba(206,71,32,.5),transparent 62%),linear-gradient(180deg,var(--deep2),var(--deep))}
+#phx .phx-wkhero .phx-eyebrow{color:var(--gold)}
+#phx .phx-wkhero h1{font-size:clamp(46px,6.4vw,76px);line-height:1;color:#fff}
+#phx .phx-wkhero .phx-sprig{color:var(--gold)}
+
+/* the page itself: one card, as on The Surrey Cricketers' Work with us page */
+#phx .phx-wkmain{padding-top:clamp(40px,6vw,72px)}
+#phx .phx-wkcard{max-width:860px;margin:0 auto;padding:clamp(30px,5vw,60px) clamp(22px,5vw,64px);background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(44,33,39,.1)}
+#phx .phx-wkintro{padding-bottom:clamp(24px,3vw,32px);margin-bottom:clamp(24px,3vw,32px);border-bottom:1px solid var(--line)}
+#phx .phx-wkintro h2{margin-bottom:14px}
+#phx .phx-wklede{margin:0;font:italic 500 clamp(22px,2.4vw,27px)/1.45 var(--serif);color:var(--ink)}
+#phx .phx-wkbody p{margin:0 0 18px;font:400 17px/1.75 var(--sans);color:var(--ink)}
+#phx .phx-wkbody p:last-child{margin-bottom:0}
+#phx .phx-wkcta{margin-top:clamp(28px,4vw,38px);padding-top:clamp(24px,3vw,32px);border-top:1px solid var(--line);text-align:center}
+#phx .phx-wkcta .phx-btn{min-height:52px;padding:0 28px}
+@media (max-width:600px){
+  #phx .phx-wkbody p{font-size:16.5px}
+  #phx .phx-wkcta .phx-btn{white-space:normal;text-align:center;line-height:1.35;padding:14px 22px;letter-spacing:.1em}
+}
+{{CSS_MEDIA}}
+@media (max-width:760px){#phx .phx-footbar{padding-bottom:30px}}
+@media (prefers-reduced-motion:reduce){#phx *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div id="phx" class="phx">
+{{HEADER}}
+<section class="phx-wkhero" aria-labelledby="phx-wk-h">
+  <div class="phx-wrap">
+    <p class="phx-eyebrow">The Phoenix Inn</p>
+    <h1 id="phx-wk-h">Work with us</h1>
+    <i class="phx-sprig" aria-hidden="true"></i>
+  </div>
+</section>
+
+<!-- Wording copied from The Surrey Cricketers' Work with us page, with the pub name and email changed. -->
+<section class="phx-band phx-pattern phx-wkmain" aria-labelledby="phx-wk-h2">
+  <div class="phx-wrap">
+    <div class="phx-wkcard">
+      <div class="phx-wkintro">
+        <h2 class="phx-eyebrow" id="phx-wk-h2">Work with us</h2>
+        <p class="phx-wklede">Our goal at The Phoenix Inn is to go above and beyond our customers&rsquo; expectations to provide a memorable experience, whether dining with us, drinking, experiencing our website or in conversation over the phone.</p>
+      </div>
+      <div class="phx-wkbody">
+        <p>We want to assist our team achieve professional goals whilst working at The Phoenix Inn. Team members will be given the opportunity to broaden skills from day one of employment and we will always be supported in this learning process.</p>
+        <p>We are always looking for dedicated, passionate individuals with a personality who are striving to build their career in the hospitality industry.</p>
+        <p>If you would like to be part of The Phoenix Inn Team the rewards for the successful applicants will be working in a safe, professional, challenging environment where the standards are set very high. Establishing yourself as an integral part of the team resulting in personal and financial benefits. We offer competitive packages to the right candidates.</p>
+        <p>The Phoenix Inn is committed to equal opportunities, all employees, job applicants and customers will be given equal and impartial treatment, without regard to their race, colour, religion, nationality, ethnic origin, gender, sexual orientation, marital status or disability.</p>
+      </div>
+      <div class="phx-wkcta">
+        <a class="phx-btn phx-btn--ember" href="mailto:{{EMAIL}}?subject=CV%20%E2%80%93%20Working%20at%20The%20Phoenix%20Inn"><span>Send your CV to thephoenixinnhw<wbr>@gmail.com</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{FOOTER}}
+</div>
+
+<script>
+(function () {
+  /* site menu button and the footer year, as on the homepage */
+  var root = document.getElementById('phx');
+  if (!root) return;
+  var burger = root.querySelector('.phx-burger'), nav = root.querySelector('#phx-nav');
+  var setNav = function (open) { burger.setAttribute('aria-expanded', open); nav.hidden = !open; };
+  if (burger && nav) {
+    burger.addEventListener('click', function () { setNav(nav.hidden); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
+  }
+  var yr = root.querySelector('.phx-year'); if (yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
