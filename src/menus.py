@@ -1,4 +1,5 @@
 # Menu content for The Phoenix Inn website, transcribed from the new owner's PDFs (Dec 2026).
+# Menu keys: short = the name in the list of menus at the top of the "Our menus" section.
 # Item keys: n = name, t = dietary tags, p = price, d = description, s = also served on Sundays,
 #            g = by-the-glass prices (wine), x = extra line (add-ons),
 #            fww = Fine Wine Wednesday wine (£5 off a bottle; shown with the little bottle, as in the printed wine list)
@@ -48,7 +49,7 @@ WRAP_UP = {"title": "Wrap it up", "items": [{"n": "With Handcrafted Mince Pies"}
 
 MENUS = [
     # ---------------------------------------------------------------- FOOD
-    {"id": "main", "group": "food", "eyebrow": "Lunch &amp; dinner", "title": "Main Menu",
+    {"id": "main", "group": "food", "eyebrow": "Lunch &amp; dinner", "title": "Main Menu", "short": "Main menu",
      "pdf": "PHOENIX-WEB-MENU.pdf", "key": "sunday",
      "intro": "Seasonal British cooking, 28-day dry-aged steaks and proper pub classics.",
      "sections": [
@@ -109,7 +110,7 @@ MENUS = [
      ], "footer": FOOD_FOOTER},
 
     # Sandwich Menu: wording and prices typed exactly as printed on Phoenix_Inn_Sandwich_Menu.pdf (Dec 2026)
-    {"id": "sandwiches", "group": "food", "eyebrow": "Something lighter", "title": "Sandwich Menu",
+    {"id": "sandwiches", "group": "food", "eyebrow": "Something lighter", "title": "Sandwich Menu", "short": "Sandwiches",
      "pdf": "Phoenix-Inn-Sandwich-Menu.pdf",
      "intro": "All sandwiches are served on thick sliced white or crusty sourdough roll.",
      "sections": [
@@ -135,7 +136,7 @@ MENUS = [
      "footer": ["Food allergies and intolerances: please speak to our staff before placing your order."]},
 
     # Steak Night: wording and prices typed exactly as printed on Phoenix_Inn_Steak_Night_Final_A5.pdf (Dec 2026)
-    {"id": "steak", "group": "food", "eyebrow": "Every Thursday", "title": "Steak Night",
+    {"id": "steak", "group": "food", "eyebrow": "Every Thursday", "title": "Steak Night", "short": "Steak Night",
      "pdf": "Phoenix_Inn_Steak_Night_Final_A5.pdf",
      "intro": "Enjoy a selection of prime steaks, expertly cooked and served with classic sides and sauces.",
      "sections": [
@@ -154,7 +155,7 @@ MENUS = [
         ]},
      ]},
 
-    {"id": "puddings", "group": "food", "eyebrow": "To finish", "title": "Puddings &amp; Coffee",
+    {"id": "puddings", "group": "food", "eyebrow": "To finish", "title": "Puddings &amp; Coffee", "short": "Puddings",
      "pdf": "PHOENIX-WEB-MENU.pdf", "key": "sunday",
      "sections": [
         {"title": "Puddings", "items": [
@@ -189,7 +190,7 @@ MENUS = [
         ]},
      ], "footer": FOOD_FOOTER},
 
-    {"id": "kids", "group": "food", "eyebrow": "For younger guests", "title": "Kids Menu",
+    {"id": "kids", "group": "food", "eyebrow": "For younger guests", "title": "Kids Menu", "short": "Kids",
      "pdf": "PHOENIX-KIDS-26-1.pdf",
      "intro": "The same great quality of our regular menu, simplified for your excited little folk!",
      "sections": [
@@ -217,7 +218,7 @@ MENUS = [
      ], "footer": ["If you have a food allergy or intolerance, or would like more information about our ingredients, please ask a member of our team."]},
 
     # ---------------------------------------------------------------- DRINKS
-    {"id": "cocktails", "group": "drinks", "eyebrow": "From the bar", "title": "Cocktails",
+    {"id": "cocktails", "group": "drinks", "eyebrow": "From the bar", "title": "Cocktails", "short": "Cocktails",
      "pdf": "The-Pheonix_Wine-List_140x297mm-8pp-1.pdf",
      "sections": [
         {"title": "Cocktails", "items": [
@@ -250,7 +251,7 @@ MENUS = [
         ]},
      ]},
 
-    {"id": "wine", "group": "drinks", "eyebrow": "By the bottle &amp; glass", "title": "Wine List",
+    {"id": "wine", "group": "drinks", "eyebrow": "By the bottle &amp; glass", "title": "Wine List", "short": "Wine",
      "pdf": "The-Pheonix_Wine-List_140x297mm-8pp-1.pdf",
      "fww": True,  # Fine Wine Wednesdays box at the top; wines marked "fww": 1 get the bottle
      "sections": [
@@ -296,7 +297,7 @@ MENUS = [
         ]},
      ]},
 
-    {"id": "gin", "group": "drinks", "eyebrow": "Sips of the season", "title": "Gin &amp; Tonic",
+    {"id": "gin", "group": "drinks", "eyebrow": "Sips of the season", "title": "Gin &amp; Tonic", "short": "Gin &amp; tonic",
      "pdf": "The-Phoenix-Inn-FT1276-2.pdf",
      "intro": "We pair all of our spirits with Fever-Tree Premium Mixers. All spirits are served as a 25ml measure; if you&rsquo;d like a 50ml measure, just ask when you order. We also have a selection of world gins: ask your bartender for more advice.",
      "sections": [
@@ -316,7 +317,7 @@ MENUS = [
      ]},
 
     # ---------------------------------------------------------------- CHRISTMAS
-    {"id": "festive", "group": "xmas", "eyebrow": "19 Nov &ndash; 23 Dec", "title": "Festive Menu", "badge": "Christmas 2026",
+    {"id": "festive", "group": "xmas", "eyebrow": "19 Nov &ndash; 23 Dec", "title": "Festive Menu", "short": "Festive", "badge": "Christmas 2026",
      "pdf": "PHOENIX-XMAS-DAY-26-2-1.pdf",
      "intro": "<b>2 courses &pound;34 &middot; 3 courses &pound;40.</b> Available from 19th November to 23rd December 2026, excluding Sundays. "
               "A &pound;10 per person non-refundable deposit is required to confirm all reservations. A full refund will be issued for any cancellation two weeks before the date of the reservation.",
@@ -350,7 +351,7 @@ MENUS = [
         ]},
      ], "footer": FESTIVE_FOOTER},
 
-    {"id": "xmasday", "group": "xmas", "eyebrow": "25 December 2026", "title": "Christmas Day", "badge": "Christmas 2026",
+    {"id": "xmasday", "group": "xmas", "eyebrow": "25 December 2026", "title": "Christmas Day", "short": "Christmas Day", "badge": "Christmas 2026",
      "pdf": "PHOENIX-XMAS-DAY-26-2-1.pdf",
      "intro": "<b>Adult &pound;130 &middot; Child &pound;60 (under 10).</b> A complimentary glass of Champagne on arrival, or juice for children.",
      "sections": [
@@ -360,7 +361,7 @@ MENUS = [
         WRAP_UP, KIDS_XMAS,
      ], "footer": FESTIVE_FOOTER},
 
-    {"id": "boxing", "group": "xmas", "eyebrow": "26 December 2026", "title": "Boxing Day", "badge": "Christmas 2026",
+    {"id": "boxing", "group": "xmas", "eyebrow": "26 December 2026", "title": "Boxing Day", "short": "Boxing Day", "badge": "Christmas 2026",
      "pdf": "PHOENIX-BOXING-DAY-26-2-1.pdf",
      "intro": "<b>Adult &pound;65 &middot; Child &pound;25 (under 10).</b> A complimentary glass of Champagne on arrival, or juice for children.",
      "sections": [

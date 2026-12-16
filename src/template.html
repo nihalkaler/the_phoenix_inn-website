@@ -201,74 +201,69 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
 #phx .phx-daylink{display:inline-block;margin-top:14px;font-size:15px;font-weight:500;letter-spacing:.04em;color:var(--gold);border-bottom:1px solid rgba(220,195,150,.5)}
 #phx .phx-daylink:hover{color:#fff}
 
-/* menus */
-#phx .phx-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-#phx .phx-tab{min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-#phx .phx-tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-#phx .phx-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-#phx .phx-card{flex:0 1 calc((100% - 54px) / 4);min-width:230px;display:flex;flex-direction:column;text-align:left;background:var(--paper);border-radius:12px;overflow:hidden;box-shadow:0 6px 22px rgba(44,33,39,.08);transition:transform .25s,box-shadow .25s}
-#phx .phx-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(44,33,39,.14)}
-#phx .phx-card[hidden]{display:none}
-#phx .phx-plate{position:relative;aspect-ratio:16/10;display:grid;place-items:center;padding:16px;background:var(--parch);color:var(--ink)}
-#phx .phx-plate::before{content:"";position:absolute;inset:10px;border:1px solid currentColor;opacity:.4;border-radius:2px}
-#phx .phx-plate::after{content:"";position:absolute;inset:14px;border:1px solid currentColor;opacity:.18;border-radius:1px}
-#phx .phx-plate b{display:block;font:600 clamp(19px,2vw,24px)/1.15 var(--serif);letter-spacing:.18em;text-transform:uppercase;text-align:center;padding-left:.18em}
-#phx .phx-plate i{display:block;width:96px;height:14px;margin:10px auto 0;opacity:.8}
-#phx .phx-plate--drinks{background:var(--ember);color:#fff}
-#phx .phx-plate--xmas{background:radial-gradient(circle at 15% 25%,rgba(220,195,150,.55) 0 1.1px,transparent 1.9px),radial-gradient(circle at 62% 70%,rgba(255,255,255,.32) 0 .9px,transparent 1.6px),radial-gradient(circle at 82% 18%,rgba(220,195,150,.4) 0 .8px,transparent 1.5px),linear-gradient(160deg,#5e1b26,#3f1119);background-size:131px 97px,173px 139px,89px 113px,auto;color:var(--gold)}
-#phx .phx-plate .phx-badge{top:20px;left:20px;font-size:10px;padding:7px 11px}
-#phx .phx-cardtxt{padding:18px 20px 6px;flex:1}
-#phx .phx-cardtxt small{display:block;font:500 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ember)}
-#phx .phx-cardtxt h3{font-size:26px;margin-top:6px}
-#phx .phx-cardfoot{display:flex;align-items:center;justify-content:space-between;margin:12px 20px 18px;padding-top:12px;border-top:1px solid var(--line);font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
-#phx .phx-plus{width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font:400 20px/1 var(--sans);transition:transform .25s}
-#phx .phx-card[aria-expanded=true]{outline:2px solid var(--ember);outline-offset:-2px}
-#phx .phx-card[aria-expanded=true] .phx-plus{transform:rotate(45deg);background:var(--ember);border-color:var(--ember);color:#fff}
-#phx .phx-panel{margin-top:26px;background:var(--paper);border-radius:14px;box-shadow:0 10px 36px rgba(44,33,39,.1);padding:0;overflow:hidden;scroll-margin-top:0;--px:clamp(22px,4vw,48px)}
-#phx .phx-panel[hidden]{display:none}
-#phx .phx-panelhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;padding:clamp(22px,3.4vw,40px) var(--px) 20px;border-bottom:1px solid var(--line)}
-/* the menu scrolls inside its own box (as on the Four Horseshoes site); the title bar stays put */
-#phx .phx-pscroll{position:relative;min-height:0}
-#phx .phx-pbody{max-height:max(280px,min(600px,calc(100vh - 360px)));max-height:max(280px,min(600px,calc(100svh - 360px)));overflow-y:auto;padding:0 var(--px) 28px;outline:none;scrollbar-width:thin;scrollbar-color:#cdb894 var(--parch2)}
-#phx .phx-pbody:focus-visible{box-shadow:inset 0 0 0 2px var(--ember)}
-#phx .phx-pbody::-webkit-scrollbar{width:12px}
-#phx .phx-pbody::-webkit-scrollbar-track{background:var(--parch2)}
-#phx .phx-pbody::-webkit-scrollbar-thumb{background:#cdb894;border:3px solid var(--parch2);border-radius:12px;min-height:48px}
-#phx .phx-pbody::-webkit-scrollbar-thumb:hover{background:var(--bronze)}
-#phx .phx-pbody>.phx-sec:first-child{margin-top:24px}
-/* course headings are buttons so the courses can fold away on phones; on bigger screens they read as plain headings */
-#phx .phx-fold{display:flex;align-items:center;gap:12px;text-align:left;text-transform:inherit;color:inherit;cursor:default}
-#phx .phx-fold-i{display:none}
+/* menus: one printed-menu sheet. The list of menus across the top sticks under the header while you read, and one menu
+   shows at a time (Main Menu first). Choosing a Christmas menu turns the whole sheet claret with gold type. */
+#phx .phx-sheet{--toph:77px;--ease-out:cubic-bezier(.23,1,.32,1);position:relative;max-width:1040px;margin:0 auto;background:var(--paper);border-radius:4px;box-shadow:0 14px 44px rgba(44,33,39,.12);transition:background-color .25s ease,color .25s ease}
+#phx .phx-sheet::before{content:"";position:absolute;inset:12px;border:1px solid rgba(74,58,64,.28);border-radius:2px;pointer-events:none}
+#phx .phx-sheet::after{content:"";position:absolute;inset:16px;border:1px solid rgba(74,58,64,.12);pointer-events:none}
+#phx .phx-index{position:sticky;top:calc(var(--wp-admin--admin-bar--height,0px) + var(--toph));z-index:3;padding:20px 40px 6px;background:var(--paper);border-radius:4px 4px 0 0;border-bottom:1px solid var(--line);transition:background-color .25s ease}
+#phx .phx-istrip{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px}
+#phx .phx-igroup{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
+#phx .phx-ilabel{margin-right:8px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--bronze)}
+#phx .phx-igroup--xmas .phx-ilabel{color:#7a2230}
+#phx .phx-ilabel:disabled{cursor:default;opacity:1}
+#phx .phx-ilink{position:relative;min-height:44px;padding:0 9px;font:400 16px/1 var(--menu);white-space:nowrap}
+#phx .phx-ilink::after{content:"";position:absolute;left:9px;right:9px;bottom:10px;height:1.5px;background:var(--ember);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out),opacity .2s ease}
+#phx .phx-ilink[aria-pressed=true]{color:var(--ember2)}
+#phx .phx-ilink[aria-pressed=true]::after{transform:none}
+@media (hover:hover) and (pointer:fine){#phx .phx-ilink:hover::after{transform:none;opacity:.35}#phx .phx-ilink[aria-pressed=true]:hover::after{opacity:1}}
+/* switching menus: the old one fades out (120ms), the new one fades in rising 8px (200ms) */
+#phx .phx-mbody{padding:0 clamp(28px,5vw,64px) 52px;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+#phx .phx-mbody.is-out{opacity:0;transition-duration:.12s}
+#phx .phx-mbody.is-in{opacity:0;transform:translateY(8px);transition:none}
+#phx .phx-m[hidden]{display:none}
+/* moving through a menu with the keyboard: keep the focused button or link clear of the header and the list of menus */
+#phx .phx-mbody a,#phx .phx-mbody button{scroll-margin-top:calc(var(--wp-admin--admin-bar--height,0px) + var(--toph) + var(--idxh,140px) + 16px)}
+#phx .phx-mhead{display:grid;justify-items:center;gap:6px;padding:38px 0 6px;text-align:center}
+#phx .phx-mhead .phx-eyebrow{margin:0}
+#phx .phx-mhead h3{font:600 clamp(30px,4vw,44px)/1.1 var(--menuhead);letter-spacing:.16em;padding-left:.16em;text-transform:uppercase}
+#phx .phx-mhead .phx-sprig{margin:6px auto 4px}
+#phx .phx-intro{max-width:60ch;font:italic 400 16.5px/1.5 var(--menu);color:var(--mute)}
+#phx .phx-intro b{font-weight:500;color:var(--ink)}
+#phx .phx-mbtns{justify-content:center;margin-top:10px}
+#phx .phx-mbtns .phx-btn{min-height:42px;padding:0 18px;font-size:12px}
+/* course headings are buttons so the courses can fold away on phones; on bigger screens they read as plain headings between two rules */
+#phx .phx-fold{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;text-align:left;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:default}
+#phx .phx-fold:disabled{opacity:1;color:inherit}
+#phx .phx-fold::before,#phx .phx-fold::after{content:"";flex:1;min-width:24px;height:1.5px;background:currentColor;opacity:.3}
+#phx .phx-fold::before{order:-1}
+#phx .phx-fold-n,#phx .phx-fold-i{display:none}
 #phx .phx-sec.is-shut .phx-secbody{display:none}
-/* Christmas menus (Festive, Christmas Day, Boxing Day): claret title band with a sprinkle of gold stars, gold buttons, claret course headings */
-#phx .phx-panel--xmas .phx-panelhead{background:radial-gradient(circle at 15% 25%,rgba(220,195,150,.55) 0 1.1px,transparent 1.9px),radial-gradient(circle at 62% 70%,rgba(255,255,255,.32) 0 .9px,transparent 1.6px),radial-gradient(circle at 82% 18%,rgba(220,195,150,.4) 0 .8px,transparent 1.5px),linear-gradient(160deg,#5e1b26,#3f1119);background-size:131px 97px,173px 139px,89px 113px,auto;color:#f4ebd3;border-bottom:0}
-#phx .phx-panel--xmas .phx-panelhead h3,#phx .phx-panel--xmas .phx-panelhead .phx-eyebrow{color:var(--gold)}
-#phx .phx-panel--xmas .phx-panelhead p:not(.phx-eyebrow){color:rgba(244,235,211,.82)}
-#phx .phx-panel--xmas .phx-panelhead p b{color:#fff}
-#phx .phx-panel--xmas .phx-btn--ink{border-color:rgba(244,235,211,.7);color:#f4ebd3}
-#phx .phx-panel--xmas .phx-btn--ink:hover{background:#f4ebd3;color:#5e1b26}
-#phx .phx-panel--xmas .phx-btn--ember{background:var(--gold);color:#4a1520}
-#phx .phx-panel--xmas .phx-btn--ember:hover{background:#f4ebd3}
-#phx .phx-panel--xmas .phx-close{border-color:rgba(244,235,211,.45);color:#f4ebd3}
-#phx .phx-panel--xmas .phx-filter-k,#phx .phx-panel--xmas .phx-sec h4{color:#7a2230}
-#phx .phx-panel--xmas .phx-chip:hover{border-color:#5e1b26}
-#phx .phx-panel--xmas .phx-chip[aria-pressed="true"],#phx .phx-panel--xmas .phx-fold[aria-expanded="true"] .phx-fold-i{background:#5e1b26;border-color:#5e1b26;color:#f4ebd3}
-#phx .phx-panel--xmas .phx-sec h4::after{background:#c9a65d;opacity:.8}
-#phx .phx-panel--xmas .phx-pbody{scrollbar-color:#c9a65d #efe7d6}
-#phx .phx-panel--xmas .phx-pbody::-webkit-scrollbar-thumb{background:#c9a65d}
-#phx .phx-more{position:absolute;left:0;right:12px;bottom:0;height:76px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;background:linear-gradient(to bottom,rgba(255,253,247,0),var(--paper) 72%);font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ember);pointer-events:none;opacity:0;transition:opacity .25s}
-#phx .phx-pscroll.is-more .phx-more{opacity:1}
-#phx .phx-panelhead h3{font:600 clamp(26px,3.4vw,38px)/1.1 var(--menuhead);letter-spacing:.16em;text-transform:uppercase}
+/* Christmas menus (Festive, Christmas Day, Boxing Day): the whole sheet turns claret with a sprinkle of gold stars */
+#phx .phx-sheet.is-xmas{background:radial-gradient(circle at 15% 25%,rgba(220,195,150,.55) 0 1.1px,transparent 1.9px),radial-gradient(circle at 62% 70%,rgba(255,255,255,.32) 0 .9px,transparent 1.6px),radial-gradient(circle at 82% 18%,rgba(220,195,150,.4) 0 .8px,transparent 1.5px),linear-gradient(160deg,#5e1b26,#3f1119);background-size:131px 97px,173px 139px,89px 113px,auto;color:#f4ebd3}
+#phx .phx-sheet.is-xmas::before{border-color:rgba(220,195,150,.45)}
+#phx .phx-sheet.is-xmas::after{border-color:rgba(220,195,150,.2)}
+#phx .phx-sheet.is-xmas .phx-index{background:#4a1520;border-color:rgba(220,195,150,.25)}
+#phx .phx-sheet.is-xmas .phx-ilink,#phx .phx-sheet.is-xmas .phx-n,#phx .phx-sheet.is-xmas .phx-p{color:#f4ebd3}
+#phx .phx-sheet.is-xmas .phx-ilink[aria-pressed=true],#phx .phx-sheet.is-xmas .phx-ilabel,#phx .phx-sheet.is-xmas .phx-mhead h3,#phx .phx-sheet.is-xmas .phx-eyebrow,
+#phx .phx-sheet.is-xmas .phx-sprig,#phx .phx-sheet.is-xmas .phx-sec h4,#phx .phx-sheet.is-xmas .phx-x,#phx .phx-sheet.is-xmas .phx-filter-k{color:var(--gold)}
+#phx .phx-sheet.is-xmas .phx-ilink::after{background:var(--gold)}
+#phx .phx-sheet.is-xmas .phx-intro,#phx .phx-sheet.is-xmas .phx-d,#phx .phx-sheet.is-xmas .phx-t,#phx .phx-sheet.is-xmas .phx-secnote,#phx .phx-sheet.is-xmas .phx-panelfoot,#phx .phx-sheet.is-xmas .phx-nomatch{color:rgba(244,235,211,.8)}
+#phx .phx-sheet.is-xmas .phx-intro b{color:#fff}
+#phx .phx-sheet.is-xmas .phx-row::after{border-color:rgba(244,235,211,.35)}
+#phx .phx-sheet.is-xmas .phx-btn--ink{border-color:rgba(244,235,211,.7);color:#f4ebd3}
+#phx .phx-sheet.is-xmas .phx-btn--ink:hover{background:#f4ebd3;color:#5e1b26}
+#phx .phx-sheet.is-xmas .phx-btn--ember{background:var(--gold);color:#4a1520}
+#phx .phx-sheet.is-xmas .phx-btn--ember:hover{background:#f4ebd3}
+#phx .phx-sheet.is-xmas .phx-filter,#phx .phx-sheet.is-xmas .phx-panelfoot{border-color:rgba(244,235,211,.2)}
+#phx .phx-sheet.is-xmas .phx-chip{background:transparent;color:#f4ebd3;border-color:rgba(244,235,211,.4)}
+#phx .phx-sheet.is-xmas .phx-chip:hover{border-color:#f4ebd3}
+#phx .phx-sheet.is-xmas :focus-visible{outline-color:var(--gold)}
+#phx .phx-sheet.is-xmas .phx-chip[aria-pressed="true"]{background:var(--gold);color:#4a1520;border-color:var(--gold)}
 /* menu text: Old Standard TT stands in for Miller Display, the typeface of the printed menus; headings in Cinzel */
-#phx .phx-panel{--menu:"Old Standard TT",Georgia,"Times New Roman",serif;--menuhead:Cinzel,"Trajan Pro",Georgia,serif}
-#phx .phx-panelhead p{margin-top:12px;max-width:70ch;color:var(--mute)}
-#phx .phx-panelhead p:not(.phx-eyebrow){font:italic 400 16.5px/1.5 var(--menu)}
-#phx .phx-panelhead p b{color:var(--ink);font-weight:500}
-#phx .phx-panelhead .phx-btn{min-height:42px;padding:0 18px;font-size:12px}
-#phx .phx-close{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);font-size:22px;line-height:1}
+#phx .phx-sheet{--menu:"Old Standard TT",Georgia,"Times New Roman",serif;--menuhead:Cinzel,"Trajan Pro",Georgia,serif}
 #phx .phx-sec{margin-top:42px}
 #phx .phx-sec h4{display:flex;align-items:center;gap:18px;font:600 clamp(19px,2.1vw,23px)/1.2 var(--menuhead);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-#phx .phx-sec h4::after{content:"";flex:1;min-width:24px;height:1.5px;background:var(--ink);opacity:.3}
 /* dish and drink names show with capitals as written; dietary marks and descriptions in lowercase, like the printed menus */
 #phx .phx-t,#phx .phx-d,#phx .phx-x{text-transform:lowercase}
 #phx #phx-menu-wine .phx-t,#phx #phx-menu-gin .phx-t{text-transform:none}
@@ -285,24 +280,25 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
 #phx .phx-items--cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 40px}
 #phx .phx-items li{break-inside:avoid}
 #phx .phx-row{display:flex;align-items:baseline;gap:8px}
-#phx .phx-n{font:400 19px/1.3 var(--menu);color:var(--ink)}
+#phx .phx-n{font:400 19px/1.3 var(--menu);color:var(--ink);overflow-wrap:anywhere}
 #phx .phx-t{font:italic 400 14.5px/1.2 var(--menu);color:var(--mute);margin-left:4px;white-space:nowrap}
 #phx .phx-row::after{content:"";flex:1;order:2;border-bottom:1px dotted rgba(74,58,64,.35);transform:translateY(-4px);min-width:16px}
 #phx .phx-row--np::after{display:none}
-#phx .phx-p{order:3;font:italic 400 17px/1.2 var(--menu);font-variant-numeric:lining-nums;white-space:nowrap;color:var(--ink)}
+#phx .phx-p{order:3;flex:none;font:italic 400 17px/1.2 var(--menu);font-variant-numeric:lining-nums;white-space:nowrap;color:var(--ink)}
 #phx .phx-d{font:italic 400 15.5px/1.45 var(--menu);color:var(--mute);margin-top:2px}
 #phx .phx-x{font:italic 400 14.5px/1.4 var(--menu);color:var(--ember2);margin-top:3px}
 #phx .phx-g{font:400 14px/1.4 var(--menu);color:var(--mute);margin-top:3px;letter-spacing:.02em}
 #phx .phx-s{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--cream);font:700 10px/1 var(--sans);vertical-align:2px;flex:none}
 /* filter buttons under each menu's title bar (as on the Four Horseshoes menus) */
-#phx .phx-filter{display:flex;align-items:center;gap:8px;padding:12px var(--px);border-bottom:1px solid var(--line);background:var(--cream);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#phx .phx-filterslot:empty{display:none}
+#phx .phx-filter{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;padding:14px 0;border-block:1px solid var(--line);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #phx .phx-filter::-webkit-scrollbar{display:none}
 #phx .phx-filter-k{display:inline-flex;align-items:center;gap:6px;flex:none;margin-right:4px;font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
 #phx .phx-chip{flex:none;min-height:36px;padding:0 15px;border:1px solid rgba(74,58,64,.28);border-radius:999px;background:var(--paper);color:var(--ink);font:400 13.5px/1 var(--sans);letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 #phx .phx-chip:hover{border-color:var(--ink)}
 #phx .phx-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 #phx .phx-chip:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
-#phx .phx-pbody .is-hidden{display:none!important}
+#phx .phx-dishes .is-hidden{display:none!important}
 #phx .phx-nomatch{padding:28px 0 4px;font:italic 400 16px/1.5 var(--menu);color:var(--mute);text-align:center}
 #phx .phx-panelfoot{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font:400 13.5px/1.5 var(--menu);color:var(--mute);display:grid;gap:6px}
 #phx .phx-key{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
@@ -410,35 +406,53 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
   #phx .phx-about{grid-template-columns:minmax(0,1fr)}
   #phx .phx-info{grid-template-columns:1fr;gap:14px}
   #phx .phx-items,#phx .phx-items--cols{grid-template-columns:minmax(0,1fr)}
-  #phx .phx-panel{--px:16px}
-  /* phones: the menu runs down the page with the rest of the site instead of inside a small scrolling box */
-  #phx .phx-pbody{max-height:none;overflow:visible;padding-bottom:24px}
-  #phx .phx-more{display:none}
-  #phx .phx-panelhead{position:relative;padding-top:22px}
-  #phx .phx-panelhead h3{padding-right:52px}
-  #phx .phx-panelhead .phx-btn{min-height:40px;padding:0 16px;font-size:11px}
-  #phx .phx-filter{padding:10px var(--px);gap:6px}
+  /* phones: the sheet runs edge to edge, and the list of menus becomes one row you swipe sideways */
+  #phx .phx-sheet{--toph:65px;margin-inline:calc(-1 * max(5vw,18px));border-radius:0;box-shadow:none;border-block:1px solid var(--line)}
+  #phx .phx-sheet::before,#phx .phx-sheet::after{display:none}
+  #phx .phx-index{padding:0;border-radius:0}
+  /* phones: Food, Drinks and Christmas become tabs, with one line of that group's menus under them (the script switches the tabs) */
+  #phx .phx-istrip{flex-wrap:wrap;justify-content:center;gap:0;padding:0 6px 4px}
+  #phx .phx-istrip::before{content:"";order:1;flex-basis:100%}
+  #phx .phx-igroup{display:contents}
+  #phx .phx-ilabel{order:0;min-height:40px;margin:0 4px;padding:6px 10px 0;font-size:10px;letter-spacing:.18em;color:var(--mute);border-bottom:1.5px solid transparent}
+  #phx .phx-ilabel[aria-expanded=true]{color:var(--ink);border-bottom-color:var(--ember)}
+  #phx .phx-igroup--xmas .phx-ilabel{color:#7a2230}
+  #phx .phx-sheet.is-xmas .phx-ilabel[aria-expanded=true]{color:var(--gold);border-bottom-color:var(--gold)}
+  #phx .phx-sheet.is-xmas .phx-ilabel[aria-expanded=false]{opacity:.7}
+  #phx .phx-ilabel[aria-expanded=false] ~ .phx-ilink{display:none}
+  #phx .phx-ilink{order:2;min-height:40px;padding:0 6px;font-size:14.5px}
+  #phx .phx-ilink::after{left:6px;right:6px;bottom:8px}
+  #phx .phx-mbody{padding:0 18px 36px}
+  #phx .phx-mhead{padding-top:28px}
+  #phx .phx-mbtns{width:100%}
+  #phx .phx-mbtns .phx-btn{flex:1 1 0;min-height:44px;padding:0 12px}
+  #phx .phx-filter{justify-content:flex-start;gap:6px;margin-inline:-18px;padding:10px 18px}
   #phx .phx-filter-k{font-size:11px;letter-spacing:.14em}
-  #phx .phx-chip{min-height:34px;padding:0 12px;font-size:13px}
-  /* phones: each course folds away under its heading; tap the heading to open it */
-  #phx .phx-sec,#phx .phx-pbody>.phx-sec:first-child{margin-top:0;border-bottom:1px solid var(--line)}
-  #phx .phx-pbody>.phx-fww+.phx-sec,#phx .phx-pbody>.phx-sec:first-child{margin-top:8px}
-  #phx .phx-sec h4{gap:12px;letter-spacing:.12em}
-  #phx .phx-sec h4::after{display:none}
-  #phx .phx-fold{flex:1;justify-content:space-between;min-height:62px;padding:12px 0;cursor:pointer}
-  #phx .phx-fold-i{display:block;position:relative;flex:none;width:32px;height:32px;border:1.5px solid rgba(74,58,64,.25);border-radius:50%;transition:background .2s,border-color .2s}
+  #phx .phx-chip{min-height:40px;padding:0 12px;font-size:13px}
+  /* phones: each course folds away under its heading (tap to open it). The first course starts open, and each heading shows how many dishes it holds */
+  #phx .phx-sec{margin-top:0;border-bottom:1px solid var(--line)}
+  #phx .phx-sec h4{letter-spacing:.12em}
+  #phx .phx-fold{justify-content:flex-start;gap:10px;min-height:60px;padding:10px 0;cursor:pointer}
+  #phx .phx-fold::before,#phx .phx-fold::after{display:none}
+  #phx .phx-fold-n{display:inline-grid;place-items:center;flex:none;min-width:24px;height:22px;padding:0 6px;border-radius:999px;background:var(--parch2);font:500 12px/1 var(--sans);letter-spacing:0;color:var(--mute)}
+  #phx .phx-fold-i{display:block;position:relative;flex:none;margin-left:auto;width:32px;height:32px;border:1.5px solid rgba(74,58,64,.25);border-radius:50%;transition:background-color .2s,border-color .2s}
   #phx .phx-fold-i::before,#phx .phx-fold-i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
-  #phx .phx-fold-i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
+  #phx .phx-fold-i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s var(--ease-out)}
   #phx .phx-fold[aria-expanded="true"] .phx-fold-i{background:var(--ink);border-color:var(--ink);color:var(--cream)}
   #phx .phx-fold[aria-expanded="true"] .phx-fold-i::after{transform:translate(-50%,-50%) rotate(0)}
-  #phx .phx-secbody{padding-bottom:26px}
+  #phx .phx-secbody{padding-bottom:22px}
+  #phx .phx-sec:not(.is-shut) .phx-secbody{opacity:1;transition:opacity .2s var(--ease-out)}
+  @starting-style{#phx .phx-sec:not(.is-shut) .phx-secbody{opacity:0}}
   #phx .phx-secbody>.phx-secnote:first-child{margin-top:0}
   #phx .phx-secbody>.phx-items:first-child{margin-top:4px}
+  #phx .phx-sheet.is-xmas .phx-sec{border-color:rgba(244,235,211,.2)}
+  #phx .phx-sheet.is-xmas .phx-fold-n{background:rgba(244,235,211,.14);color:#f4ebd3}
+  #phx .phx-sheet.is-xmas .phx-fold-i{border-color:rgba(244,235,211,.4)}
+  #phx .phx-sheet.is-xmas .phx-fold[aria-expanded="true"] .phx-fold-i{background:var(--gold);border-color:var(--gold);color:#4a1520}
   #phx .phx-fww{padding:16px;gap:12px}
   #phx .phx-fww-title{font-size:19px}
   #phx .phx-fww-deal{font-size:15.5px}
   #phx .phx-fww-art{width:64px;height:64px}
-  #phx .phx-close{position:absolute;top:14px;right:14px;width:40px;height:40px}
   #phx .phx-feats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   #phx .phx-voucher .phx-wrap{grid-template-columns:minmax(0,1fr)}
   #phx .phx-voucher .phx-logo{display:none}
@@ -449,8 +463,6 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
   #phx .phx-art{max-width:460px}
 }
 @media (max-width:600px){
-  #phx .phx-panel{margin-inline:calc(-1 * max(5vw,18px));border-radius:0;box-shadow:none;border-block:1px solid var(--line)}
-  #phx .phx-panel{--px:20px}
   #phx .phx-bookwidget #rd-widget-frame{min-height:203px}
   #phx #rd-widget-frame form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   #phx #rd-widget-frame form>.form-group:nth-child(1){grid-column:1/-1;order:0}
@@ -470,13 +482,6 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
   #phx .phx-feat h3{font-size:22px}
   #phx .phx-feat p{margin-top:2px}
   #phx .phx-brand .phx-logo{display:none}
-  #phx .phx-cards{gap:12px}
-  #phx .phx-card{flex-basis:calc((100% - 12px) / 2);min-width:0}
-  #phx .phx-cardtxt{padding:14px 14px 4px}
-  #phx .phx-cardtxt h3{font-size:21px}
-  #phx .phx-cardfoot{margin:10px 14px 14px;font-size:11px}
-  #phx .phx-plate b{font-size:clamp(16px,4.6vw,18px)}
-  #phx .phx-plate b.phx-long{letter-spacing:.06em;padding-left:.06em}
 }
 @media (max-width:600px){
   /* phones: the header already has Book a table, so the hero keeps just today's hours and View our menus */
@@ -509,8 +514,6 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
   /* the narrowest phones: a slightly smaller name and button so Book a table still fits */
   #phx .phx-brand b{font-size:13px;letter-spacing:.09em}
   #phx .phx-top .phx-btn{padding:0 11px;font-size:11px;letter-spacing:.08em}
-  #phx .phx-plate b{font-size:16px;letter-spacing:.12em;padding-left:.12em}
-  #phx .phx-plate b.phx-long{font-size:14.5px;letter-spacing:.06em;padding-left:.06em}
 }
 @media (prefers-reduced-motion:reduce){#phx *{transition:none!important;scroll-behavior:auto!important}#phx .phx-hero,#phx .phx-hero *{animation:none!important}}
 </style>
@@ -671,6 +674,8 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
   </div>
 </section>
 
+<!-- OUR MENUS. The dishes, prices, PDFs and menu names all come from src/menus.py (rebuild after editing).
+     A link anywhere on this page with data-open="steak" (or another menu's id) opens that menu, like the What's on card. -->
 <section class="phx-band phx-pattern" id="phx-menus">
   <div class="phx-wrap">
     <div class="phx-head">
@@ -678,15 +683,17 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
       <i class="phx-sprig" aria-hidden="true"></i>
       <p class="phx-lede">Seasonal British cooking, 28-day dry-aged steaks and proper Sunday roasts, with cocktails, Fever-Tree G&amp;Ts and a wine list made for lingering.</p>
     </div>
-    <div class="phx-tabs" role="tablist" aria-label="Menu type">
-      <button class="phx-tab" type="button" role="tab" aria-selected="true" data-group="food">Food</button>
-      <button class="phx-tab" type="button" role="tab" aria-selected="false" data-group="drinks">Drinks</button>
-      <button class="phx-tab" type="button" role="tab" aria-selected="false" data-group="xmas">Christmas</button>
+    <div class="phx-sheet">
+      <nav class="phx-index" aria-label="Choose a menu">
+        <div class="phx-istrip">
+{{MENU_INDEX}}
+        </div>
+      </nav>
+      <div class="phx-mbody">
+{{MENU_LIST}}
+      </div>
+      <p class="phx-sr" aria-live="polite"></p>
     </div>
-    <div class="phx-cards">
-{{MENU_CARDS}}
-    </div>
-{{MENU_PANELS}}
   </div>
 </section>
 
@@ -805,138 +812,148 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
     root.querySelectorAll('.phx-top a[href^="/#"]').forEach(a => a.setAttribute('href', a.getAttribute('href').slice(1)));
     root.querySelectorAll('.phx-top a[href="/"]').forEach(a => a.setAttribute('href', '#phx'));
 
-    const tabs = [...root.querySelectorAll('.phx-tab')], cards = [...root.querySelectorAll('.phx-card')], panels = [...root.querySelectorAll('.phx-panel')];
-    // wrap each menu's sections in a scrolling box with a "scroll for more" hint
-    panels.forEach(p => {
-      const head = p.querySelector('.phx-panelhead');
-      const wrap = document.createElement('div'), body = document.createElement('div'), more = document.createElement('div');
-      wrap.className = 'phx-pscroll'; body.className = 'phx-pbody'; more.className = 'phx-more';
-      body.tabIndex = 0; body.setAttribute('aria-label', (p.getAttribute('aria-label') || 'Menu') + ', scrollable');
-      more.setAttribute('aria-hidden', 'true'); more.textContent = 'Scroll for more \u2193';
-      while (head.nextSibling) body.appendChild(head.nextSibling);
-      wrap.append(body, more); p.appendChild(wrap);
-      p.phxUpdate = () => wrap.classList.toggle('is-more', body.scrollHeight - body.scrollTop - body.clientHeight > 8);
-      body.addEventListener('scroll', p.phxUpdate, {passive: true});
-    });
-    window.addEventListener('resize', () => panels.forEach(p => { if (!p.hidden) p.phxUpdate(); }));
-    // On phones each course folds away under its heading (tap to open it); on bigger screens every course shows.
-    const fold = matchMedia('(max-width: 760px)');
-    const secs = [];
-    const setSec = (sec, open) => { sec.classList.toggle('is-shut', !open); sec.querySelector('.phx-fold').setAttribute('aria-expanded', String(open)); };
-    panels.forEach(p => p.querySelectorAll('.phx-sec').forEach((sec, i) => {
-      const h = sec.querySelector('h4'); if (!h) return;
-      const body = document.createElement('div'); body.className = 'phx-secbody'; body.id = p.id + '-course-' + i;
-      while (h.nextSibling) body.appendChild(h.nextSibling);
-      sec.appendChild(body);
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'phx-fold'; b.setAttribute('aria-controls', body.id);
-      const t = document.createElement('span'); while (h.firstChild) t.appendChild(h.firstChild);
-      const ic = document.createElement('span'); ic.className = 'phx-fold-i'; ic.setAttribute('aria-hidden', 'true');
-      b.append(t, ic); h.appendChild(b);
-      b.addEventListener('click', () => { if (fold.matches) setSec(sec, sec.classList.contains('is-shut')); });
-      secs.push(sec);
-    }));
-    const applyFold = () => secs.forEach(sec => {
-      const b = sec.querySelector('.phx-fold'); b.disabled = !fold.matches;
-      if (fold.matches) setSec(sec, false); else { sec.classList.remove('is-shut'); b.removeAttribute('aria-expanded'); }
-    });
-    applyFold();
-    if (fold.addEventListener) fold.addEventListener('change', applyFold);
-    // Filter buttons under each menu's title (as on the Four Horseshoes menus). Each menu only gets the
-    // buttons it has dishes for; with more than one on, a dish has to match all of them.
-    const FILTERS = [
-      {k: 'all', label: 'All dishes'},
-      {k: 'veg', label: 'Vegetarian', tags: ['v', 've', 'veo']},
-      {k: 'vegan', label: 'Vegan', tags: ['ve', 'veo']},
-      {k: 'gf', label: 'Gluten free', tags: ['gf', 'gfo']},
-      {k: 'sun', label: 'Served on Sundays', tags: ['s']}
-    ];
-    const FUNNEL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>';
-    // a dish's marks come from the (v, gf...) after its name and the S in front of it
-    const DIET = ['v', 've', 'gf', 'gfo', 'veo'];
-    root.querySelectorAll('.phx-items > li').forEach(li => {
-      const t = li.querySelector('.phx-n .phx-t');
-      const tags = t ? t.textContent.replace(/[()]/g, '').toLowerCase().split(',').map(x => x.trim()).filter(x => DIET.includes(x)) : [];
-      if (li.querySelector('.phx-s')) tags.push('s');
-      li.dataset.tags = tags.join(' ');
-    });
-    const has = (li, f) => { const t = (li.dataset.tags || '').split(' '); return f.tags.some(x => t.includes(x)); };
-    panels.forEach(p => {
-      const items = [...p.querySelectorAll('.phx-items > li')];
-      const use = FILTERS.filter(f => !f.tags || items.some(li => has(li, f)));
-      if (use.length < 2) return;
-      const bar = document.createElement('div');
-      bar.className = 'phx-filter'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Filter the dishes');
-      bar.innerHTML = '<span class="phx-filter-k">' + FUNNEL + 'Filter</span>' + use.map(f => '<button type="button" class="phx-chip" data-f="' + f.k + '" aria-pressed="' + (f.k === 'all') + '">' + f.label + '</button>').join('');
-      const wrap = p.querySelector('.phx-pscroll'), body = p.querySelector('.phx-pbody');
-      p.insertBefore(bar, wrap);
-      const none = document.createElement('p');
-      none.className = 'phx-nomatch'; none.textContent = 'No dishes on this menu match all of the filters you have chosen.'; none.hidden = true;
-      body.insertBefore(none, body.firstChild);
-      bar.addEventListener('click', e => {
-        const btn = e.target.closest('.phx-chip'); if (!btn) return;
-        const chips = [...bar.querySelectorAll('.phx-chip')], allBtn = bar.querySelector('[data-f="all"]');
-        if (btn === allBtn) chips.forEach(c => c.setAttribute('aria-pressed', String(c === allBtn)));
-        else btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') !== 'true'));
-        const on = FILTERS.filter(f => f.tags && bar.querySelector('[data-f="' + f.k + '"][aria-pressed="true"]'));
-        allBtn.setAttribute('aria-pressed', String(on.length === 0));
-        items.forEach(li => li.classList.toggle('is-hidden', !on.every(f => has(li, f))));
-        let shown = 0;
-        p.querySelectorAll('.phx-sec').forEach(sec => {
-          const any = sec.querySelector('.phx-items > li:not(.is-hidden)');
-          sec.classList.toggle('is-hidden', on.length > 0 && !any);
-          if (fold.matches) setSec(sec, on.length > 0 && !!any);
-          if (any) shown++;
-        });
-        none.hidden = shown > 0;
-        body.scrollTop = 0; p.phxUpdate();
+    // OUR MENUS: one printed-menu sheet. The buttons across the top choose the menu; one menu shows at a time.
+    const sheet = root.querySelector('.phx-sheet');
+    if (sheet) {
+      const mbody = sheet.querySelector('.phx-mbody'), say = sheet.querySelector('.phx-sr');
+      const links = [...sheet.querySelectorAll('.phx-ilink')], menus = [...sheet.querySelectorAll('.phx-m')];
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width: 760px)');
+      // the list of menus sticks just under the site header, so it needs the header's height (and, when signed in, the admin bar's)
+      const header = document.querySelector('.phx-top');
+      const below = () => header ? header.offsetHeight + (parseFloat(getComputedStyle(header).top) || 0) : 0;
+      const index = sheet.querySelector('.phx-index');
+      const setTop = () => { if (header) sheet.style.setProperty('--toph', header.offsetHeight + 'px'); sheet.style.setProperty('--idxh', index.offsetHeight + 'px'); };
+      setTop(); window.addEventListener('resize', setTop);
+
+      // On phones Food, Drinks and Christmas are tabs, each showing its own menus; on bigger screens every menu shows and the group names are plain labels.
+      const tabs = [...sheet.querySelectorAll('.phx-ilabel')];
+      const openTab = g => tabs.forEach(t => t.setAttribute('aria-expanded', String(t.parentNode === g)));
+      const setTabs = () => tabs.forEach(t => { t.disabled = !phone.matches; t.setAttribute('aria-hidden', String(!phone.matches)); });
+      tabs.forEach(t => t.addEventListener('click', () => openTab(t.parentNode)));
+      setTabs(); openTab(links.find(x => x.getAttribute('aria-pressed') === 'true').parentNode);
+
+      // On phones each course folds away under its heading (tap to open it), with the first course open; on bigger screens every course shows.
+      // Each heading becomes a button here, with the number of dishes in that course beside it (shown on phones).
+      const setSec = (sec, open) => { sec.classList.toggle('is-shut', !open); sec.querySelector('.phx-fold').setAttribute('aria-expanded', String(open)); };
+      const dishes = [...sheet.querySelectorAll('.phx-dishes')];
+      dishes.forEach(d => d.querySelectorAll('.phx-sec').forEach((sec, i) => {
+        const h = sec.querySelector('h4'), n = sec.querySelectorAll('.phx-items > li').length;
+        const body = document.createElement('div'); body.className = 'phx-secbody'; body.id = d.closest('.phx-m').id + '-' + (i + 1);
+        while (h.nextSibling) body.appendChild(h.nextSibling);
+        sec.appendChild(body);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'phx-fold'; b.setAttribute('aria-controls', body.id);
+        const t = document.createElement('span'); while (h.firstChild) t.appendChild(h.firstChild);
+        b.appendChild(t);
+        if (n) { const c = document.createElement('span'); c.className = 'phx-fold-n'; c.setAttribute('aria-hidden', 'true'); c.textContent = n; b.appendChild(c); }
+        const ic = document.createElement('span'); ic.className = 'phx-fold-i'; ic.setAttribute('aria-hidden', 'true'); b.appendChild(ic);
+        h.appendChild(b);
+        b.addEventListener('click', () => { if (phone.matches) setSec(sec, sec.classList.contains('is-shut')); });
+      }));
+      const fold = d => d.querySelectorAll('.phx-sec:not(.is-hidden)').forEach((sec, i) => {
+        const b = sec.querySelector('.phx-fold'); b.disabled = !phone.matches;
+        if (phone.matches) setSec(sec, i === 0); else { sec.classList.remove('is-shut'); b.removeAttribute('aria-expanded'); }
       });
-    });
-    const showGroup = g => {
-      tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.group === g));
-      cards.forEach(c => { c.hidden = c.dataset.group !== g; });
-    };
-    const closeAll = () => { panels.forEach(p => p.hidden = true); cards.forEach(c => c.setAttribute('aria-expanded', 'false')); };
-    // Each open menu has its own web address (e.g. /#phx-menu-steak), so a menu can be shared as a link,
-    // and the browser's Back button closes it again.
-    const MENU_HASH = /^#phx-menu-([\w-]+)$/;
-    const hashMenu = () => { const m = location.hash.match(MENU_HASH); return m ? m[1] : null; };
-    const openMenu = (id, toggle, how) => {
-      const panel = root.querySelector('#phx-menu-' + id), card = root.querySelector('.phx-card[data-menu="' + id + '"]');
-      if (!panel || !card) return;
-      const wasOpen = !panel.hidden;
-      if (wasOpen && toggle) { closeMenu(); return; }
-      showGroup(card.dataset.group); closeAll();
-      panel.hidden = false; card.setAttribute('aria-expanded', 'true');
-      const pb = panel.querySelector('.phx-pbody'); if (pb) pb.scrollTop = 0;
-      if (panel.phxUpdate) panel.phxUpdate();
-      // how: 'push' (a new Back step; one menu replaces another rather than adding steps), 'keep' (the address already says so)
-      if (how !== 'keep') {
-        const url = '#phx-menu-' + id;
-        if (hashMenu()) history.replaceState({phxMenu: id}, '', url); else history.pushState({phxMenu: id}, '', url);
+      dishes.forEach(fold);
+      if (phone.addEventListener) phone.addEventListener('change', () => { dishes.forEach(fold); setTabs(); });
+
+      // Filter buttons under each menu's title (as on the Four Horseshoes menus). Each menu only gets the
+      // buttons it has dishes for; with more than one on, a dish has to match all of them.
+      const FILTERS = [
+        {k: 'all', label: 'All dishes'},
+        {k: 'veg', label: 'Vegetarian', tags: ['v', 've', 'veo']},
+        {k: 'vegan', label: 'Vegan', tags: ['ve', 'veo']},
+        {k: 'gf', label: 'Gluten free', tags: ['gf', 'gfo']},
+        {k: 'sun', label: 'Served on Sundays', tags: ['s']}
+      ];
+      const FUNNEL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>';
+      // a dish's marks come from the (v, gf...) after its name and the S in front of it
+      const DIET = ['v', 've', 'gf', 'gfo', 'veo'];
+      const has = (li, f) => { const t = (li.dataset.tags || '').split(' '); return f.tags.some(x => t.includes(x)); };
+      dishes.forEach(d => {
+        const items = [...d.querySelectorAll('.phx-items > li')];
+        items.forEach(li => {
+          const t = li.querySelector('.phx-n .phx-t');
+          const tags = t ? t.textContent.replace(/[()]/g, '').toLowerCase().split(',').map(x => x.trim()).filter(x => DIET.includes(x)) : [];
+          if (li.querySelector('.phx-s')) tags.push('s');
+          li.dataset.tags = tags.join(' ');
+        });
+        const use = FILTERS.filter(f => !f.tags || items.some(li => has(li, f)));
+        if (use.length < 2) return;
+        const slot = d.querySelector('.phx-filterslot'), bar = document.createElement('div');
+        bar.className = 'phx-filter'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Filter the dishes');
+        bar.innerHTML = '<span class="phx-filter-k">' + FUNNEL + 'Filter</span>' + use.map(f => '<button type="button" class="phx-chip" data-f="' + f.k + '" aria-pressed="' + (f.k === 'all') + '">' + f.label + '</button>').join('');
+        slot.appendChild(bar);
+        const none = document.createElement('p');
+        none.className = 'phx-nomatch'; none.textContent = 'No dishes on this menu match all of the filters you have chosen.'; none.hidden = true;
+        slot.after(none);
+        bar.addEventListener('click', e => {
+          const btn = e.target.closest('.phx-chip'); if (!btn) return;
+          const chips = [...bar.querySelectorAll('.phx-chip')], allBtn = bar.querySelector('[data-f="all"]');
+          if (btn === allBtn) chips.forEach(c => c.setAttribute('aria-pressed', String(c === allBtn)));
+          else btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') !== 'true'));
+          const on = FILTERS.filter(f => f.tags && bar.querySelector('[data-f="' + f.k + '"][aria-pressed="true"]'));
+          allBtn.setAttribute('aria-pressed', String(on.length === 0));
+          items.forEach(li => li.classList.toggle('is-hidden', !on.every(f => has(li, f))));
+          let shown = 0;
+          d.querySelectorAll('.phx-sec').forEach(sec => {
+            const any = sec.querySelector('.phx-items > li:not(.is-hidden)');
+            sec.classList.toggle('is-hidden', on.length > 0 && !any);
+            if (any) shown++;
+          });
+          none.hidden = shown > 0;
+          // phones: with a filter on, open every course that still has dishes; with none on, back to just the first course
+          if (phone.matches) { if (on.length) d.querySelectorAll('.phx-sec:not(.is-hidden)').forEach(sec => setSec(sec, true)); else fold(d); }
+        });
+      });
+
+      // Choosing a menu. Each menu has its own web address (e.g. /#phx-menu-steak), so a menu can be shared as a link.
+      const MENU_HASH = /^#phx-menu-([\w-]+)$/;
+      const hashMenu = () => { const m = location.hash.match(MENU_HASH); return m ? m[1] : null; };
+      let want = menus.find(m => !m.hidden).dataset.menu;
+      const swap = m => {
+        menus.forEach(x => { x.hidden = x !== m; });
+        sheet.classList.toggle('is-xmas', m.dataset.group === 'xmas');
+      };
+      // the old menu fades out, then the new one fades in; a quick second choice simply replaces the first
+      const crossfade = done => {
+        clearTimeout(mbody.phxT);
+        if (reduce.matches) { mbody.classList.remove('is-out'); done(); return; }
+        mbody.classList.add('is-out');
+        mbody.phxT = setTimeout(() => { done(); mbody.classList.remove('is-out'); mbody.classList.add('is-in'); mbody.offsetHeight; mbody.classList.remove('is-in'); }, 120);
+      };
+      // how: 'tap' (a button in the list), 'link' (a link elsewhere on the page), 'keep' (arriving on a menu's address), 'pop' (Back/Forward)
+      const show = (id, how) => {
+        const m = menus.find(x => x.dataset.menu === id), l = links.find(x => x.dataset.menu === id);
+        if (!m || !l) return;
+        links.forEach(x => x.setAttribute('aria-pressed', String(x === l)));
+        openTab(l.parentNode);
+        if (how === 'tap' || how === 'link') { history.replaceState(null, '', '#phx-menu-' + id); say.textContent = 'Showing ' + m.getAttribute('aria-label'); }
+        if (how === 'tap') {
+          if (id === want) return;
+          want = id;
+          // reading further down the page: the new menu starts at its top, just under the list of menus
+          crossfade(() => { swap(m); const top = sheet.getBoundingClientRect().top; if (top < below()) window.scrollTo({top: scrollY + top - below(), behavior: 'instant'}); });
+          return;
+        }
+        clearTimeout(mbody.phxT); mbody.classList.remove('is-out');
+        want = id; swap(m);
+        if (how !== 'pop') window.scrollTo({top: sheet.getBoundingClientRect().top + scrollY - below(), behavior: how === 'keep' || reduce.matches ? 'instant' : 'smooth'});
+      };
+      links.forEach(l => l.addEventListener('click', () => show(l.dataset.menu, 'tap')));
+      root.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.open, 'link'); }));
+      window.addEventListener('popstate', () => { if (hashMenu()) show(hashMenu(), 'pop'); });
+      // arriving on a link to a menu (e.g. from Facebook): show it, and line it up again once the fonts and photos above
+      // have loaded and moved it down, unless the visitor has started scrolling by then
+      if (hashMenu()) {
+        show(hashMenu(), 'keep');
+        let moved = false;
+        const stop = () => { moved = true; };
+        ['wheel', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, stop, {once: true, passive: true}));
+        const settle = () => { if (!moved) window.scrollTo({top: sheet.getBoundingClientRect().top + scrollY - below(), behavior: 'instant'}); };
+        if (document.fonts) document.fonts.ready.then(settle);
+        if (document.readyState !== 'complete') window.addEventListener('load', settle, {once: true});
       }
-      panel.scrollIntoView({behavior: how === 'keep' || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'});
-    };
-    // close the open menu: step Back if opening it added a step, otherwise just tidy the address
-    const closeMenu = () => {
-      if (history.state && history.state.phxMenu) { history.back(); return; }
-      closeAll();
-      if (hashMenu()) history.replaceState(null, '', location.pathname + location.search);
-    };
-    // Back, Forward, or following a link to another part of the page: show whichever menu the address names, or none
-    window.addEventListener('popstate', () => {
-      const id = hashMenu();
-      if (id) openMenu(id, false, 'keep'); else closeAll();
-    });
-    tabs.forEach(t => t.addEventListener('click', () => { if (hashMenu()) closeMenu(); closeAll(); showGroup(t.dataset.group); }));
-    cards.forEach(c => c.addEventListener('click', () => openMenu(c.dataset.menu, true)));
-    panels.forEach(p => p.querySelector('.phx-close').addEventListener('click', () => {
-      const card = root.querySelector('.phx-card[data-menu="' + p.dataset.menu + '"]');
-      closeMenu(); closeAll(); card.focus({preventScroll: true}); card.scrollIntoView({block: 'nearest'});
-    }));
-    root.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openMenu(a.dataset.open, false); }));
-    showGroup('food');
-    // arriving on a link to a menu (e.g. from Facebook): open it
-    if (hashMenu()) openMenu(hashMenu(), false, 'keep');
+    }
 
     const strip = root.querySelector('.phx-strip');
     root.querySelectorAll('.phx-galnav button').forEach(b => b.addEventListener('click', () => {

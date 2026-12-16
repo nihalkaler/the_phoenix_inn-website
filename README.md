@@ -33,6 +33,7 @@ out/
   preview/           standalone local previews of each page (built)
   upload/            logo, pattern, leaf sprig and site icon PNGs, as uploaded to the media library
   notes.md           a copy of the working notes: site facts, decisions, history
+  options/           earlier designs kept for reference (menus-option-1: the old menu cards, ready to paste back)
 qa/                  Playwright screenshot and measurement scripts used while building the pages
 assets/              phoenix-art.svg (an empty placeholder; no template uses it)
 TODO.md              what's still to do

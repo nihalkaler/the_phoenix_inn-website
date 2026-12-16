@@ -47,10 +47,6 @@ ART = A('phoenix-art.svg').replace('<svg ', '<svg role="img" aria-hidden="true" 
 # faint repeating logo pattern, like the sister sites: an uploaded tile (two small phoenixes, 84 x 140 at 2x)
 PATTERN = "/wp-content/uploads/2026/12/phoenix-pattern.png"
 
-PLATE = {"main": "The Menu", "sandwiches": "Sandwiches", "steak": "Steak Night", "sunday": "Roasts", "puddings": "Puddings", "kids": "Little Ones",
-         "cocktails": "Cocktails", "wine": "Wine", "gin": "G&amp;T", "festive": "Festive", "xmasday": "25 Dec", "boxing": "26 Dec"}
-SPRIG_USE = '<i aria-hidden="true"></i>'  # leaf divider under each menu name (CSS mask, see .phx-plate i)
-
 BOTTLE_PATH = '<path fill="currentColor" d="M4.4 0h3.2v1.4h-.2v7.2c0 1.6 3.1 2.6 3.1 5.6v16.4c0 .8-.6 1.4-1.4 1.4H2.9c-.8 0-1.4-.6-1.4-1.4V14.2c0-3 3.1-4 3.1-5.6V1.4h-.2z"/>'
 BOTTLE = ('<svg class="phx-bottle" viewBox="0 0 12 32" role="img" aria-label="Fine Wine Wednesday wine">'
           '<title>Fine Wine Wednesdays: &pound;5 off a bottle</title>' + BOTTLE_PATH + '</svg>')
@@ -74,7 +70,25 @@ def item(it, region):
     extra = ''.join(f'<p class="phx-{c}">{it[c]}</p>' for c in ('d', 'g', 'x') if it.get(c))
     return f'<li>{row}{extra}</li>'
 
-def panel(m):
+# ---------------------------------------------------------------- Our menus (homepage)
+# One printed-menu sheet: the list of menus across the top chooses the menu, and one menu shows at a time (Main Menu
+# first). Dishes, prices, PDFs and the names in the list all come from src/menus.py.
+MENU_GROUPS = [("food", "Food"), ("drinks", "Drinks"), ("xmas", "Christmas")]
+
+def menu_index():
+    """The list of menus across the top of the sheet: one button per menu, in three short groups.
+    Each group's name is a button too: on phones the script turns the three names into tabs (Food, Drinks, Christmas)."""
+    out = []
+    for g, label in MENU_GROUPS:
+        links = ''.join(f'<button class="phx-ilink" type="button" data-menu="{m["id"]}" aria-controls="phx-menu-{m["id"]}" '
+                        f'aria-pressed="{"true" if m is MENUS[0] else "false"}">{m.get("short", m["title"])}</button>'
+                        for m in MENUS if m['group'] == g)
+        out.append(f'          <div class="phx-igroup{" phx-igroup--xmas" if g == "xmas" else ""}" id="phx-igroup-{g}" role="group" aria-label="{label}">'
+                   f'<button class="phx-ilabel" type="button" aria-controls="phx-igroup-{g}" aria-hidden="true" disabled>{label}</button>{links}</div>')
+    return '\n'.join(out)
+
+def menu(m):
+    """One menu: its title, intro and buttons, then the courses (the script turns each course heading into a fold-away button for phones)."""
     region = m['id'] in ('wine', 'gin')
     secs = [FWW_BOX] if m.get('fww') else []
     for s in m['sections']:
@@ -83,29 +97,17 @@ def panel(m):
         if s['items']:
             h += f'<ul class="phx-items{" phx-items--cols" if s.get("cols") else ""}">' + ''.join(item(i, region) for i in s['items']) + '</ul>'
         secs.append(h + '</div>')
-    foot = ''
-    lines = list(m.get('footer', []))
-    if m.get('key') == 'sunday':
-        foot += '<p class="phx-key"><b class="phx-s">S</b> also served on Sundays</p>'
+    foot = '<p class="phx-key"><b class="phx-s">S</b> also served on Sundays</p>' if m.get('key') == 'sunday' else ''
+    lines = m.get('footer', [])
     if lines or foot:
         foot = '<div class="phx-panelfoot">' + foot + ''.join(f'<p>{l}</p>' for l in lines) + '</div>'
-    intro = f'<p>{m["intro"]}</p>' if m.get('intro') else ''
-    return (f'<div class="phx-panel{' phx-panel--xmas' if m['group'] == 'xmas' else ''}" id="phx-menu-{m["id"]}" data-menu="{m["id"]}" role="region" aria-label="{m["title"]}" hidden>'
-            f'<div class="phx-panelhead"><div><p class="phx-eyebrow">{m["eyebrow"]}</p><h3>{m["title"]}</h3>{intro}</div>'
-            f'<div class="phx-btns"><a class="phx-btn phx-btn--ink" href="{PDF_DIR}{m["pdf"]}" target="_blank" rel="noopener">Download PDF</a>'
-            f'<a class="phx-btn phx-btn--ember" href="{BOOK_PAGE}">Book a table</a>'
-            f'<button class="phx-close" type="button" aria-label="Close the {m["title"]}">&times;</button></div></div>'
-            + ''.join(secs) + foot + '</div>')
-
-def card(m):
-    plate_cls = {'food': '', 'drinks': ' phx-plate--drinks', 'xmas': ' phx-plate--xmas'}[m['group']]
-    badge = ''
-    # one long word (e.g. SANDWICHES) gets tighter letter-spacing on small phones so it stays inside the frame
-    long = ' class="phx-long"' if (' ' not in PLATE[m['id']] and len(PLATE[m['id']]) >= 10) else ''
-    return (f'      <button class="phx-card" type="button" data-menu="{m["id"]}" data-group="{m["group"]}" aria-expanded="false" aria-controls="phx-menu-{m["id"]}">'
-            f'<span class="phx-plate{plate_cls}">{badge}<span><b{long}>{PLATE[m["id"]]}</b>{SPRIG_USE}</span></span>'
-            f'<span class="phx-cardtxt"><small>{m["eyebrow"]}</small><h3>{m["title"]}</h3></span>'
-            f'<span class="phx-cardfoot">View menu <span class="phx-plus" aria-hidden="true">+</span></span></button>')
+    intro = f'<p class="phx-intro">{m["intro"]}</p>' if m.get('intro') else ''
+    return (f'        <div class="phx-m" id="phx-menu-{m["id"]}" data-menu="{m["id"]}" data-group="{m["group"]}" role="region" aria-label="{m["title"]}"'
+            f'{"" if m is MENUS[0] else " hidden"}>'
+            f'<div class="phx-mhead"><p class="phx-eyebrow">{m["eyebrow"]}</p><h3>{m["title"]}</h3><i class="phx-sprig" aria-hidden="true"></i>{intro}'
+            f'<div class="phx-btns phx-mbtns"><a class="phx-btn phx-btn--ink" href="{PDF_DIR}{m["pdf"]}" target="_blank" rel="noopener">Download PDF</a>'
+            f'<a class="phx-btn phx-btn--ember" href="{BOOK_PAGE}">Book a table</a></div></div>'
+            f'<div class="phx-dishes{" is-region" if region else ""}"><div class="phx-filterslot"></div>' + ''.join(secs) + foot + '</div></div>')
 
 GALLERY = [
     ("2020/08/DSC_0097.jpg", "Hanging baskets on the front of The Phoenix Inn"),
@@ -131,7 +133,7 @@ hours = '\n'.join(f'            <tr><td>{d}</td><td>{p}</td><td>{k}</td></tr>' f
 block = fill(read('src', 'template.html'), {
     "PATTERN": PATTERN, "LOGO": LOGO, "SPRIG": SPRIG,
     "ART": ART, "UP": UP, "PH": PH, "BOOK_URL": BOOK_URL, "VOUCHER_URL": VOUCHER_URL,
-    "MENU_CARDS": '\n'.join(card(m) for m in MENUS), "MENU_PANELS": '\n'.join(panel(m) for m in MENUS),
+    "MENU_INDEX": menu_index(), "MENU_LIST": '\n'.join(menu(m) for m in MENUS),
     "GALLERY": gallery, "HOURS": hours, "BOOK_PAGE": BOOK_PAGE})
 
 OVERRIDES = """<style>
