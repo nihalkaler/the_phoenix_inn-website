@@ -232,7 +232,7 @@ root.querySelectorAll('.phx-top a[href="/"]').forEach(a => a.setAttribute('href'
 root.querySelectorAll('.phx-top a[href="/reservations/"]').forEach(a => a.setAttribute('href', '#phx-book'));
 root.querySelectorAll('.phx-top a[href="#phx-find"]').forEach(a => a.setAttribute('href', '#phx-directions'));
 ```
-The burger and nav toggle script is still on each page. It looks up `.phx-burger` and `#phx-nav`, so the pattern must keep those names.
+**From 16 Dec (in the source; live once pushed):** the Menu button's script lives at the bottom of the header itself, so it's in the pattern, and the pages no longer carry their own copy. It also closes on Escape or a tap outside, and its label switches between "Open" and "Close the site menu". It's written without a `<`, which WordPress would garble. The section above shows the pattern as it was on 15 Dec; `out/wordpress/phoenix-header-pattern.html` is the current one.
 
 ### 4.2 Footer (shared by all 4 pages)
 ```css
@@ -292,7 +292,18 @@ The burger and nav toggle script is still on each page. It looks up `.phx-burger
 
 ---
 
+### 4.6 Changes made 16 Dec (built and tested locally, not pushed yet)
+- **Build:** `build.py` tidied (one `relink`, one `page()` builder, `read`/`write`/`fill` helpers). It now writes UTF-8 with `\n` line endings, so it runs correctly on Windows; before, it wrote CRLF and the wrong encoding there. The tidy-up alone reproduced all 9 output files byte for byte.
+- **Booking bar (homepage):** starts loading as soon as the page has been read instead of after every image, and its space is held while it loads (50px wide desktop, 108px at 1260px and below, 203px at 600px and below) with a quiet "Loading the booking form…" line. The Book a Table page also starts its form early.
+- **Menus have their own address:** opening one sets `/#phx-menu-<id>` (e.g. `#phx-menu-steak`, `#phx-menu-festive`), a link with that address opens it, and Back closes it. Switching from one menu to another replaces the address rather than adding Back steps.
+- **Fonts:** Bodoni Moda is no longer loaded anywhere. The Book a Table phone number is now Cormorant Garamond 600 with lining figures. The homepage no longer loads italic Cormorant; the other pages still do, because their title bands use it.
+- **Menu button:** see §4.1.
+- The to-do list is in `site/TODO.md`.
+
 ## 5. Still to do / open questions
+
+See also `site/TODO.md` (started 16 Dec).
+
 
 **Waiting on Nihal or the pub**
 1. **Sandwich menu serving times.** Once known, put them in the card heading (`eyebrow` in `menus.py`) instead of "Something lighter".

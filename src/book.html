@@ -28,7 +28,7 @@
 #phx .phx-bkcard--dark .phx-eyebrow{color:var(--gold)}
 #phx .phx-bkcard--dark h2{color:#fff}
 #phx .phx-bkcard--dark p{color:rgba(252,250,240,.76)}
-#phx .phx-bkphone{display:block;margin:20px 0 22px;font:600 clamp(28px,3vw,34px)/1 var(--display);letter-spacing:.06em;color:#fff;white-space:nowrap;transition:color .2s}
+#phx .phx-bkphone{display:block;margin:20px 0 22px;font:600 clamp(30px,3.2vw,36px)/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:.06em;color:#fff;white-space:nowrap;transition:color .2s}
 #phx .phx-bkphone:hover{color:var(--gold)}
 #phx .phx-bkcard--dark .phx-btns{justify-content:center}
 #phx .phx-bkcard--dark .phx-btn--cream:hover{color:var(--ink)}
@@ -215,10 +215,7 @@
 {
   const root = document.getElementById('phx');
   if (root) {
-    const burger = root.querySelector('.phx-burger'), nav = root.querySelector('#phx-nav');
-    const setNav = open => { burger.setAttribute('aria-expanded', open); nav.hidden = !open; };
-    burger.addEventListener('click', () => setNav(nav.hidden));
-    nav.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
+    // (the Menu button's own script is in the site header)
     // the shared site header: on this page its Book a table links jump to the form, and Find us to the directions
     root.querySelectorAll('.phx-top a[href="/reservations/"]').forEach(a => a.setAttribute('href', '#phx-book'));
     root.querySelectorAll('.phx-top a[href="#phx-find"]').forEach(a => a.setAttribute('href', '#phx-directions'));
@@ -245,7 +242,8 @@
         });
         if (jq.ui) go(); else addScript('https://booking.resdiary.com/bundles/jquery-ui.js', go);
       };
-      if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+      // start as soon as the page has been read (WordPress's own jQuery is ready by then), not after every photo has loaded
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
     }
     const yr = root.querySelector('.phx-year'); if (yr) yr.textContent = new Date().getFullYear();
   }

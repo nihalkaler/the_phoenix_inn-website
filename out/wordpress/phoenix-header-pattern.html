@@ -1,7 +1,7 @@
 <!--
   THE PHOENIX INN · site header (shared by Home, Book a Table, Privacy Policy and Work With Us)
   Edit it here and every page changes. Afterwards, purge the cache: LiteSpeed Cache > Purge All (top bar).
-  The menu button is opened and closed by a short script on each page: keep the class names phx-burger and phx-nav.
+  The Menu button is opened and closed by the short script at the bottom of this pattern.
 -->
 <style>
 /* header */
@@ -74,4 +74,25 @@
       <li><a href="/reservations/">Book a table</a></li>
     </ul>
   </nav>
+<script>
+(function () {
+  /* The Menu button: opens and closes the list of links above. Choosing a link, pressing Escape or tapping anywhere else closes it.
+     (Written without a less-than sign, which WordPress would garble.) */
+  var top = document.querySelector('#phx .phx-top');
+  if (!top || top.getAttribute('data-phx-nav')) return;
+  top.setAttribute('data-phx-nav', '1');
+  var burger = top.querySelector('.phx-burger'), nav = top.querySelector('.phx-nav');
+  if (!burger || !nav) return;
+  function setNav(open, refocus) {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close the site menu' : 'Open the site menu');
+    nav.hidden = !open;
+    if (!open && refocus) burger.focus();
+  }
+  burger.addEventListener('click', function () { setNav(nav.hidden); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !nav.hidden) setNav(false, true); });
+  document.addEventListener('click', function (e) { if (!nav.hidden && !top.contains(e.target)) setNav(false); });
+})();
+</script>
 </header>

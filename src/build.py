@@ -4,7 +4,27 @@ sys.path.insert(0, os.path.dirname(__file__))
 from menus import MENUS, PDF_DIR
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-A = lambda p: open(os.path.join(ROOT, 'assets', p)).read()
+def read(*parts):
+    """Read a source file as UTF-8 (on Windows Python would otherwise guess the wrong encoding)."""
+    with open(os.path.join(ROOT, *parts), encoding='utf-8') as f:
+        return f.read()
+
+def write(text, *parts):
+    """Write a built file as UTF-8 with plain \\n line endings, so the output is the same on Windows, Mac and Linux."""
+    path = os.path.join(ROOT, *parts)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+
+def fill(template, subs):
+    """Swap each {{NAME}} for its value, and stop if any placeholder is left over."""
+    for k, v in subs.items():
+        template = template.replace('{{' + k + '}}', v)
+    left = re.findall(r'\{\{[A-Z_]+\}\}', template)
+    assert not left, left
+    return template
+
+A = lambda p: read('assets', p)
 UP = "https://www.phoenixinnhw.co.uk/wp-content/uploads/"
 PH = "https://i0.wp.com/www.phoenixinnhw.co.uk/wp-content/uploads/"
 BOOK_URL = "https://www.phoenixinnhw.co.uk/reservations/"
@@ -13,11 +33,13 @@ LOGO = "/wp-content/uploads/2026/12/phoenix-logo-white.png"  # white phoenix mar
 SPRIG = "/wp-content/uploads/2026/12/phoenix-sprig.png"  # white leaf divider, coloured with CSS (mask)
 VOUCHER_URL = "https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/"  # GiftPro voucher shop (opens in a new tab)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700'
-         '&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500&amp;display=swap">')
-# the menus also use Old Standard TT (closest free match to Miller Display in the printed menus) and Cinzel for their headings; the hero title uses Playfair Display (homepage only)
-# the site name in the header and footer is Playfair Display too, so the other pages load it as well
-FONTS_PAGE = FONTS.replace('&amp;display=swap', '&amp;family=Playfair+Display:wght@600&amp;display=swap')
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600'
+         '&amp;family=Jost:wght@400;500&amp;display=swap">')
+# the other pages' title bands use italic Cormorant; the site name in the header and footer is Playfair Display on every page
+FONTS_PAGE = (FONTS.replace('0,500;0,600', '0,500;0,600;1,500')
+                   .replace('&amp;display=swap', '&amp;family=Playfair+Display:wght@600&amp;display=swap'))
+# the homepage menus also use Old Standard TT (closest free match to Miller Display in the printed menus) and Cinzel for their headings;
+# the hero title uses Playfair Display
 FONTS_HOME = FONTS.replace('&amp;display=swap', '&amp;family=Cinzel:wght@600&amp;family=Old+Standard+TT:ital,wght@0,400;1,400&amp;family=Playfair+Display:wght@600&amp;display=swap')
 
 ART = A('phoenix-art.svg').replace('<svg ', '<svg role="img" aria-hidden="true" ', 1)
@@ -104,15 +126,13 @@ HOURS = [("Mon", "12 noon &ndash; 10pm", "12 noon &ndash; 8.30pm"), ("Tue", "12 
          ("Sun", "12 noon &ndash; 8pm", "12 noon &ndash; 7pm")]
 hours = '\n'.join(f'            <tr><td>{d}</td><td>{p}</td><td>{k}</td></tr>' for d, p, k in HOURS)
 
-block = open(os.path.join(ROOT, 'src', 'template.html')).read()
-subs = {"PATTERN": PATTERN, "LOGO": LOGO, "SPRIG": SPRIG,
-        "ART": ART, "UP": UP, "PH": PH, "BOOK_URL": BOOK_URL, "VOUCHER_URL": VOUCHER_URL,
-        "MENU_CARDS": '\n'.join(card(m) for m in MENUS), "MENU_PANELS": '\n'.join(panel(m) for m in MENUS),
-        "GALLERY": gallery, "HOURS": hours, "BOOK_PAGE": BOOK_PAGE}
-for k_, v in subs.items():
-    block = block.replace('{{' + k_ + '}}', v)
-left = re.findall(r'\{\{[A-Z_]+\}\}', block)
-assert not left, left
+
+# ---------------------------------------------------------------- Homepage
+block = fill(read('src', 'template.html'), {
+    "PATTERN": PATTERN, "LOGO": LOGO, "SPRIG": SPRIG,
+    "ART": ART, "UP": UP, "PH": PH, "BOOK_URL": BOOK_URL, "VOUCHER_URL": VOUCHER_URL,
+    "MENU_CARDS": '\n'.join(card(m) for m in MENUS), "MENU_PANELS": '\n'.join(panel(m) for m in MENUS),
+    "GALLERY": gallery, "HOURS": hours, "BOOK_PAGE": BOOK_PAGE})
 
 OVERRIDES = """<style>
 /* Canape theme: hide the old header, hero, page title, widgets and footer on any page that holds this block,
@@ -128,15 +148,30 @@ body:has(#phx) #content,body:has(#phx) #primary,body:has(#phx) .hero-container-o
 body:has(#phx) #main,body:has(#phx) .site-main,body:has(#phx) article.hentry,body:has(#phx) .entry-content{max-width:none!important;width:auto!important;margin:0!important;padding:0!important;float:none!important;background:none!important}
 </style>"""
 
-HEADER = """<!--
+HOME_COMMENT = """<!--
   THE PHOENIX INN · homepage 
 -->
 """
 
+# Links inside the homepage point at its own sections (#phx-menus). Used on any other page, they need the homepage
+# address in front (/#phx-menus). book_to_form: on the booking page, Book links jump to the form instead.
+HOME = "/"
+SECTIONS = ('menus', 'christmas', 'whatson', 'about', 'gallery', 'vouchers')
+def relink(h, book_to_form=False):
+    for sec in SECTIONS:
+        h = h.replace(f'href="#phx-{sec}"', f'href="{HOME}#phx-{sec}"')
+    if book_to_form:
+        h = h.replace(f'href="{BOOK_PAGE}"', 'href="#phx-book"')
+    return h.replace('href="#phx"', f'href="{HOME}"').replace('back to top', 'home page')
+
+def between(s, a, b):
+    i = s.index(a)
+    return s[i:s.index(b, i)]
+
 # ---------------------------------------------------------------- Shared site header (one WordPress pattern)
-# The header (its styles and markup) lives in ONE synced pattern in WordPress: Appearance > Patterns > "Site header".
-# Every new page shows it through <!-- wp:block {"ref":HEADER_PATTERN_ID} /-->, so editing the pattern changes all
-# the pages at once. Local previews still get the header inline so they render on their own.
+# The header (its styles, markup and menu-button script) lives in ONE synced pattern in WordPress:
+# Appearance > Patterns > "Site header". Every new page shows it through <!-- wp:block {"ref":HEADER_PATTERN_ID} /-->,
+# so editing the pattern changes all the pages at once. Local previews still get the header inline so they render on their own.
 HEADER_PATTERN_ID = 2248  # the "Site header" synced pattern (wp_block 2248) in WordPress
 HDR = re.compile(r'\.phx-(top|brand|burger|nav\b)')
 _css = re.search(r'<style>(.*?)</style>', block, re.S).group(1)
@@ -155,12 +190,7 @@ block = block.replace(_css, _css_new, 1)
 HEADER_CSS = _hbase.rstrip() + '\n' + '\n'.join(_hmedia)
 _hs = block.index('<header class="phx-top">')
 _hm = block[_hs:block.index('</header>', _hs) + len('</header>')]
-HOME = "/"
-def _relink_site(h):
-    for sec in ('menus', 'christmas', 'whatson', 'about', 'gallery', 'vouchers'):
-        h = h.replace(f'href="#phx-{sec}"', f'href="{HOME}#phx-{sec}"')
-    return h.replace('href="#phx"', f'href="{HOME}"').replace('back to top', 'home page')
-SITE_HEADER = _relink_site(_hm)  # one header for every page: its links work from anywhere on the site
+SITE_HEADER = relink(_hm)  # one header for every page: its links work from anywhere on the site
 SLOT = '@@SITE_HEADER@@'
 def header_slot(inline):
     """Where the header goes on a page: inline for local previews, the shared pattern for WordPress."""
@@ -171,32 +201,34 @@ def header_slot(inline):
 home_block = block.replace(_hm, SLOT)
 block = home_block.replace(SLOT, header_slot(True))  # the inline version; the rest of the build reads its styles/footer
 
-os.makedirs(os.path.join(ROOT, 'out', 'preview'), exist_ok=True)
-os.makedirs(os.path.join(ROOT, 'out', 'wordpress'), exist_ok=True)
-preview = ('<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-           '<title>The Phoenix Inn homepage</title>\n' + FONTS_HOME + '\n<style>:root{color-scheme:light}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#fcfaf0}</style>\n</head>\n<body>\n'
-           + block + '\n</body>\n</html>\n')
-open(os.path.join(ROOT, 'out', 'preview', 'index.html'), 'w').write(preview)
-wp = HEADER + FONTS_HOME + '\n' + OVERRIDES + '\n' + home_block.replace(SLOT, header_slot(False)) + '\n'
-open(os.path.join(ROOT, 'out', 'wordpress', 'phoenix-homepage-block.html'), 'w').write(wp)
-print('preview', len(preview), 'wp', len(wp))
+def preview(title, fonts, body, style='body{margin:0;background:#fcfaf0}'):
+    """A standalone local preview of a page (the WordPress theme's own styles are not there)."""
+    return ('<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f'<title>{title}</title>\n' + fonts + '\n<style>:root{color-scheme:light}' + style + '</style>\n</head>\n<body>\n'
+            + body + '\n</body>\n</html>\n')
+
+def publish(name, title, fonts, comment, page, style=None):
+    """Write a page's local preview (out/preview/) and its WordPress block (out/wordpress/)."""
+    assert '<!-- wp:' not in page
+    pv = preview(title, fonts, page.replace(SLOT, header_slot(True)), *([style] if style else []))
+    wp = comment + fonts + '\n' + OVERRIDES + '\n' + page.replace(SLOT, header_slot(False)) + '\n'
+    write(pv, 'out', 'preview', name[0] + '.html')
+    write(wp, 'out', 'wordpress', name[1] + '.html')
+    return pv, wp
+
+pv, wp = publish(('index', 'phoenix-homepage-block'), 'The Phoenix Inn homepage', FONTS_HOME, HOME_COMMENT, home_block,
+                 style='html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#fcfaf0}')
+print('preview', len(pv), 'wp', len(wp))
 HDR_PATTERN = ('<!--\n  THE PHOENIX INN · site header (shared by Home, Book a Table, Privacy Policy and Work With Us)\n'
                '  Edit it here and every page changes. Afterwards, purge the cache: LiteSpeed Cache > Purge All (top bar).\n'
-               '  The menu button is opened and closed by a short script on each page: keep the class names phx-burger and phx-nav.\n-->\n'
+               '  The Menu button is opened and closed by the short script at the bottom of this pattern.\n-->\n'
                '<style>\n' + HEADER_CSS + '\n</style>\n' + SITE_HEADER + '\n')
-open(os.path.join(ROOT, 'out', 'wordpress', 'phoenix-header-pattern.html'), 'w').write(HDR_PATTERN)
+write(HDR_PATTERN, 'out', 'wordpress', 'phoenix-header-pattern.html')
 print('header pattern', len(HDR_PATTERN))
 
-# ---------------------------------------------------------------- Book a table page
-# Same header, footer, colours and type as the homepage (taken from the built homepage above), plus the
-# full ResDiary booking form, a bigger-bookings phone card and directions.
-RD_URL = "https://booking.resdiary.com/widget/Standard/ThePhoenixInn1/73714"
+# ---------------------------------------------------------------- The other pages
+# Each one shares the homepage's colours, type, header and footer: build.py copies these in from the built homepage.
 PHONE, TEL, EMAIL = "01252 842484", "+441252842484", "thephoenixinnhw@gmail.com"
-MAX_ONLINE, BIG_GROUP = "five", "Six"  # ResDiary takes up to 5 online; change both if that limit changes
-
-def between(s, a, b):
-    i = s.index(a)
-    return s[i:s.index(b, i)]
 
 css_all = re.search(r'<style>(.*?)</style>', block, re.S).group(1)
 css_base = between(css_all, 'html:has(#phx)', '/* hero */').rstrip()
@@ -207,96 +239,44 @@ for m in re.finditer(r'(@media[^{]+)\{\n(.*?)\n\}', css_all, re.S):
     keep = [l for l in m.group(2).split('\n') if SHARED.search(l.split('{')[0])]
     if keep:
         css_media.append(m.group(1) + '{\n' + '\n'.join(keep) + '\n}')
+FOOTER = between(block, '<footer class="phx-foot"', '</footer>') + '</footer>'
 
-def relink(h):
-    for sec in ('menus', 'christmas', 'whatson', 'about', 'gallery', 'vouchers'):
-        h = h.replace(f'href="#phx-{sec}"', f'href="{HOME}#phx-{sec}"')
-    h = h.replace(f'href="{BOOK_PAGE}"', 'href="#phx-book"')  # on the booking page, Book links jump to the form
-    return h.replace('href="#phx"', f'href="{HOME}"').replace('back to top', 'home page')
+def page(name, src, title, comment, subs=None, here=None, book_to_form=False):
+    """Build one page from src/<src>: shared styles, the header slot and the footer go in for you.
+    here: the page's own address, so its footer link is marked as the current page."""
+    footer = relink(FOOTER, book_to_form)
+    if here:
+        footer = footer.replace(f'<a href="{here}">', f'<a href="{here}" aria-current="page">')
+    body = fill(read('src', src), {"CSS_BASE": css_base, "CSS_FOOT": css_foot, "CSS_MEDIA": '\n'.join(css_media),
+                                   "HEADER": SLOT, "FOOTER": footer, **(subs or {})})
+    pv, wp = publish(name, title, FONTS_PAGE, comment, body)
+    print(name[0], 'preview', len(pv), name[0], 'wp', len(wp))
 
-footer = relink((between(block, '<footer class="phx-foot"', '</footer>') + '</footer>'))
-
-book = open(os.path.join(ROOT, 'src', 'book.html')).read()
-bsubs = {"CSS_BASE": css_base, "CSS_FOOT": css_foot, "CSS_MEDIA": '\n'.join(css_media), 
-         "HEADER": SLOT, "FOOTER": footer, "RD_URL": RD_URL, "PHONE": PHONE, "TEL": TEL, "EMAIL": EMAIL,
-         "MAX_ONLINE": MAX_ONLINE, "BIG_GROUP": BIG_GROUP}
-for k_, v in bsubs.items():
-    book = book.replace('{{' + k_ + '}}', v)
-left = re.findall(r'\{\{[A-Z_]+\}\}', book)
-assert not left, left
-assert '<!-- wp:' not in book
-
-BOOK_HEADER = """<!--
+# Book a table: the full ResDiary booking form, a bigger-bookings phone card and directions.
+RD_URL = "https://booking.resdiary.com/widget/Standard/ThePhoenixInn1/73714"
+MAX_ONLINE, BIG_GROUP = "five", "Six"  # ResDiary takes up to 5 online; change both if that limit changes
+page(('book', 'phoenix-book-block'), 'book.html', 'Book a table · The Phoenix Inn', """<!--
   THE PHOENIX INN · Book a table page (new owner, Dec 2026)
   Classic Editor: keep this page in the Code tab (never Visual). The page is one wp:html block, apart from the site header: that is the shared pattern "Site header" (Appearance > Patterns).
   The booking form is ResDiary's (ThePhoenixInn1 / 73714): its dates, times and party sizes are set in ResDiary.
   Home links point at / (the new homepage is the front page). This page lives at /reservations/.
 -->
-"""
-bpreview = ('<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<title>Book a table · The Phoenix Inn</title>\n' + FONTS_PAGE + '\n<style>:root{color-scheme:light}body{margin:0;background:#fcfaf0}</style>\n</head>\n<body>\n'
-            + book.replace(SLOT, header_slot(True)) + '\n</body>\n</html>\n')
-open(os.path.join(ROOT, 'out', 'preview', 'book.html'), 'w').write(bpreview)
-bwp = BOOK_HEADER + FONTS_PAGE + '\n' + OVERRIDES + '\n' + book.replace(SLOT, header_slot(False)) + '\n'
-open(os.path.join(ROOT, 'out', 'wordpress', 'phoenix-book-block.html'), 'w').write(bwp)
-print('book preview', len(bpreview), 'book wp', len(bwp))
+""", {"RD_URL": RD_URL, "PHONE": PHONE, "TEL": TEL, "EMAIL": EMAIL, "MAX_ONLINE": MAX_ONLINE, "BIG_GROUP": BIG_GROUP},
+     book_to_form=True)
 
-# ---------------------------------------------------------------- Privacy policy page
-# Same header, footer, colours and type as the homepage. The policy text is a placeholder adapted from
-# The Surrey Cricketers' policy (pub name, company, registered office, company number and pub address changed).
-def relink_home(h):  # like relink(), but Book links still go to the booking page
-    for sec in ('menus', 'christmas', 'whatson', 'about', 'gallery', 'vouchers'):
-        h = h.replace(f'href="#phx-{sec}"', f'href="{HOME}#phx-{sec}"')
-    return h.replace('href="#phx"', f'href="{HOME}"').replace('back to top', 'home page')
-
-pp = open(os.path.join(ROOT, 'src', 'privacy.html')).read()
-psubs = {"CSS_BASE": css_base, "CSS_FOOT": css_foot, "CSS_MEDIA": '\n'.join(css_media), 
-         "HEADER": SLOT,
-         "FOOTER": relink_home((between(block, '<footer class="phx-foot"', '</footer>') + '</footer>'))
-              .replace('<a href="/privacy-policy/">', '<a href="/privacy-policy/" aria-current="page">')}
-for k_, v in psubs.items():
-    pp = pp.replace('{{' + k_ + '}}', v)
-left = re.findall(r'\{\{[A-Z_]+\}\}', pp)
-assert not left, left
-assert '<!-- wp:' not in pp
-
-PP_HEADER = """<!--
+# Privacy policy: a placeholder adapted from The Surrey Cricketers' policy (pub name, company, registered office,
+# company number and pub address changed).
+page(('privacy', 'phoenix-privacy-block'), 'privacy.html', 'Privacy Policy · The Phoenix Inn', """<!--
   THE PHOENIX INN · Privacy policy page (new owner, Dec 2026)
   Classic Editor: keep this page in the Code tab (never Visual). The page is one wp:html block, apart from the site header: that is the shared pattern "Site header" (Appearance > Patterns).
   Text adapted from The Surrey Cricketers' policy. Linked from the footer on every new page.
 -->
-"""
-ppreview = ('<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<title>Privacy Policy · The Phoenix Inn</title>\n' + FONTS_PAGE + '\n<style>:root{color-scheme:light}body{margin:0;background:#fcfaf0}</style>\n</head>\n<body>\n'
-            + pp.replace(SLOT, header_slot(True)) + '\n</body>\n</html>\n')
-open(os.path.join(ROOT, 'out', 'preview', 'privacy.html'), 'w').write(ppreview)
-pwp = PP_HEADER + FONTS_PAGE + '\n' + OVERRIDES + '\n' + pp.replace(SLOT, header_slot(False)) + '\n'
-open(os.path.join(ROOT, 'out', 'wordpress', 'phoenix-privacy-block.html'), 'w').write(pwp)
-print('privacy preview', len(ppreview), 'privacy wp', len(pwp))
+""", here='/privacy-policy/')
 
-# ---------------------------------------------------------------- Work with us page
-# Same header, footer, colours and type as the homepage. Wording copied from The Surrey Cricketers'
-# Work with us page with the pub name and email changed.
-wk = open(os.path.join(ROOT, 'src', 'work.html')).read()
-wsubs = {"CSS_BASE": css_base, "CSS_FOOT": css_foot, "CSS_MEDIA": '\n'.join(css_media), "EMAIL": EMAIL,
-         "HEADER": SLOT,
-         "FOOTER": relink_home((between(block, '<footer class="phx-foot"', '</footer>') + '</footer>'))
-              .replace('<a href="/work-with-us/">', '<a href="/work-with-us/" aria-current="page">')}
-for k_, v in wsubs.items():
-    wk = wk.replace('{{' + k_ + '}}', v)
-left = re.findall(r'\{\{[A-Z_]+\}\}', wk)
-assert not left, left
-assert '<!-- wp:' not in wk
-WK_HEADER = """<!--
+# Work with us: wording copied from The Surrey Cricketers' Work with us page with the pub name and email changed.
+page(('work', 'phoenix-work-block'), 'work.html', 'Work with us · The Phoenix Inn', """<!--
   THE PHOENIX INN · Work with us page (Dec 2026)
   Classic Editor: keep this page in the Code tab (never Visual). The page is one wp:html block, apart from the site header: that is the shared pattern "Site header" (Appearance > Patterns).
   Wording copied from The Surrey Cricketers' Work with us page. Linked from the footer on every new page.
 -->
-"""
-wpreview = ('<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<title>Work with us · The Phoenix Inn</title>\n' + FONTS_PAGE + '\n<style>:root{color-scheme:light}body{margin:0;background:#fcfaf0}</style>\n</head>\n<body>\n'
-            + wk.replace(SLOT, header_slot(True)) + '\n</body>\n</html>\n')
-open(os.path.join(ROOT, 'out', 'preview', 'work.html'), 'w').write(wpreview)
-wwp = WK_HEADER + FONTS_PAGE + '\n' + OVERRIDES + '\n' + wk.replace(SLOT, header_slot(False)) + '\n'
-open(os.path.join(ROOT, 'out', 'wordpress', 'phoenix-work-block.html'), 'w').write(wwp)
-print('work preview', len(wpreview), 'work wp', len(wwp))
+""", {"EMAIL": EMAIL}, here='/work-with-us/')
