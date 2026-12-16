@@ -234,12 +234,12 @@ PHONE, TEL, EMAIL = "01252 842484", "+441252842484", "thephoenixinnhw@gmail.com"
 
 css_all = re.search(r'<style>(.*?)</style>', block, re.S).group(1)
 css_base = between(css_all, 'html:has(#phx)', '/* hero */').rstrip()
-css_foot = between(css_all, '/* footer (same layout', '\n\n@media').rstrip()
+css_foot = between(css_all, '/* footer, shared by all 4 pages', '\n\n@media').rstrip()
 SHARED = re.compile(r'\.phx-(foot|hours|social)')
 css_media = []
 for m in re.finditer(r'(@media[^{]+)\{\n(.*?)\n\}', css_all, re.S):
     keep = [l for l in m.group(2).split('\n') if SHARED.search(l.split('{')[0])]
-    if keep:
+    if keep and m.group(0) not in css_foot:  # the footer's hover block is already in css_foot
         css_media.append(m.group(1) + '{\n' + '\n'.join(keep) + '\n}')
 FOOTER = between(block, '<footer class="phx-foot"', '</footer>') + '</footer>'
 
