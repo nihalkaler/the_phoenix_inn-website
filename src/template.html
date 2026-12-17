@@ -239,11 +239,11 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
 #phx .phx-index{position:sticky;top:calc(var(--wp-admin--admin-bar--height,0px) + var(--toph));z-index:3;padding:20px 40px 6px;background:var(--paper);border-radius:4px 4px 0 0;border-bottom:1px solid var(--line);transition:background-color .25s ease}
 #phx .phx-istrip{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px}
 #phx .phx-igroup{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
-#phx .phx-ilabel{margin-right:8px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--bronze)}
-#phx .phx-igroup--xmas .phx-ilabel{color:#7a2230}
+#phx .phx-ilabel{margin-right:10px;font:500 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#c4401b}
+#phx .phx-igroup--xmas .phx-ilabel{color:#c8102e}
 #phx .phx-ilabel:disabled{cursor:default;opacity:1}
-#phx .phx-ilink{position:relative;min-height:44px;padding:0 9px;font:400 16px/1 var(--menu);white-space:nowrap}
-#phx .phx-ilink::after{content:"";position:absolute;left:9px;right:9px;bottom:10px;height:1.5px;background:var(--ember);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out),opacity .2s ease}
+#phx .phx-ilink{position:relative;min-height:44px;padding:0 9px;font:600 19px/1 var(--serif);letter-spacing:.01em;color:var(--mute);white-space:nowrap}
+#phx .phx-ilink::after{content:"";position:absolute;left:9px;right:9px;bottom:9px;height:2px;background:var(--ember);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out),opacity .2s ease}
 #phx .phx-ilink[aria-pressed=true]{color:var(--ember2)}
 #phx .phx-ilink[aria-pressed=true]::after{transform:none}
 @media (hover:hover) and (pointer:fine){#phx .phx-ilink:hover::after{transform:none;opacity:.35}#phx .phx-ilink[aria-pressed=true]:hover::after{opacity:1}}
@@ -260,8 +260,11 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
 #phx .phx-mhead .phx-sprig{margin:6px auto 4px}
 #phx .phx-intro{max-width:60ch;font:italic 400 16.5px/1.5 var(--menu);color:var(--mute)}
 #phx .phx-intro b{font-weight:500;color:var(--ink)}
-#phx .phx-mbtns{justify-content:center;margin-top:10px}
-#phx .phx-mbtns .phx-btn{min-height:42px;padding:0 18px;font-size:12px}
+/* the menu's PDF: a small, quiet link under the intro */
+#phx .phx-pdf{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:color .2s ease,text-decoration-color .2s ease}
+@media (hover:hover) and (pointer:fine){#phx .phx-pdf:hover{color:var(--ink);text-decoration-color:currentColor}}
+#phx .phx-sheet.is-xmas .phx-pdf{color:rgba(244,235,211,.7);text-decoration-color:rgba(244,235,211,.3)}
+@media (hover:hover) and (pointer:fine){#phx .phx-sheet.is-xmas .phx-pdf:hover{color:#f4ebd3;text-decoration-color:currentColor}}
 /* course headings are buttons so the courses can fold away on phones; on bigger screens they read as plain headings between two rules */
 #phx .phx-fold{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;text-align:left;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:default}
 #phx .phx-fold:disabled{opacity:1;color:inherit}
@@ -278,6 +281,7 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
 #phx .phx-sheet.is-xmas .phx-ilink[aria-pressed=true],#phx .phx-sheet.is-xmas .phx-ilabel,#phx .phx-sheet.is-xmas .phx-mhead h3,#phx .phx-sheet.is-xmas .phx-eyebrow,
 #phx .phx-sheet.is-xmas .phx-sprig,#phx .phx-sheet.is-xmas .phx-sec h4,#phx .phx-sheet.is-xmas .phx-x,#phx .phx-sheet.is-xmas .phx-filter-k{color:var(--gold)}
 #phx .phx-sheet.is-xmas .phx-ilink::after{background:var(--gold)}
+#phx .phx-sheet.is-xmas .phx-ilink[aria-pressed=false]{color:rgba(244,235,211,.62)}
 #phx .phx-sheet.is-xmas .phx-intro,#phx .phx-sheet.is-xmas .phx-d,#phx .phx-sheet.is-xmas .phx-t,#phx .phx-sheet.is-xmas .phx-secnote,#phx .phx-sheet.is-xmas .phx-panelfoot,#phx .phx-sheet.is-xmas .phx-nomatch{color:rgba(244,235,211,.8)}
 #phx .phx-sheet.is-xmas .phx-intro b{color:#fff}
 #phx .phx-sheet.is-xmas .phx-row::after{border-color:rgba(244,235,211,.35)}
@@ -479,18 +483,16 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
   #phx .phx-istrip{flex-wrap:wrap;justify-content:center;gap:0;padding:0 6px 4px}
   #phx .phx-istrip::before{content:"";order:1;flex-basis:100%}
   #phx .phx-igroup{display:contents}
-  #phx .phx-ilabel{order:0;min-height:40px;margin:0 4px;padding:6px 10px 0;font-size:10px;letter-spacing:.18em;color:var(--mute);border-bottom:1.5px solid transparent}
-  #phx .phx-ilabel[aria-expanded=true]{color:var(--ink);border-bottom-color:var(--ember)}
-  #phx .phx-igroup--xmas .phx-ilabel{color:#7a2230}
+  #phx .phx-ilabel{order:0;min-height:40px;margin:0 4px;padding:6px 10px 0;font-size:12px;letter-spacing:.16em;color:#c4401b;border-bottom:2px solid transparent}
+  #phx .phx-ilabel[aria-expanded=true]{border-bottom-color:var(--ember)}
+  #phx .phx-igroup--xmas .phx-ilabel{color:#c8102e}
   #phx .phx-sheet.is-xmas .phx-ilabel[aria-expanded=true]{color:var(--gold);border-bottom-color:var(--gold)}
   #phx .phx-sheet.is-xmas .phx-ilabel[aria-expanded=false]{opacity:.7}
   #phx .phx-ilabel[aria-expanded=false] ~ .phx-ilink{display:none}
-  #phx .phx-ilink{order:2;min-height:40px;padding:0 6px;font-size:14.5px}
+  #phx .phx-ilink{order:2;min-height:40px;padding:0 6px;font-size:17px}
   #phx .phx-ilink::after{left:6px;right:6px;bottom:8px}
   #phx .phx-mbody{padding:0 18px 36px}
   #phx .phx-mhead{padding-top:28px}
-  #phx .phx-mbtns{width:100%}
-  #phx .phx-mbtns .phx-btn{flex:1 1 0;min-height:44px;padding:0 12px}
   #phx .phx-filter{justify-content:flex-start;gap:6px;margin-inline:-18px;padding:10px 18px}
   #phx .phx-filter-k{font-size:11px;letter-spacing:.14em}
   #phx .phx-chip{min-height:40px;padding:0 12px;font-size:13px}

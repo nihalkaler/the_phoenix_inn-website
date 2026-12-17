@@ -108,8 +108,7 @@ def menu(m):
     return (f'        <div class="phx-m" id="phx-menu-{m["id"]}" data-menu="{m["id"]}" data-group="{m["group"]}" role="region" aria-label="{m["title"]}"'
             f'{"" if m is MENUS[0] else " hidden"}>'
             f'<div class="phx-mhead"><p class="phx-eyebrow">{m["eyebrow"]}</p><h3>{m["title"]}</h3><i class="phx-sprig" aria-hidden="true"></i>{intro}'
-            f'<div class="phx-btns phx-mbtns"><a class="phx-btn phx-btn--ink" href="{PDF_DIR}{m["pdf"]}" target="_blank" rel="noopener">Download PDF</a>'
-            f'<a class="phx-btn phx-btn--ember" href="{BOOK_PAGE}">Book a table</a></div></div>'
+            f'<a class="phx-pdf" href="{PDF_DIR}{m["pdf"]}" target="_blank" rel="noopener">Download PDF</a></div>'
             f'<div class="phx-dishes{" is-region" if region else ""}"><div class="phx-filterslot"></div>' + ''.join(secs) + foot + '</div></div>')
 
 GALLERY = [
