@@ -10,8 +10,18 @@
 #phx :where(embed,iframe,object,video){margin-bottom:1.75em;max-width:100%;vertical-align:middle}
 #phx :where(p>embed,p>iframe,p>object,p>video){margin-bottom:0}
 #phx :where(address){margin:0 0 1.75em}
-/* the header stays at the top while scrolling: solid, on its own layer, so it doesn't shake on phones */
-header.wp-block-template-part:has(#phx-hd){position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:50;-webkit-transform:translateZ(0);transform:translateZ(0)}
+/* the header stays at the top while scrolling, on its own layer so it doesn't shake on phones. Its plum strip (36px, 32px on
+   phones and tablets) scrolls away and the bar stays. On big screens the bar slims by 24px once you scroll; the same 24px goes
+   under the header as a margin, so the page below doesn't jump. */
+header.wp-block-template-part:has(#phx-hd){position:sticky;top:calc(var(--wp-admin--admin-bar--height,0px) - 36px);z-index:50;-webkit-transform:translateZ(0);transform:translateZ(0);transition:margin .25s cubic-bezier(.23,1,.32,1)}
+header.wp-block-template-part:has(#phx-hd .phx-top.is-scrolled){margin-block-end:24px!important}
+@media (max-width:1180px){
+  header.wp-block-template-part:has(#phx-hd){top:calc(var(--wp-admin--admin-bar--height,0px) - 32px)}
+  header.wp-block-template-part:has(#phx-hd .phx-top.is-scrolled){margin-block-end:0!important}
+}
 @media (max-width:600px){
-  header.wp-block-template-part:has(#phx-hd){top:0}
+  header.wp-block-template-part:has(#phx-hd){top:-32px}
+}
+@media (prefers-reduced-motion:reduce){
+  header.wp-block-template-part:has(#phx-hd){transition:none}
 }

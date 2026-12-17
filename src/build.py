@@ -100,7 +100,10 @@ def menu(m):
     foot = '<p class="phx-key"><b class="phx-s">S</b> also served on Sundays</p>' if m.get('key') == 'sunday' else ''
     lines = m.get('footer', [])
     if lines or foot:
-        foot = '<div class="phx-panelfoot">' + foot + ''.join(f'<p>{l}</p>' for l in lines) + '</div>'
+        notes = ''.join(f'<p>{l}</p>' for l in lines)
+        if len(lines) > 1:  # two or more notes fold behind one line on phones (the page script closes it there)
+            notes = '<details class="phx-notes" open><summary>Allergy information and notes</summary>' + notes + '</details>'
+        foot = '<div class="phx-panelfoot">' + foot + notes + '</div>'
     intro = f'<p class="phx-intro">{m["intro"]}</p>' if m.get('intro') else ''
     return (f'        <div class="phx-m" id="phx-menu-{m["id"]}" data-menu="{m["id"]}" data-group="{m["group"]}" role="region" aria-label="{m["title"]}"'
             f'{"" if m is MENUS[0] else " hidden"}>'
@@ -162,11 +165,12 @@ def between(s, a, b):
 # "Header" and "Footer" template parts (Appearance > Editor > Patterns), shown on every page and post, so the WordPress
 # version of each page holds neither. build.py makes both parts from this template (out/wordpress/phoenix-theme-header.html
 # and phoenix-theme-footer.html). Local previews still get the header and footer inline so they render on their own.
-HDR = re.compile(r'\.phx-(top|brand|burger|nav\b)')
+HDR = re.compile(r'\.phx-(top|brand|burger|nav\b|hd-)')
 _css = re.search(r'<style>(.*?)</style>', block, re.S).group(1)
 _hbase = _css[_css.index('/* header */'):_css.index('/* hero */')]
 _hmedia, _css_new = [], _css.replace(_hbase, '')
 for m in re.finditer(r'(@media[^{]+)\{\n(.*?)\n\}', _css, re.S):
+    if m.group(0) in _hbase: continue  # already in the header's own styles
     lines = m.group(2).split('\n')
     hl = [l for l in lines if HDR.search(l.split('{')[0]) and not l.strip().startswith('/*')]
     if not hl: continue
@@ -253,7 +257,7 @@ THEME_HEADER = ('<!-- wp:html -->\n<!--\n  THE PHOENIX INN · site header (Twent
     '  It carries its own fonts, colours and menu script, so it works on any page.\n-->\n' + PART_FONTS + '\n<style>\n'
     + read('src', 'theme-frame.css') + part_base('#phx-hd') + scoped(HEADER_CSS, '#phx-hd')
     + '\n/* the theme part around the header is what stays at the top (above), so the bar itself sits still inside it */\n'
-    '#phx-hd .phx-top{position:relative;top:auto}\n</style>\n<div id="phx-hd">\n'
+    '#phx-hd .phx-top{position:relative;top:auto;margin:0!important}\n</style>\n<div id="phx-hd">\n'
     + SITE_HEADER.replace('<header class="phx-top">', '<div class="phx-top">', 1).replace('</header>', '</div>') + '\n</div>\n<!-- /wp:html -->\n')
 THEME_FOOTER = ('<!-- wp:html -->\n<!--\n  THE PHOENIX INN · site footer (Twenty Twenty-Five "Footer" template part, used on every page and post)\n'
     '  Edit it here: Appearance > Editor > Patterns > Footer. Afterwards purge the cache: LiteSpeed Cache > Purge All.\n'

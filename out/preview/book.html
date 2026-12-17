@@ -245,94 +245,180 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
 <div id="phx" class="phx">
 <style>
 /* header */
-/* a solid dark bar that stays put: no see-through blur, and its own layer so it doesn't shake while scrolling on phones */
-#phx .phx-top{position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:50;background:var(--deep);color:#f4ebd3;border-bottom:1px solid rgba(220,195,150,.24);-webkit-transform:translateZ(0);transform:translateZ(0)}
-#phx .phx-top>.phx-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
-#phx .phx-brand{display:flex;align-items:center;gap:12px;color:#f4ebd3}
-#phx .phx-brand .phx-logo{width:24px;height:51px;color:var(--ember);flex:none}
-#phx .phx-brand b{display:block;font:600 19px/1 "Playfair Display",Georgia,serif;letter-spacing:.18em;white-space:nowrap}
-#phx .phx-brand small{display:block;font:500 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:7px;white-space:nowrap}
-#phx .phx-top-r{display:flex;align-items:center;gap:10px}
-#phx .phx-top .phx-btn{min-height:42px;padding:0 20px;white-space:nowrap}
-#phx .phx-burger{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:44px;height:44px;padding:0 18px 0 16px;border-radius:999px;border:1.5px solid rgba(244,235,211,.32);color:#f4ebd3;transition:background .2s,border-color .2s}
-#phx .phx-burger:hover{background:rgba(244,235,211,.08);border-color:rgba(244,235,211,.55)}
-#phx .phx-burger span{position:relative;display:block;width:18px;height:1.5px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
-#phx .phx-burger em{font:500 12px/1 var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase}
+/* "the inn sign", designed in Figma on 17 Dec: a slim plum strip with today's hours, the phone number, Gift vouchers
+   and Find us, over a light bar with links either side of the centred phoenix name and Book a table on the right.
+   Once you scroll, the strip goes and the bar slims to 72px. Up to 1180px wide: the hours strip, then the menu button, the name
+   and Book; the menu opens as a full-screen plum panel. Today's hours are read from the opening-hours table in the footer. */
+#phx .phx-top{--strip:36px;--bar:96px;--bar-s:72px;--hd-ease:cubic-bezier(.23,1,.32,1);position:sticky;top:calc(var(--wp-admin--admin-bar--height,0px) - var(--strip));z-index:50;color:var(--ink);-webkit-transform:translateZ(0);transform:translateZ(0);transition:margin-bottom .25s var(--hd-ease)}
+/* the bar slims by 24px when you scroll; the same 24px goes underneath as a margin, so the page below doesn't move */
+#phx .phx-top.is-scrolled{margin-bottom:24px}
+#phx .phx-hd-strip{background:var(--deep);color:#f4ebd3;font:400 13px/1.2 var(--sans);letter-spacing:.02em}
+#phx .phx-hd-strip>.phx-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--strip)}
+#phx .phx-hd-today{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#phx .phx-hd-today::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+#phx .phx-hd-kitchen{color:rgba(244,235,211,.78)}
+#phx .phx-hd-kitchen:not(:empty)::before{content:"\00b7";margin-right:10px;color:var(--gold)}
+#phx .phx-hd-contact{display:flex;align-items:center;gap:22px;white-space:nowrap}
+#phx .phx-hd-contact a{color:var(--gold);transition:color .2s}
+#phx .phx-hd-contact .phx-hd-tel{color:#f4ebd3;font-weight:500;letter-spacing:.06em}
+#phx .phx-hd-bar{position:relative;background:var(--paper);border-bottom:1px solid rgba(74,58,64,.12);transition:box-shadow .25s var(--hd-ease)}
+#phx .phx-hd-bar>.phx-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;height:var(--bar);transition:height .25s var(--hd-ease)}
+#phx .phx-top.is-scrolled .phx-hd-bar{box-shadow:0 8px 24px rgba(44,33,39,.1)}
+#phx .phx-top.is-scrolled .phx-hd-bar>.phx-wrap{height:var(--bar-s)}
+#phx .phx-hd-links{display:flex;align-items:center;gap:clamp(20px,2.4vw,34px);list-style:none}
+#phx .phx-hd-right{display:flex;align-items:center;justify-content:flex-end;gap:clamp(20px,2.4vw,34px)}
+#phx .phx-hd-links a{position:relative;display:inline-flex;align-items:center;min-height:44px;font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+#phx .phx-hd-links a::after{content:"";position:absolute;left:0;right:.16em;bottom:8px;height:2px;border-radius:1px;background:var(--ember);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--hd-ease)}
+#phx .phx-brand{display:flex;align-items:center;gap:14px;color:var(--ink)}
+#phx .phx-brand .phx-logo{width:26px;height:55px;color:var(--ember);transition:width .25s var(--hd-ease),height .25s var(--hd-ease)}
+#phx .phx-brand b{display:block;font:600 clamp(19px,1.6vw,23px)/1 "Playfair Display",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+#phx .phx-brand small{display:block;margin-top:8px;font:500 10.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+#phx .phx-top.is-scrolled .phx-brand .phx-logo{width:19px;height:40px}
+#phx .phx-top.is-scrolled .phx-brand small{display:none}
+#phx .phx-hd-book{min-height:44px;padding:0 22px}
+/* the menu button and the full-screen menu are for phones and tablets only (see the 1180px rules) */
+#phx .phx-burger{display:none;position:relative;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(74,58,64,.28);color:var(--ink);transition:border-color .2s,color .2s}
+#phx .phx-burger span{position:relative;display:block;width:15px;height:1.7px;border-radius:1px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
 #phx .phx-burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
-#phx .phx-burger[aria-expanded=true] span::after{content:"";position:absolute;left:0;top:0;width:18px;height:1.5px;background:currentColor;transform:rotate(90deg)}
-#phx .phx-nav{border-top:1px solid rgba(220,195,150,.18);background:var(--deep)}
-#phx .phx-nav[hidden]{display:none}
-#phx .phx-nav ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 24px;padding:20px 0 26px}
-#phx .phx-nav a{display:flex;align-items:center;min-height:52px;font:500 clamp(24px,2.4vw,30px)/1.1 var(--serif);color:#f4ebd3;border-bottom:1px solid rgba(244,235,211,.14)}
-#phx .phx-nav a:hover{color:var(--gold)}
-@media (max-width:760px){
-  #phx .phx-brand small{display:none}
-  #phx .phx-nav ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;padding:10px 0 18px}
-  #phx .phx-nav a{font-size:23px}
-  #phx .phx-brand b{font-size:14.5px;letter-spacing:.12em}
-  #phx .phx-top>.phx-wrap{min-height:64px;gap:8px}
-  #phx .phx-top-r{gap:8px}
-  #phx .phx-top .phx-btn{min-height:40px;padding:0 13px;font-size:11.5px;letter-spacing:.11em}
-  #phx .phx-burger{width:40px;min-width:40px;height:40px;padding:0}
-  #phx .phx-burger em{display:none}
+#phx .phx-burger[aria-expanded=true] span::after{content:"";position:absolute;left:0;top:0;width:15px;height:1.7px;border-radius:1px;background:currentColor;transform:rotate(90deg)}
+#phx .phx-nav{display:none;position:absolute;left:0;right:0;top:100%;height:calc(100dvh - 98px);overflow-y:auto;overscroll-behavior:contain;color:#f4ebd3;background:radial-gradient(420px 300px at 0% 100%,rgba(206,71,32,.28),transparent 70%),var(--deep)}
+#phx .phx-nav>.phx-wrap{display:flex;flex-direction:column;min-height:100%;padding:16px 0 24px}
+#phx .phx-nav ul{list-style:none}
+#phx .phx-nav li a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;border-bottom:1px solid rgba(244,235,211,.14);font:600 30px/1.1 var(--serif);color:#f4ebd3}
+#phx .phx-nav li a::after{content:"\2192";font:400 18px/1 var(--sans);color:var(--gold)}
+#phx .phx-hd-visit{margin:22px 0 24px;font:400 14px/1.45 var(--sans);color:rgba(244,235,211,.8)}
+#phx .phx-hd-visit a{display:inline-flex;align-items:center;min-height:44px;font:500 16px/1 var(--sans);letter-spacing:.06em;color:var(--gold)}
+#phx .phx-nav .phx-btn{width:100%;min-height:52px;margin-top:auto}
+@media (hover:hover) and (pointer:fine){
+  #phx .phx-hd-contact a:hover{color:#fff}
+  #phx .phx-hd-links a:hover::after{transform:none}
+  #phx .phx-burger:hover{border-color:currentColor}
+  #phx .phx-nav li a:hover{color:var(--gold)}
 }
-@media (max-width:520px){
-  #phx .phx-brand .phx-logo{display:none}
+@media (max-width:1180px){
+  #phx .phx-top{--strip:32px;--bar:66px;--bar-s:66px}
+  #phx .phx-top.is-scrolled{margin-bottom:0}
+  #phx .phx-hd-strip{font-size:12.5px}
+  #phx .phx-hd-strip>.phx-wrap{justify-content:center}
+  #phx .phx-hd-contact,#phx .phx-hd-kitchen,#phx .phx-hd-links{display:none}
+  #phx .phx-hd-bar>.phx-wrap{gap:12px}
+  #phx .phx-burger{display:grid;justify-self:start;grid-column:1;grid-row:1}
+  #phx .phx-brand{gap:9px;grid-column:2;grid-row:1}
+  #phx .phx-brand .phx-logo,#phx .phx-top.is-scrolled .phx-brand .phx-logo{width:17px;height:36px}
+  #phx .phx-brand b{font-size:14.5px;letter-spacing:.13em;line-height:1.12}
+  #phx .phx-brand b span{display:block}
+  #phx .phx-brand small{display:none}
+  #phx .phx-hd-right{grid-column:3;grid-row:1}
+  #phx .phx-hd-book{min-height:40px;padding:0 16px}
+  #phx .phx-hd-book span span{display:none}
+  #phx .phx-nav:not([hidden]){display:block}
+  #phx .phx-top.is-open .phx-hd-strip{background:var(--deep2)}
+  #phx .phx-top.is-open .phx-hd-bar{background:var(--deep);border-bottom-color:rgba(220,195,150,.22);box-shadow:none}
+  #phx .phx-top.is-open .phx-brand{color:#f4ebd3}
+  #phx .phx-top.is-open .phx-brand .phx-logo{color:var(--gold)}
+  #phx .phx-top.is-open .phx-burger{color:#f4ebd3;border-color:rgba(244,235,211,.4)}
+  #phx .phx-top.is-open .phx-hd-book{visibility:hidden}
+}
+@media (max-width:1180px) and (max-height:700px){
+  #phx .phx-nav li a{min-height:46px;font-size:26px}
 }
 @media (max-width:600px){
-  #phx .phx-top{top:0}
+  #phx .phx-top{top:calc(0px - var(--strip))}
 }
-@media (max-width:389px){
-  #phx .phx-brand b{font-size:13.5px;letter-spacing:.1em}
-  #phx .phx-top .phx-btn{padding:0 12px}
-}
-@media (max-width:359px){
-  #phx .phx-brand b{font-size:13px;letter-spacing:.09em}
-  #phx .phx-top .phx-btn{padding:0 11px;font-size:11px;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){
+  #phx .phx-top,#phx .phx-hd-bar,#phx .phx-hd-bar *{transition:none!important}
 }
 </style>
 <header class="phx-top">
-  <div class="phx-wrap">
-    <a class="phx-brand" href="/" aria-label="The Phoenix Inn, home page">
-      <i class="phx-logo" aria-hidden="true"></i>
-      <span><b>THE PHOENIX INN</b><small>Pub &amp; dining &middot; Hartley Wintney</small></span>
-    </a>
-    <div class="phx-top-r">
-      <a class="phx-btn phx-btn--ember" href="/reservations/">Book a table</a>
-      <button class="phx-burger" type="button" aria-expanded="false" aria-controls="phx-nav" aria-label="Open the site menu"><span></span><em>Menu</em></button>
+  <!-- The plum strip. "Open every day from 12 noon" is replaced by today's hours from the opening-hours table in the footer. -->
+  <div class="phx-hd-strip">
+    <div class="phx-wrap">
+      <p class="phx-hd-today"><span class="phx-hd-open">Open every day from 12 noon</span><span class="phx-hd-kitchen"></span></p>
+      <p class="phx-hd-contact"><a class="phx-hd-tel" href="tel:+441252842484">01252 842484</a><a href="https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Gift vouchers</a><a href="#phx-find">Find us</a></p>
     </div>
   </div>
+  <div class="phx-hd-bar">
+    <div class="phx-wrap">
+      <button class="phx-burger" type="button" aria-expanded="false" aria-controls="phx-nav" aria-label="Open the site menu"><span></span></button>
+      <ul class="phx-hd-links">
+        <li><a href="/#phx-menus">Our menus</a></li>
+        <li><a href="/#phx-whatson">What&rsquo;s on</a></li>
+        <li><a href="/#phx-christmas">Christmas</a></li>
+      </ul>
+      <a class="phx-brand" href="/" aria-label="The Phoenix Inn, home page">
+        <i class="phx-logo" aria-hidden="true"></i>
+        <span><b>The Phoenix <span>Inn</span></b><small>Pub &amp; dining &middot; Hartley Wintney</small></span>
+      </a>
+      <div class="phx-hd-right">
+        <ul class="phx-hd-links">
+          <li><a href="/#phx-about">About</a></li>
+          <li><a href="/#phx-gallery">Gallery</a></li>
+        </ul>
+        <a class="phx-btn phx-btn--ember phx-hd-book" href="/reservations/" aria-label="Book a table"><span>Book<span> a table</span></span></a>
+      </div>
+    </div>
+  </div>
+  <!-- the menu on phones and tablets -->
   <nav class="phx-nav" id="phx-nav" hidden aria-label="Site">
-    <ul class="phx-wrap">
-      <li><a href="/#phx-menus">Our menus</a></li>
-      <li><a href="/#phx-christmas">Christmas</a></li>
-      <li><a href="/#phx-whatson">What&rsquo;s on</a></li>
-      <li><a href="/#phx-about">About the pub</a></li>
-      <li><a href="/#phx-gallery">Gallery</a></li>
-      <li><a href="https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Gift vouchers</a></li>
-      <li><a href="#phx-find">Find us</a></li>
-      <li><a href="/reservations/">Book a table</a></li>
-    </ul>
+    <div class="phx-wrap">
+      <ul>
+        <li><a href="/#phx-menus">Our menus</a></li>
+        <li><a href="/#phx-whatson">What&rsquo;s on</a></li>
+        <li><a href="/#phx-christmas">Christmas</a></li>
+        <li><a href="/#phx-about">About the pub</a></li>
+        <li><a href="/#phx-gallery">Gallery</a></li>
+        <li><a href="https://thephoenixinn-inbuild-ksjdfh.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Gift vouchers</a></li>
+        <li><a href="#phx-find">Find us</a></li>
+      </ul>
+      <p class="phx-hd-visit">Phoenix Green, London Road, Hartley Wintney RG27 8RT<br><a href="tel:+441252842484">01252 842484</a></p>
+      <a class="phx-btn phx-btn--ember" href="/reservations/">Book a table</a>
+    </div>
   </nav>
 <script>
 (function () {
-  /* The Menu button: opens and closes the list of links above. Choosing a link, pressing Escape or tapping anywhere else closes it.
+  /* The site header: today's hours on the strip, the slimmer bar once you scroll, and the Menu button on phones and tablets.
      (Written without a less-than sign, which WordPress would garble.) */
   var top = document.querySelector('#phx-hd .phx-top, #phx .phx-top');  // #phx-hd: the theme's Header part on WordPress
   if (!top || top.getAttribute('data-phx-nav')) return;
   top.setAttribute('data-phx-nav', '1');
-  var burger = top.querySelector('.phx-burger'), nav = top.querySelector('.phx-nav');
-  if (!burger || !nav) return;
+  var burger = top.querySelector('.phx-burger'), nav = top.querySelector('.phx-nav'), bar = top.querySelector('.phx-hd-bar'), strip = top.querySelector('.phx-hd-strip');
+
+  // today's hours, in UK time, from the opening-hours table in the footer (so they are only ever edited in one place)
+  function fillToday() {
+    var day = new Intl.DateTimeFormat('en-GB', {weekday: 'short', timeZone: 'Europe/London'}).format(new Date());
+    var rows = document.querySelectorAll('#phx-hours tbody tr'), row = null;
+    for (var i = 0; i !== rows.length; i++) if (rows[i].cells[0].textContent.trim() === day) row = rows[i];
+    if (!row) return;
+    var pub = row.cells[1].textContent.trim(), kit = row.cells[2].textContent.trim(), shut = /closed/i.test(pub);
+    top.querySelector('.phx-hd-open').textContent = shut ? 'Closed today' : 'Open today ' + pub;
+    top.querySelector('.phx-hd-kitchen').textContent = shut || /closed/i.test(kit) ? '' : 'Kitchen until ' + kit.split(/\s*[–-]\s*/).pop();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fillToday); else fillToday();
+
+  // once you scroll past the strip, the bar slims down (on big screens) and gets a soft shadow
+  function onScroll() {
+    var s = window.scrollY > strip.offsetHeight;
+    if (s !== top.classList.contains('is-scrolled')) top.classList.toggle('is-scrolled', s);
+  }
+  window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // the Menu button: a full-screen menu under the bar. A link, Escape, or tapping outside closes it.
+  function fit() { nav.style.height = Math.max(240, window.innerHeight - bar.getBoundingClientRect().bottom) + 'px'; }
   function setNav(open, refocus) {
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Close the site menu' : 'Open the site menu');
+    if (open) fit();
     nav.hidden = !open;
+    top.classList.toggle('is-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
     if (!open && refocus) burger.focus();
   }
   burger.addEventListener('click', function () { setNav(nav.hidden); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
+  top.addEventListener('focusout', function (e) { if (!nav.hidden && e.relatedTarget && !top.contains(e.relatedTarget)) setNav(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !nav.hidden) setNav(false, true); });
   document.addEventListener('click', function (e) { if (!nav.hidden && !top.contains(e.target)) setNav(false); });
+  window.addEventListener('resize', function () { if (!nav.hidden) { if (getComputedStyle(burger).display === 'none') setNav(false); else fit(); } });
 })();
 </script>
 </header>
