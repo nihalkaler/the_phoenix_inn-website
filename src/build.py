@@ -109,7 +109,8 @@ def menu(m):
             f'{"" if m is MENUS[0] else " hidden"}>'
             f'<div class="phx-mhead"><p class="phx-eyebrow">{m["eyebrow"]}</p><h3>{m["title"]}</h3><i class="phx-sprig" aria-hidden="true"></i>{intro}'
             f'<a class="phx-pdf" href="{PDF_DIR}{m["pdf"]}" target="_blank" rel="noopener">Download PDF</a></div>'
-            f'<div class="phx-dishes{" is-region" if region else ""}"><div class="phx-filterslot"></div>' + ''.join(secs) + foot + '</div></div>')
+            f'<div class="phx-dishes{" is-region" if region else ""}"><div class="phx-filterslot"></div>'
+            f'<div class="phx-scroll" tabindex="0" role="group" aria-label="{m["title"]}: dishes">' + ''.join(secs) + foot + '</div></div></div>')
 
 GALLERY = [
     ("2020/08/DSC_0097.jpg", "Hanging baskets on the front of The Phoenix Inn"),

@@ -334,6 +334,15 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
 #phx .phx-chip:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 #phx .phx-dishes .is-hidden{display:none!important}
 #phx .phx-nomatch{padding:28px 0 4px;font:italic 400 16px/1.5 var(--menu);color:var(--mute);text-align:center}
+/* bigger screens: every menu's dishes sit in a box of the same height; a long menu scrolls inside it, with a fade at the bottom while there's more below */
+@media (min-width:761px){
+  #phx .phx-scroll{height:clamp(380px,58vh,620px);overflow-y:auto;overscroll-behavior:contain;padding:0 14px 8px;margin:0 -14px;scrollbar-width:thin;scrollbar-color:rgba(74,58,64,.3) transparent}
+  #phx .phx-scroll:not(.is-end){-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 64px),transparent)}
+  #phx .phx-scroll:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+  #phx .phx-scroll a,#phx .phx-scroll button{scroll-margin-top:16px}
+  #phx .phx-sheet.is-xmas .phx-scroll{scrollbar-color:rgba(244,235,211,.35) transparent}
+  #phx .phx-sheet.is-xmas .phx-scroll:focus-visible{outline-color:var(--gold)}
+}
 #phx .phx-panelfoot{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font:400 13.5px/1.5 var(--menu);color:var(--mute);display:grid;gap:6px}
 #phx .phx-key{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
 #phx .phx-notes{display:grid;gap:6px}
@@ -998,6 +1007,13 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
       dishes.forEach(fold); foldNotes();
       if (phone.addEventListener) phone.addEventListener('change', () => { dishes.forEach(fold); foldNotes(); setTabs(); });
 
+      // Bigger screens: the dishes scroll inside a fixed-height box. It fades at the bottom until you reach the end, and goes back to the top for each new menu or filter.
+      const boxes = [...sheet.querySelectorAll('.phx-scroll')];
+      const atEnd = b => b.classList.toggle('is-end', b.scrollTop + b.clientHeight >= b.scrollHeight - 4);
+      const resetBox = b => { b.scrollTop = 0; atEnd(b); };
+      boxes.forEach(b => { b.addEventListener('scroll', () => atEnd(b), {passive: true}); atEnd(b); });
+      window.addEventListener('resize', () => boxes.forEach(atEnd));
+
       // Filter buttons under each menu's title (as on the Four Horseshoes menus). Each menu only gets the
       // buttons it has dishes for; with more than one on, a dish has to match all of them.
       const FILTERS = [
@@ -1045,6 +1061,7 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
           none.hidden = shown > 0;
           // phones: with a filter on, open every course that still has dishes; with none on, back to just the first course
           if (phone.matches) { if (on.length) d.querySelectorAll('.phx-sec:not(.is-hidden)').forEach(sec => setSec(sec, true)); else fold(d); }
+          resetBox(d.querySelector('.phx-scroll'));
         });
       });
 
@@ -1055,6 +1072,7 @@ html:has(#phx){scroll-padding-top:96px;scroll-behavior:smooth}
       const swap = m => {
         menus.forEach(x => { x.hidden = x !== m; });
         sheet.classList.toggle('is-xmas', m.dataset.group === 'xmas');
+        boxes.forEach(resetBox);
       };
       // the old menu fades out, then the new one fades in; a quick second choice simply replaces the first
       const crossfade = done => {
