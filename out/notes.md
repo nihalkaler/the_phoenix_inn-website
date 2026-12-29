@@ -31,16 +31,16 @@ Handover notes for Claude Code. Last updated 17 Dec 2026. Live state as of the p
 
 ### Pages and other WordPress items
 
-The fingerprint column is the first 16 hex characters of the SHA-256 of `content.raw`, after converting `\r\n` to `\n`, **keeping the final newline** (WordPress keeps it). The 17 Dec values were taken without it; 2116/2156/2214/footer below are still those, so strip the last newline when checking them.
+The fingerprint column is the first 16 hex characters of the SHA-256 of `content.raw`, after converting `\r\n` to `\n`, **keeping the final newline** (WordPress keeps it). All values below include it (except the unused 2248).
 
 | ID | URL / where | What | Fingerprint (last push) |
 |---|---|---|---|
-| 2088 | `/` | Homepage | `e1f499613fbb0501` (18 Dec, with final newline) |
-| 2116 | `/reservations/` | Book a Table (ResDiary form) | `5ece14dac130688a` |
-| 2156 | `/privacy-policy/` | Privacy Policy, set as WordPress's privacy page | `2f80acc176ded0d6` |
-| 2214 | `/work-with-us/` | Work With Us | `fe67c7b0aa4f4322` |
-| `twentytwentyfive//header` | Appearance → Editor → Patterns → **Header** | Theme template part: the whole site header | `bb86e52e3cad1d59` (18 Dec, with final newline) |
-| `twentytwentyfive//footer` | Appearance → Editor → Patterns → **Footer** | Theme template part: the whole site footer | `8d18e63c0a777628` |
+| 2088 | `/` | Homepage | `f197bdc93bc13840` (29 Dec, New Year banner, with final newline) |
+| 2116 | `/reservations/` | Book a Table (ResDiary form) | `877410118a6686d1` (17 Dec pm, with final newline) |
+| 2156 | `/privacy-policy/` | Privacy Policy, set as WordPress's privacy page | `2bae1d188f245722` (17 Dec pm, with final newline) |
+| 2214 | `/work-with-us/` | Work With Us | `d3d71ecfc7c54cdb` (17 Dec pm, with final newline) |
+| `twentytwentyfive//header` | Appearance → Editor → Patterns → **Header** | Theme template part: the whole site header | `59306cf070b05757` (29 Dec, with final newline) |
+| `twentytwentyfive//footer` | Appearance → Editor → Patterns → **Footer** | Theme template part: the whole site footer | `6a61de702aa778fa` (29 Dec, with final newline) |
 | 2248 | Appearance → Patterns → "Site header" | Old synced pattern, **unused since 16 Dec** (left in place) | `a08a0da43c9e03f2` |
 | `widget_contact_info-3` | old theme sidebar | Contact widget, email updated | |
 
@@ -343,3 +343,8 @@ See also `site/TODO.md` (started 16 Dec).
 - **Christmas photos on phones:** they now sit side by side as plain fixed-height images (no aspect-ratio box with absolutely-placed images), which every phone browser can show.
 - Pushed 18 Dec: homepage (2088) and the Header part only (the footer and other pages didn't change), then Purge All. Live check at 1280 and 390 on all 4 pages: one header and footer, today's hours in the strip, slim bar on scroll, phone menu, courses closed, notes folded, Christmas photos loaded, no errors.
 - 18 Dec, later: Gift vouchers in the phone menu now uses the same → as the other links (the ↗ showed as an emoji on phones). Header part only, then Purge All.
+
+### 29 Dec: New Year banner (live since 29 Dec)
+- The homepage Christmas section is replaced by a photo card, `#phx-newyear` ("Come celebrate the New Year with us", Book a table, Call). No hours, prices or menu are stated because none were given. **Delete the whole section after New Year** (and the `/* new year banner */` styles).
+- The Christmas link is gone from the header, phone menu and footer. The Festive, Christmas Day and Boxing Day menus are still in "Our menus".
+- Pushed 29 Dec: homepage (2088), Header part and Footer part, then Purge All. Live check at 1280 and 390 on all 4 pages: no errors. To take it down after New Year, push the homepage only, then Purge All.

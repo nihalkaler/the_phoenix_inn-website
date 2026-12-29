@@ -148,7 +148,7 @@ HOME_COMMENT = """<!--
 # Links inside the homepage point at its own sections (#phx-menus). Used on any other page, they need the homepage
 # address in front (/#phx-menus). book_to_form: on the booking page, Book links jump to the form instead.
 HOME = "/"
-SECTIONS = ('menus', 'christmas', 'whatson', 'about', 'gallery', 'vouchers')
+SECTIONS = ('menus', 'whatson', 'about', 'gallery', 'vouchers')
 def relink(h, book_to_form=False):
     for sec in SECTIONS:
         h = h.replace(f'href="#phx-{sec}"', f'href="{HOME}#phx-{sec}"')
